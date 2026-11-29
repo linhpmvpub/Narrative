@@ -217,3 +217,37 @@ def test_joint_subject_cannot_borrow_another_partys_action(discovery, text):
     fs = reader.compile_facts(source, {"facts": [proposal(["Fjord", "Cedar"], "reports", "revenue")]}, at)
     result = assess(fs, source, {"synthetic": ProfileBundle.model_validate(data)}, at)
     assert not result["decisions"][0]["selected"]
+
+
+@pytest.mark.parametrize("actor,action", [
+    ("Fjord", "Fjord reports"),
+    ("Fjord reports", "reports"),
+    ("Fjord reports", "reports revenue"),
+    ("Fjord reports revenue", "Fjord reports revenue"),
+])
+def test_actor_and_action_are_distinct_source_roles(actor, action):
+    source = document("Fjord reports revenue.")
+    raw = {"facts": [proposal([actor], action, "revenue")]}
+    fs = reader.compile_facts(source, raw, AT)
+    assert fs["version"] == "SOURCE_EVENT_FACTS_V2"
+    assert not fs["facts"] and fs["partial"]
+    assert fs["rejected_assertions"][0]["reason"] == "Actor and action spans must be disjoint"
+    assert fs["extraction"] == raw
+
+
+def test_historical_v1_structured_facts_keep_their_original_contract():
+    source = document("Fjord reports revenue.")
+    raw = {"facts": [proposal(["Fjord"], "Fjord reports", "revenue")]}
+    old = reader.compile_facts(source, raw, AT, version="SOURCE_EVENT_FACTS_V1")
+    assert old["facts"] and sf.verify(old, source, AT)
+    new = reader.compile_facts(source, raw, AT)
+    assert not new["facts"] and sf.verify(new, source, AT) == {}
+    valid = {"facts": [proposal(["Fjord"], "reports", "revenue")]}
+    old = reader.compile_facts(source, valid, AT, version="SOURCE_EVENT_FACTS_V1")
+    new = reader.compile_facts(source, valid, AT)
+    assert old["facts"][0]["id"] != new["facts"][0]["id"]
+
+
+def test_unknown_event_contract_version_is_not_silently_interpreted():
+    with pytest.raises(ValueError, match="version"):
+        reader.compile_facts(document("Fjord reports revenue."), {"facts": []}, AT, version="future")

@@ -1,6 +1,6 @@
 # Structured article events and source participants
 
-ARTICLE_STRUCTURE_V1 → SOURCE_EVENT_FACTS_V1 → NORMALIZED_COMPANY_ASSESSMENT_V5.
+ARTICLE_STRUCTURE_V1 → SOURCE_EVENT_FACTS_V2 → NORMALIZED_COMPANY_ASSESSMENT_V5.
 This is an explicit local experimental reader contract, not a production feed rollout.
 Follow the [product direction](../codex/PRODUCT_DIRECTION.md) and
 [reader/engine/writer separation](reader-engine-writer.md). No ticker exceptions,
@@ -37,6 +37,11 @@ projections share one assertion_id. Two projections are not two events or indepe
 confirmations. Disjoint subjects, object recipients and post-action names cannot be
 joined into a coordinated subject. Engine action/object/clause checks still apply:
 literal validity alone does not prove that the model assigned the correct roles.
+
+V2 also requires actor and action spans to be disjoint: copying an entire utterance
+into both roles is not a valid event contract. V1 verification is retained explicitly
+for the locked initial pilot. The V2 guard was tested on the same raw V1 model outputs;
+that replay is not a new model run or independent semantic evaluation.
 
 Source participant labels never create database relationships. The engine still needs
 reviewed issuer names or an eligible sourced exposure path. Parent/subsidiary identity

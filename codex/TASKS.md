@@ -1,5 +1,19 @@
 # TASKS — implementation execution checklist
 
+## Structured source-event continuation — 2026-11-29
+
+- [x] Version article sections and sentence boundaries without reinterpreting legacy facts; preserve parent source offsets, full context and explicit BODY-only scope.
+- [x] Add source-only participant roles, shared assertion IDs and coordinated actor projections; retain common engine identity/path/action checks. No ticker, profile, label or weight patches.
+- [x] Preserve proposed/effective phase and literal future/modal cues; keep reported activity distinct from verified completion, propagate metadata to writer and revalidate current source/decisions.
+- [x] After locking the actual V1 pilot, reject overlapping actor/action spans in V2 and replay the same raw outputs. Preserve V1 verification and all rejected proposals; no selective model retry or semantic accuracy claim.
+- [ ] NEXT: quantify remaining role/action/section omissions from the pinned local pilot. Develop shared entity-kind and statement-attribution contracts; do not fill missing actors from graph or broaden rules for one article.
+- [ ] Preserve material qualifications when packetizing; evaluate document-specific section boundaries and source-bound references without crossing events. BODY-only processing is not semantic completeness.
+- [ ] Reviewed product/group attribution and broader unused source strata; freeze predictions before independent labels. Only then100cluster evaluation, writer fidelity, local draft-feed/correction and latency/user acceptance.
+
+Actual pilot, benchmark, tests and CI results are in the latest CHECKPOINT/QUALITY_REVIEW.
+Read [structured reader contract](../docs/structured-event-reader.md). Notifications
+remain off, main LLM_MODE=none; no live feed rollout or cloud data publication.
+
 ## Current work after full-body reader and profile evidence — 2026-11-29
 
 - [x] Run the4source full-body pilot locally with contiguous source windows, raw responses, partial/held states and parent citation mapping. This is now exposed development data; literal acceptance is not semantic quality and no independent labels/score exist.

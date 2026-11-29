@@ -1,5 +1,16 @@
 # Hướng dẫn cho agent làm việc trong repository
 
+## Structured source events — 2026-11-29
+
+Read [structured event reader](docs/structured-event-reader.md) before reader/engine
+work. Preserve article sections and original offsets; BODY-only model packets are not
+a full semantic reading of appendices. Source participants are unverified roles, not
+new graph edges. Coordinated actor projections share one assertion_id and must not be
+counted as independent events. Keep model phase and effective conservative phase;
+REPORTED is not verified completion. Old fact versions keep their old verification.
+See latest checkpoint for actual pilot limitations and fixed benchmark results.
+Next changes must address shared source/identity/event contracts, not ticker patches.
+
 ## Current work order — coverage diagnosis before grammar expansion (2026-11-29)
 
 Read [coverage diagnosis/source protocol](docs/coverage-diagnosis-and-source-pilot.md)

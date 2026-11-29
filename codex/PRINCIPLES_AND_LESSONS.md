@@ -1,5 +1,35 @@
 # Nguyên tắc và bài học phát triển
 
+## L050 — Source participants and event state are not graph truth (2026-11-29)
+
+One assertion can have multiple actors. Preserve a shared assertion identity and
+separate role projections; do not count each participant as a separate event or
+independent confirmation. A named recipient, spokesperson or mentioned organization
+is not automatically the actor. Literal spans prove the words exist, not that their
+roles are correct. The engine must still check subject/action/object scope and use
+reviewed identities/relationships; source CUSTOMER/SUPPLIER labels create no edges.
+Require distinct actor/action spans. On the same raw local pilot, this shared V2
+invariant rejected five whole-utterance/overlap proposals; historical V1 verification
+remains available. That is observed structural hardening, not measured semantic recall.
+
+Keep source-reported activity distinct from independently verified completion. Store
+the reader's proposed phase plus an effective conservative phase and exact cue.
+Future/modal/negative language may reduce certainty, never increase it. A signed
+agreement can coexist with a planned investment; one action's completion cannot be
+transferred to another. A phase guard does not prove realized financial effects.
+
+Preserve all source text/offsets even when only operating body sections enter the
+reader. Long risk lists should remain context rather than becoming fragmented events.
+Heuristic section boundaries can omit useful short or later paragraphs: report their
+scope and test them. Fewer model passages or more accepted spans do not prove better
+quality when the input scope/prompt changed. Partial validation is not a complete
+article, and a complete run is not complete semantic extraction.
+
+Verification: renamed synthetic multi-party/recipient/phase cases, full-source
+boundary/citation audits, immutable writer revalidation, raw local pilot failures,
+unchanged-version benchmark replay and a separate future independent evaluation.
+See [contract](../docs/structured-event-reader.md) and latest QUALITY_REVIEW.
+
 ## L049 — Full text, identity and evaluation clocks are distinct contracts (2026-11-29)
 
 Full articles can exceed the single reader envelope. Preserve contiguous windows,
