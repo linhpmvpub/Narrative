@@ -141,6 +141,13 @@ def compile_facts(source, extraction, as_of, *, actor_annotations=None, expected
 
 
 def verify(fact_set, current_source, as_of):
+    if fact_set.get("version") == "SOURCE_EVENT_FACTS_V1":
+        from engine.event_reader import compile_facts as compile_events
+
+        expected = compile_events(current_source, fact_set["extraction"], as_of, passage_ids=fact_set["passage_ids"])
+        if expected != fact_set:
+            raise ValueError("Structured event facts changed or source revision/lifecycle mismatch")
+        return {f["id"]: f for f in expected["facts"]}
     if fact_set.get("version") == "SOURCE_PARTIAL_QUOTED_FACTS_V4":
         from engine.source_reader import compile_partial
 

@@ -15,7 +15,7 @@ from engine.news_framework import eligible_route
 from engine.normalized_mechanisms import catalog, supported
 from engine.source_facts import aware, citations, verify
 
-VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V4"
+VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V5"
 
 
 def overlaps(a, b):
@@ -126,7 +126,8 @@ def assess(fact_set, source, bundles, at):
                 used_context = next((d["event_context"] for d in found if d.get("event_context")), None)
                 rows.append({"fact_id": fact["id"], "event_actor": fact["actor"], "discoveries": found,
                     **({"event_context": used_context, "supporting_facts": [used_context["detail"]]} if used_context else {}),
-                    "normalization": {k: fact[k] for k in ("group", "phase", "negated", "action", "asset")},
+                    "normalization": {k: fact[k] for k in ("group", "phase", "negated", "action", "asset",
+                        "participants", "assertion_id", "phase_review") if k in fact},
                     "assessment": assessment, "narratives": [n for d in found for n in narratives(bundle, d, item, fact, at)]})
         # Company relevance/priority is calculated before any narrative projection is consumed.
         row = {"company_id": bundle.company_id, "profile_id": key, "ticker": bundle.ticker,

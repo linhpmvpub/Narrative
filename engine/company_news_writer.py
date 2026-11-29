@@ -26,6 +26,9 @@ Construct citations for every supplied fact using its fact_id and EXACT supplied
 URLs, numbers, evidence or outside facts. No investment instructions. Return JSON only.
 Supporting event-context facts also require their own citations. A specific project intent can
 be newsworthy while remaining exploratory: never turn it into committed capital or operating capacity.
+Facts sharing assertion_id are role projections of ONE assertion, not independent events or confirmations.
+Participant roles are source interpretations, not verified customer/supplier graph relationships.
+REPORTED means source-asserted activity; completion_verified=false is not proof that a project completed.
 """
 
 

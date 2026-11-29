@@ -8,6 +8,7 @@ import json
 import re
 from pathlib import Path
 
+from engine.event_reader import actor_bridge
 from engine.ingestion.contracts import digest
 from engine.normalized_mechanisms import local_fact
 
@@ -30,8 +31,9 @@ def event(fact, text, names):
     if (not actor or not action or not asset or len(text) > policy["max_window_chars"]
             or actor["text"].casefold() not in {n.casefold() for n in names}):
         return None
-    if actor["end"] > action["start"] or not re.fullmatch(
-            policy["actor_bridge"], text[actor["end"]:action["start"]], re.I):
+    joint_bridge = actor_bridge(roles, text)
+    bridge = joint_bridge if joint_bridge is not None else text[actor["end"]:action["start"]]
+    if actor["end"] > action["start"] or not re.fullmatch(policy["actor_bridge"], bridge, re.I):
         return None
     # A financial action can include its metric ("sees revenue double").
     # Disjoint roles must be directly linked; a second clause cannot donate an object.
@@ -39,7 +41,8 @@ def event(fact, text, names):
     if not contained and (action["end"] > asset["start"] or not re.fullmatch(
             policy["object_bridge"], text[action["end"]:asset["start"]], re.I)):
         return None
-    hull = text[actor["start"]:max(action["end"], asset["end"])]
+    begin = roles["actor_group"][-1]["end"] if joint_bridge is not None else actor["start"]
+    hull = text[begin:max(action["end"], asset["end"])]
     if re.search(r"[;!?]|\b(?:while|whereas|but|and)\b", hull, re.I):
         return None
     selected = next((r for r in policy["rules"] if re.search(r["action"], action["text"], re.I)

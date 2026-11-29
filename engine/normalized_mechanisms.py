@@ -10,6 +10,7 @@ from pathlib import Path
 
 from engine.activity_events import VENDOR, literal
 from engine.editorial_priority import exclusion
+from engine.event_reader import actor_bridge
 from engine.ingestion.contracts import digest
 
 POLICY = Path(__file__).resolve().parents[1] / "config/normalized-mechanisms-v1.json"
@@ -53,6 +54,14 @@ def local_fact(fact, text):
         if not 0 <= a < b <= len(text) or text[a:b] != value["text"]:
             raise ValueError("Normalized role is outside its source window")
         result[role] = {"start": a, "end": b, "text": value["text"]}
+    if "actor_group" in fact:
+        group = []
+        for value in fact["actor_group"]:
+            a, b = value["start"] - start, value["end"] - start
+            if not 0 <= a < b <= len(text) or text[a:b] != value["text"]:
+                raise ValueError("Joint actor outside source window")
+            group.append({"start": a, "end": b, "text": value["text"]})
+        result["actor_group"] = group
     return result
 
 
@@ -80,12 +89,14 @@ def event_candidates(fact, text, policy):
     else:
         return [], "ACTION_ASSET_OVERLAP"
     spans = [s for s in (actor, action, asset) if s]
-    hull = text[min(s["start"] for s in spans):max(s["end"] for s in spans)]
+    joint_bridge = actor_bridge(roles, text)
+    hull_start = roles["actor_group"][-1]["end"] if joint_bridge is not None else min(s["start"] for s in spans)
+    hull = text[hull_start:max(s["end"] for s in spans)]
     if re.search(policy["clause_boundary"], hull, re.I):
         return [], "CROSS_CLAUSE_ROLES"
     if actor:
         if actor["end"] <= action["start"]:
-            bridge = text[actor["end"]:action["start"]]
+            bridge = joint_bridge if joint_bridge is not None else text[actor["end"]:action["start"]]
             if not re.fullmatch(r"\s*,?\s*(?:(?:has|have|had|is|are|was|were|will|now|recently|also|jointly|already|today|yesterday|plans? to|intends? to)\s+)*", bridge, re.I):
                 return [], "ACTOR_ACTION_ROLE_UNRESOLVED"
         elif action["end"] <= actor["start"]:
