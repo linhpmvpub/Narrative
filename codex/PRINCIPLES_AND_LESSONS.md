@@ -1,5 +1,24 @@
 # Nguyên tắc và bài học phát triển
 
+## L047 — Diagnose missing coverage; novelty includes raw evidence (2026-11-29)
+
+Evidence:37shadow misses are11clusters. Exclusive triage categories14context/14event-role/
+4profile-scope/5source-identity are observed blockers with interpretation, not proven
+causal totals. One production success is a shadow miss. Some peer edges already exist,
+while other failures are missing typed profile scope or source assertions. Do not
+attribute every miss to the reader or add graph edges without checking existing ones.
+
+URL/title novelty missed a completed transaction already present in raw SEC filings.
+After raw review, preserve and supersede the5source freeze before labels; accepted
+pilot has4sources. Search raw evidence and economic identity, not just article indexes.
+Known supplier identity alone is distinct from a previously exposed economic event.
+
+Verification: exact37-ID coverage, evidence pins/nonempty profile bindings, same-reference
+replays and gate; source-body hashes/boundaries, raw-overlap review and fresh freeze.
+Do not equate more tests or an unlabeled source pilot with improved market performance.
+Next: context versus priority, semantic event families and fuller diverse sources.
+
+
 ## L046 — A source actor and an affected product have distinct roles (2026-11-29)
 
 Access restrictions need a source-reported restricting participant and a literal affected resource. The company mentioned in that resource is not necessarily the actor. Bind both to one assertion and a reviewed exact exposure; an analyst name, nearby product or graph identity cannot supply missing source roles. Active and passive order need different checks. Restrictions, licensing approvals/applications and shipment changes are not interchangeable.

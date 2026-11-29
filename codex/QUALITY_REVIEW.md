@@ -1,5 +1,14 @@
 # Quality review after each iteration
 
+## Coverage diagnosis and full-source pilot — 2026-11-29
+
+- Complete37unit/11cluster ledger:14context,14event-role contract,4profile scope,5source/identity context. Counts are triage, not proven causal attribution; contributors overlap. All37FN remain.1production-selected unit is a shadow miss; preserve it. No runtime/profile/reference/weight edits or new modelcalls.
+- Source task tried18candidates:9full documents captured,9HTTP403. JSON index13,878files/1,225URLs/7,158article records plus raw anchor review106paths/30distinctrawfiles. Excluded3exact prior events,1related product family and1same transaction found only in raw SEC review. Final4sources/20company units/3,878bodywords; production-only baseline frozen before labels, no quality score. Initial5source freeze superseded, preserved unchanged.
+- Self-review corrected empty bindings in ledger-v1 (wrong field), collector datetime type and late raw-overlap detection. Authoritative ledger-v2/manifest-v2/freeze-v2 validated. Archive/test Windows hardlink failures required permitted unsandboxed execution;403sources not bypassed. This is workflow learning, not quality improvement.
+- 155focused tests passed/1existingwarning; company10.64/legacy25.18/shadow29.46 replays unchanged, quality gate current. Runtime fingerprint unchanged; fullCI2340perbackend is prior exact-runtime evidence, not rerun. All source/fact/trace pins verified; data local,0generatednews/0push.
+- Limits: tiny purposive primary-source pilot; missing DELL/MU and secondary policy/adverse/context strata; novelty is scoped to audited corpus, not universal. No normalized-reader new-cohort output, independent labels, point-in-time backtest, writer semantic or latency evidence. Next: company context versus priority, shared event families, fuller diverse sources, then prediction lock/blind study. See [report](../reports/coverage-audit-2026-11-29.md).
+
+
 ## Access actor, product and exact exposure — 2026-11-29
 
 - Connected exact-edge access profiles to normalized reader roles and common engine authority. Requires actor/action/object linkage plus company/resource in the SAME literal asset. Active/passive source roles do not establish regulator/customer/supplier identity or legal truth. Graph and membership clocks, exact access/demand edge and company scope remain mandatory. No ticker, profile, label or weight edits; no lexical rescue of typed rejections.

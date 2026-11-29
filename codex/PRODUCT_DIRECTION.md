@@ -1,5 +1,17 @@
 # Mục tiêu và định hướng sản phẩm
 
+## Coverage và nguồn đầy đủ trước khi khóa đánh giá — 2026-11-29
+
+Theo yêu cầu triển khai sau đánh giá khách quan, giữ kiến trúc reader → database/engine
+→ writer; ưu tiên phân loại điểm chặn và nguồn đầy đủ chưa dùng trước khi mở rộng
+grammar trên cùng tập24nguồn. Tin liên quan cấp công ty có thể là bối cảnh có điều kiện;
+push cần tiêu chí ưu tiên riêng. Engine dùng sự kiện/ngữ nghĩa đã chuẩn hóa và phạm vi
+kinh doanh có nguồn, không phát triển bằng ngoại lệ từng ticker/headline. Phần này thay
+thứ tự mở rộng shipment/licensing ngay trước khi chẩn đoán; các mục tiêu đó vẫn còn.
+Đọc [protocol](../docs/coverage-diagnosis-and-source-pilot.md). Chẩn đoán37ca không phải
+đã sửa37ca; pilot4nguồn/20đơn vị chưa nhãn, chưa phải100cụm hay nghiệm thu sản phẩm.
+
+
 ## Reader → database/engine → writer — quyết định người dùng 2026-11-29
 
 LLM đọc và chuẩn hóa bài báo thành dữ kiện có vị trí nguồn. Database quan hệ và engine

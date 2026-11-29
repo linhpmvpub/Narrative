@@ -1,5 +1,19 @@
 # Quy trình phát triển, tự đánh giá và cải thiện
 
+## Diagnose → complete sources → semantic contracts — 2026-11-29
+
+Apply [coverage/source protocol](../docs/coverage-diagnosis-and-source-pilot.md).
+Join all fixed-reference misses by ID and keep source/fact/profile/trace evidence.
+Separate observed holds, contributing hypotheses and counterfactually demonstrated
+causes; count clusters separately. Retain production successes lost by shadow.
+Predeclare source strata; archive and review full bodies, preserve failures/bias.
+Check URL/title/body AND raw SEC/profile economic overlap before freezing predictions.
+Preserve and supersede invalidated freezes, never edit sealed data or relabel misses.
+No new labels means no new quality score. Small pilot and current-profile historical
+articles are neither100cluster acceptance nor point-in-time backtest. Measure source,
+extraction, retrieval, decisions, priority and writer separately before broadening rules.
+
+
 ## Workflow authority update — 2026-11-29
 
 Apply the [reader/engine/writer contract](../docs/reader-engine-writer.md) on each new task.

@@ -1,5 +1,16 @@
 # Hướng dẫn cho agent làm việc trong repository
 
+## Current work order — coverage diagnosis before grammar expansion (2026-11-29)
+
+Read [coverage diagnosis/source protocol](docs/coverage-diagnosis-and-source-pilot.md)
+with the required direction/workflow files. Company relevance and push priority are
+separate targets. Diagnose source, reader, event contract and profile scope before
+patching; do not use repeated syntax fixes on the same24sources as the main loop.
+New-source screening includes raw HTML/text/SEC/profile economic-event overlap,
+not only URLs or JSON titles. Keep current labels and regression losses. The4source
+pilot is unlabeled and is not the final100cluster freeze; see latest checkpoint.
+
+
 ## Phân công LLM và engine — quyết định 2026-11-29
 
 Theo yêu cầu mới: LLM đọc/chuẩn hóa bài; database và engine quyết định công ty, quan hệ,

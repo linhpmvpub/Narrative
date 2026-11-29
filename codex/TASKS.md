@@ -1,5 +1,16 @@
 # TASKS — implementation execution checklist
 
+## Current next steps after coverage diagnosis — 2026-11-29
+
+- [x] Classify all37shadow misses/11clusters with pinned source/fact/profile/trace evidence;14context,14event-role,4profile,5source-identity. Preserve1production success missed by shadow; no labels/runtime/weights changed.
+- [x] Try18full-source candidates;9captures,9HTTP403; exclude5used/related events after JSON and raw SEC review. Final4sources/20units with production baseline locked,0newlabels/modelcalls. Supersede initial5source freeze; do not use it.
+- [x] 155tests, production10.64/legacy25.18 and shadow29.46 replays unchanged; gate current. Update direction/workflow/L047/report/checkpoint; local data and delivery disabled.
+- [ ] NEXT: separate scoped company context from priority admission; investigate production-to-shadow context loss, without broad lexical rescue or ticker exceptions.
+- [ ] Shared semantic results/backlog and availability/shipment contracts; attribution, actor/product/asset/phase/measure context. Validate existing graph before adding exposures; licensing states remain distinct.
+- [ ] Expand full-source pilot into missing DELL/MU, policy, financing, adverse and background strata through accessible sources; raw economic-event screening before predictions. Run source-only reader on full bodies, preserve failures and compare stage completeness.
+- [ ] Freeze normalized-track predictions before independent AI labels, then unused100cluster study after pipeline readiness; current4source production baseline is not that study. Writer fidelity, draft-feed/correction and user acceptance remain; no live push/cloud.
+
+
 ## Next after normalized access scope — 2026-11-29
 
 - [x] Access profiles with exact sourced relationship consume normalized source roles, same-object company/resource, active/passive checks and current graph; no typed-to-lexical fallback or ticker branches.
