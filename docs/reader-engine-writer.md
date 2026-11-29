@@ -10,15 +10,27 @@ not the company-first product target or the requirement to preserve source evide
 | Write/cite | Local LLM | Vietnamese headline, summary and citation objects | Cannot change/add selected companies, relations or priority |
 | Validate/preview | Code | Source-backed citations plus immutable engine decisions | Current source/profile/policy recheck; no actual sending |
 
-The default `source_reader` selects an exact source substring and its zero-based occurrence
-within a passage. Repeated names are distinguishable without asking the model to calculate
-token or character positions. Code computes exact offsets and revision-bound fact IDs.
-An absent quote, invalid occurrence, changed source or withdrawn revision fails closed.
+The default `source_reader` V3 selects an exact source substring. Code resolves a unique
+literal match directly; only repeated text needs a valid zero-based occurrence. A redundant
+incorrect occurrence for a unique quote is retained in the raw draft and recorded separately
+as `UNIQUE_LITERAL_SOURCE_POSITION`, never used to invent or change text. Repeated names
+are distinguishable without asking the model to calculate token or character positions.
+Code computes exact offsets and revision-bound fact IDs. An absent quote, ambiguous repeated
+selection, changed source or withdrawn revision fails closed. V2 keeps its strict occurrence
+semantics and separate IDs for historical verification; old failed outputs are not overwritten.
 Literal alignment still does not prove semantic actor/action selection or phase correctness;
 group and phase remain model interpretations. `source_normalization` retains the first token
 selection contract and verifier for historical replay: the actual24-source trial showed
 syntactically valid but semantically shifted ranges and two invalid-range source failures.
 Do not silently reinterpret these old drafts under the new reader contract.
+
+The workflow uses the V4 partial-compilation envelope around V3 selections. Each invalid
+assertion is retained with its index, proposal and rejection reason; independently valid
+assertions continue. Source withdrawal, revision/time failure and malformed/unbounded
+envelopes still block the whole input. All-invalid outputs are held without an engine
+fallback. Partial coverage is explicit in assessment, writer packet, preview and report;
+it must not be called complete extraction. Reverification also authenticates rejected
+assertions and the partial flag. Historical strict V1/V2/V3 contracts remain unchanged.
 
 `normalized_assessment` passes the original fact passage through the existing shared
 `company_discovery` and `company_assessment` engines. Issuer decisions require the exact

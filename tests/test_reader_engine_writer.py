@@ -280,7 +280,8 @@ def test_complete_runner_no_model_decision_stage(benchmark, tmp_path):
         workflow.run(directory, sha, tmp_path / "run", ReaderWriter())
 
 
-def test_positive_reader_engine_writer_runner(benchmark, tmp_path, monkeypatch):
+@pytest.mark.parametrize("partial", [False, True])
+def test_positive_reader_engine_writer_runner(benchmark, tmp_path, monkeypatch, partial):
     import json
 
     class Positive(Synthetic):
@@ -293,6 +294,8 @@ def test_positive_reader_engine_writer_runner(benchmark, tmp_path, monkeypatch):
                     facts = [dict(passage=p["id"], actor={"text": "Fjord", "occurrence": 0},
                         action={"text": "reports", "occurrence": 0}, asset={"text": "financial results", "occurrence": 0},
                         group="results", phase="REPORTED", negated=False)]
+                    if partial:
+                        facts.append({**facts[0], "action": {"text": "invented event", "occurrence": 0}})
                 content = {"facts": facts}
             else:
                 assert prompt == writer.PROMPT and "graph" not in packet
@@ -318,6 +321,9 @@ def test_positive_reader_engine_writer_runner(benchmark, tmp_path, monkeypatch):
     assert len(list(out.glob("*-writer-call.json"))) == 1
     assert not list(out.glob("*-graph-call.json"))
     assert read(out / "preview-feed.json")["cards"][0]["engine_decision"]["decision_owner"] == "DATABASE_AND_ENGINE"
+    assert result["partial_sources"] == int(partial)
+    assert result["rejected_assertions"] == int(partial)
+    assert read(out / "preview-feed.json")["cards"][0]["normalization_partial"] is partial
 
 
 def quote_case(occurrence=0):
@@ -326,6 +332,44 @@ def quote_case(occurrence=0):
         action={"text": "reports", "occurrence": 0}, asset={"text": "financial results", "occurrence": 0},
         group="results", phase="REPORTED", negated=False)]}
     return source, raw
+
+
+def test_partial_reader_isolates_assertions_with_trace_and_verifiable_citations():
+    source, raw = quote_case()
+    raw["facts"].append({**raw["facts"][0], "action": {"text": "invented event", "occurrence": 0}})
+    facts = quoted_reader.compile_partial(source, raw, NOW)
+    assert facts["partial"] and len(facts["facts"]) == len(facts["rejected_assertions"]) == 1
+    assert facts["rejected_assertions"][0]["index"] == 1
+    assert facts["rejected_assertions"][0]["proposal"] == raw["facts"][1]
+    sf.verify(facts, source, NOW)
+    citation = sf.citations([facts["facts"][0]["id"]], facts, source, NOW)[0]
+    assert citation["quote"] == source["text"] and "invented event" not in citation["quote"]
+
+
+@pytest.mark.parametrize("fault", ["withdrawn", "revision", "partial_flag", "rejected_proposal"])
+def test_partial_reader_never_recovers_invalid_source_or_tampered_history(fault):
+    source, raw = quote_case()
+    raw["facts"].append({"invalid": True})
+    facts = quoted_reader.compile_partial(source, raw, NOW)
+    if fault == "withdrawn":
+        source["status"] = "WITHDRAWN"
+        with pytest.raises(ValueError):
+            quoted_reader.compile_partial(source, raw, NOW)
+    elif fault == "revision":
+        source["revision"] = "changed"
+    elif fault == "partial_flag":
+        facts["partial"] = False
+    else:
+        facts["rejected_assertions"] = []
+    with pytest.raises(ValueError):
+        sf.verify(facts, source, NOW)
+
+
+@pytest.mark.parametrize("raw", [{"facts": [], "priority": True}, {"facts": "wrong"}, {"facts": [{}] * 65}])
+def test_partial_reader_rejects_malformed_or_unbounded_envelope(raw):
+    source, _ = quote_case()
+    with pytest.raises(ValueError, match="envelope"):
+        quoted_reader.compile_partial(source, raw, NOW)
 
 
 def test_quoted_reader_resolves_repeated_names_without_token_arithmetic():
@@ -348,6 +392,35 @@ def test_wrong_occurrence_cannot_borrow_other_occurrence_action(discovery):
     source.update(available_at=at.isoformat(), published_at=at.isoformat())
     facts = quoted_reader.compile_facts(source, raw, at)
     assert not assess(facts, source, {"example": load_bundle(root)}, at)["decisions"][0]["selected"]
+
+
+@pytest.mark.parametrize("occurrence", [None, 0, 1, 20])
+def test_unique_quote_position_is_source_proven_without_guessing(occurrence):
+    source, raw = quote_case()
+    raw["facts"][0]["action"]["occurrence"] = occurrence
+    facts = quoted_reader.compile_facts(source, raw, NOW)
+    assert facts["extraction"] == raw
+    assert facts["facts"][0]["action"] == {"start": 6, "end": 13, "text": "reports"}
+    assert bool(facts["facts"][0].get("selection_resolution")) == (occurrence not in (None, 0))
+    sf.verify(facts, source, NOW)
+    if occurrence != 0:
+        with pytest.raises(ValueError):
+            quoted_reader.compile_facts(source, raw, NOW, version="SOURCE_QUOTED_FACTS_V2")
+
+
+def test_repeated_quote_without_occurrence_remains_ambiguous():
+    source, raw = quote_case()
+    raw["facts"][0]["actor"]["occurrence"] = None
+    with pytest.raises(ValueError):
+        quoted_reader.compile_facts(source, raw, NOW)
+
+
+def test_historical_v2_facts_keep_original_version_ids_and_verification():
+    source, raw = quote_case()
+    old = quoted_reader.compile_facts(source, raw, NOW, version="SOURCE_QUOTED_FACTS_V2")
+    new = quoted_reader.compile_facts(source, raw, NOW)
+    assert old["facts"][0]["id"] != new["facts"][0]["id"]
+    sf.verify(old, source, NOW)
 
 
 @pytest.mark.parametrize("fault", ["absent", "occurrence", "negative", "foreign", "priority", "changed", "withdrawn"])

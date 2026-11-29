@@ -59,6 +59,7 @@ def packet(decision):
         cards.append({"id": row["id"], "company_id": row["company_id"], "ticker": row["ticker"],
                       "priority": row["priority"], "rank": row["rank"], "facts": facts})
     return {"version": VERSION, "decision_sha256": digest(decision), "cards": cards,
+            "normalization_partial": decision["normalization_partial"],
             "delivery": "disabled", "financial_effect": "UNKNOWN",
             "source_coverage": "SELECTED_ASSERTIONS_ONLY_OTHER_ARTICLE_DETAILS_MAY_EXIST",
             "unknown_effect_meaning": "ENGINE_HAS_NOT_QUANTIFIED_EFFECT_NOT_A_CLAIM_OF_NONDISCLOSURE"}
@@ -103,6 +104,7 @@ def finalize(raw, decision, fact_set, source, bundles, at, *, expected_decision_
             "citations": [citations[i] for i in ids], "engine_decision": row,
             "writer_proposal": copy, "decision_sha256": expected_decision_sha256,
             "source_key": fact_set["source_key"], "status": "LOCAL_PREVIEW_NOT_DELIVERY_APPROVAL",
+            "normalization_partial": decision["normalization_partial"],
             "semantic_verification": "UNVERIFIED_GENERATED_WORDING",
             "delivery": "disabled"})
     return {"version": VERSION, "cards": cards, "delivery": "disabled",

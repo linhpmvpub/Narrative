@@ -45,8 +45,11 @@ def run(directory, expected, output, analyst=None):
                 write(output / f"{index:03d}-reader-packet.json", packet)
                 raw = analyst.generate(packet, reader.PROMPT, reader.response_schema(packet))
                 write(output / f"{index:03d}-reader-call.json", raw)
-                facts = reader.compile_facts(source, parse_json_response(raw), at)
+                facts = reader.compile_partial(source, parse_json_response(raw), at)
                 write(output / f"{index:03d}-facts.json", facts)
+                record.update(partial=facts["partial"], rejected_assertions=len(facts["rejected_assertions"]))
+                if facts["rejected_assertions"] and not facts["facts"]:
+                    raise ValueError("No valid source assertions; no engine fallback")
                 record.update(stage="ENGINE", facts=len(facts["facts"]))
                 decision = assess(facts, source, bundles, at)
                 write(output / f"{index:03d}-engine.json", decision)
@@ -81,11 +84,14 @@ def run(directory, expected, output, analyst=None):
     rows = read(Path(p["freeze"]) / "inputs.json")
     reference = cb.load_reference(p["reference"], p["reference_sha256"], p["freeze_sha256"])
     complete = len(predictions) == len(rows)
-    report = {"version": "READER_ENGINE_WRITER_V1", "model": analyst.identity if analyst else None,
+    report = {"version": "READER_ENGINE_WRITER_V2", "normalization_compiler": reader.PARTIAL_VERSION,
+        "model": analyst.identity if analyst else None,
         "sources": len(records), "engine_units": len(predictions), "expected_units": len(rows),
         "status": "COMPLETED" if all(r["status"] == "COMPLETED" for r in records) else "INCOMPLETE",
         "engine_benchmark": cb.score(rows, predictions, reference["labels"]) if complete else None,
         "records": records, "preview_cards": len(cards), "push_sent": 0, "delivery": "disabled",
+        "partial_sources": sum(bool(r.get("partial")) for r in records),
+        "rejected_assertions": sum(r.get("rejected_assertions", 0) for r in records),
         "reference": "EXPOSED_AI_DEVELOPMENT_NOT_BLIND_OR_HUMAN_GOLD",
         "limitations": ["Literal source alignment does not prove actor/phase semantics",
             "Engine retains existing shared discovery coverage limits",

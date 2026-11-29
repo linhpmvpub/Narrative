@@ -112,6 +112,8 @@ def assess(fact_set, source, bundles, at):
         row["id"] = "d:" + digest([VERSION, fact_set, at.isoformat(), row])
         result.append(row)
     return {"version": VERSION, "as_of": at.isoformat(), "source_key": fact_set["source_key"],
+            "normalization_partial": fact_set.get("partial", False),
+            "rejected_assertion_count": len(fact_set.get("rejected_assertions", [])),
             "fact_set_sha256": digest(fact_set), "company_policy_sha256": digest(policy),
             "decisions": result, "citations": citations(list(facts), fact_set, source, at),
             "delivery": "disabled"}
