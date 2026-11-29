@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-29",
+  "runtime_commit": "ad7f12e2e008dfeea988ced89f6adada365e3aa9",
+  "reference_kind": "EXPOSED_AI_DEVELOPMENT_NOT_BLIND_OR_HUMAN_GOLD",
+  "production": {
+    "company_effectiveness": 10.64,
+    "legacy_effectiveness": 25.18,
+    "decision_changes": 0
+  },
+  "experimental_paired": {
+    "reader": "ARCHIVED_V2_OUTPUTS_UNCHANGED",
+    "compiler": "SOURCE_PARTIAL_QUOTED_FACTS_V4",
+    "sources": 24,
+    "engine_units": 120,
+    "expected_units": 120,
+    "partial_sources": 3,
+    "rejected_assertions": 3,
+    "literal_assertions": 67,
+    "unknown_actors": 62,
+    "company_effectiveness": 0.0,
+    "relevance": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 51,
+      "fn": 45,
+      "unresolved": 24,
+      "pairs": 120,
+      "clusters": 24,
+      "positive_clusters": 11,
+      "negative_clusters": 11,
+      "selected_positive_clusters": 0,
+      "selected_unresolved": 0,
+      "precision": null,
+      "recall": 0.0,
+      "unresolved_fraction": 0.2,
+      "f1": 0.0,
+      "resolved_fraction": 0.8
+    },
+    "priority": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 64,
+      "fn": 23,
+      "unresolved": 33,
+      "pairs": 120,
+      "clusters": 24,
+      "positive_clusters": 7,
+      "negative_clusters": 15,
+      "selected_positive_clusters": 0,
+      "selected_unresolved": 0,
+      "precision": null,
+      "recall": 0.0,
+      "unresolved_fraction": 0.275,
+      "f1": 0.0,
+      "resolved_fraction": 0.725
+    },
+    "selected_companies": 0,
+    "writer_calls": 0,
+    "preview_cards": 0
+  },
+  "current_prompt_probe": {
+    "sources": 1,
+    "reader_calls": 1,
+    "literal_assertions": 2,
+    "unknown_actors": 2,
+    "selected_companies": 0,
+    "sampling": "EXPOSED_TARGETED_DEVELOPMENT_PROBE"
+  },
+  "actual_calls_saved": 61,
+  "cached_replay_calls": 48,
+  "earlier_writer_review": "DEVELOPER_REJECT_FOR_PUBLICATION_UNSUPPORTED_NONDISCLOSURE_AND_LANGUAGE",
+  "tests": {
+    "focused_passed": 133,
+    "known_warnings": 1,
+    "mypy_files": 194
+  },
+  "delivery": "disabled",
+  "push_sent": 0,
+  "production_integration": false,
+  "limitations": [
+    "No quality gain demonstrated",
+    "Source roles and phase not semantically verified",
+    "Engine retains lexical coverage limits",
+    "Generated prose not independently verified",
+    "No 100-cluster freeze or fresh labels",
+    "No live feed/queue integration"
+  ],
+  "ci": {
+    "run": 46237085937,
+    "conclusion": "success",
+    "sqlite_passed": 2186,
+    "postgresql_passed": 2186,
+    "dependency_audits": 2,
+    "syntax_smoke": 8,
+    "actor_smoke": 8
+  }
+}

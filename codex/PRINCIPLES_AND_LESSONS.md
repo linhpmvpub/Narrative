@@ -1,5 +1,14 @@
 # Nguyên tắc và bài học phát triển
 
+## L041 — Separate authority, execution completeness and semantic quality (2026-11-29)
+
+- LLM reads article assertions and writes presentation; database/engine owns company/relationship scope, priority and optional narrative linkage. Writer cannot change a decision or turn unknown engine effects into claims that a publisher withheld information. Source actor and affected company are distinct.
+- Token indices burden the reader with arithmetic; literal selections plus source-resolved unique positions avoid that problem. Repeated names still need explicit occurrence. Preserve old contract semantics, raw proposals and resolution traces instead of silently repairing output.
+- One invalid assertion should not discard independently valid assertions. Record rejected drafts and partial coverage; source integrity/revision/time failures still invalidate the whole input. All-invalid outputs are held, not manufactured negatives.120completed company evaluations can coexist with incomplete article extraction.
+- Exact quotes do not prove actor/action/phase semantics or faithful generated prose. The current paired trial has62unknown actors in67literal facts and0selections; one earlier writer had unsupported nondisclosure wording. Report these failures and do not promote previews because tests pass.
+- Benchmark architecture and product benefit separately. Production10.64does not become the new branch's score; its complete paired replay scores0.00. Cached24reader outputs are not24new calls. Current-prompt one-source probe is not cohort evidence; exposed references never become fresh blind data.
+- General event-role extraction and typed-event consumption by the shared engine are the next product bottlenecks. Avoid both ticker patches and endless validator additions. Narrative remains downstream; measured source fidelity and company coverage must improve before automated publishing.
+
 ## L040 — Unknown actors are not automatically misses; audit the source layer first (2026-11-29)
 
 - Real source-only calls on24RSSexcerpts returned44literal assertions from22valid sources, with21unknown actors. The longer-source sample passed only2/8passages. Count invalid source spans, repeated-name ambiguity, explicit missing subjects, generic/metric subjects and unresolved references separately; an empty actor is not proof of a false negative.

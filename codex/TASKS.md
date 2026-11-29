@@ -1,5 +1,15 @@
 # TASKS — implementation execution checklist
 
+## Current authority split — 2026-11-29 (supersedes older graph-LLM NEXT items)
+
+- [x] Local source-only reader → deterministic database/engine company and narrative assessment → LLM citation/prose writer, with source/profile/policy revalidation and no sending.
+- [x] Literal source selections, repeated-name positions, isolated invalid assertions with explicit partial coverage; historical contracts and failed actual calls retained.
+- [x]133focused tests, lint/mypy, both fixed benchmark replays/quality gate; actual local experiments and paired replay. Production10.64/legacy25.18unchanged; experimental complete branch0.00,0cards. This is not real product-quality acceptance.
+- [ ] NEXT: generic source actor/action/asset and event-phase extraction, including headlines/finite clauses and multiple events; measure missing and wrong roles separately, never fill actors from graph.
+- [ ] Consume typed normalized events through a shared relationship/event rule catalog; current lexical passage discovery remains the recall bottleneck. Preserve engine ownership, scope and sourced database conditions; no ticker/headline exceptions.
+- [ ] Prove Vietnamese writer fidelity on real selected events; exact citations do not validate prose. Integrate only validated drafts with private feed and revision/withdrawal cancellation, watchlists and disabled push queue.
+- [ ] After real-source end-to-end quality improves, freeze100unused economic clusters and predictions before independentAIlabels. No fresh labels or100clusterfreeze in this implementation; arbitrary narrative outcomes and financial magnitude remain later work.
+
 ## Real-source extraction audit — 2026-11-29
 
 - [x] Run32actual local source-only calls: all24exposed RSS inputs plus8deterministically selected full-body-derived passages. Keep invalid raw outputs and freeze selection before calls; no graph/labels supplied.

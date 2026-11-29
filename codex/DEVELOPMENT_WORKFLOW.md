@@ -1,5 +1,16 @@
 # Quy trình phát triển, tự đánh giá và cải thiện
 
+## Workflow authority update — 2026-11-29
+
+Apply the [reader/engine/writer contract](../docs/reader-engine-writer.md) on each new task.
+Evaluate source extraction, engine company/relationship decisions and final wording separately.
+Reader sees source only; engine owns decisions; writer receives immutable decisions and cited
+facts. Preserve partial/rejected extraction records and source revision checks. Report actual
+versus replayed calls and complete versus incomplete denominators. Keep production and shadow
+scores distinct; source-valid JSON is not semantic quality or permission to send notifications.
+Company coverage remains first; narratives consume that foundation. Next implementation targets
+shared actor/event roles and typed-event engine input before more model swaps or100blindclusters.
+
 ## Company benchmark now active — 2026-11-28
 
 Read [../docs/company-benchmark.md](../docs/company-benchmark.md) and [../docs/company-assessment.md](../docs/company-assessment.md).
