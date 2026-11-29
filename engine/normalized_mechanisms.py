@@ -61,6 +61,11 @@ def event_candidates(fact, text, policy):
         return [], "SOURCE_EVENT_OR_PHASE_REQUIRED"
     if re.search(policy["excluded_objects"], asset["text"], re.I):
         return [], "NONOPERATING_OBJECT"
+    if re.search(policy["scaling_action"], action["text"], re.I):
+        if (not re.search(policy["capacity_asset"], asset["text"], re.I)
+                or re.search(policy["financial_asset"], asset["text"], re.I)
+                or re.match(r"\s*" + policy["financial_asset"], text[asset["end"]:], re.I)):
+            return [], "CAPACITY_MEASURE_REQUIRED"
     if action["end"] <= asset["start"]:
         if not re.fullmatch(policy["action_asset_bridge"], text[action["end"]:asset["start"]], re.I):
             return [], "ACTION_ASSET_LINK_UNRESOLVED"
@@ -152,7 +157,9 @@ def matches(binding, rule, fact, article, bundle, at):
                 reason = infrastructure["reason"]
                 continue
         group = playbook["groups"][event["playbook_group"]]
-        phase = "FORWARD_LOOKING" if fact["phase"] == "PLAN" or re.search(r"\b(?:will|plans? to|intends? to)\b", text, re.I) else "SOURCE_REPORTED_ACTIVITY"
+        forward = (fact["phase"] == "PLAN" or re.search(r"\b(?:will|plans? to|intends? to)\b", text, re.I)
+                   or re.search(policy["forward_action"], roles["action"]["text"], re.I))
+        phase = "FORWARD_LOOKING" if forward else "SOURCE_REPORTED_ACTIVITY"
         trace = {**audit, "allowed": True, "reason": "NORMALIZED_EVENT_WITH_REVIEWED_PROFILE_SCOPE",
             "mechanism_id": event["id"], "event_type": event["event_type"], "playbook_group": event["playbook_group"],
             "source_driver_channel": group["channel"], "conditions": group["conditions"],

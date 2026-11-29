@@ -161,6 +161,32 @@ def test_catalog_trace_tampering_cannot_set_priority(discovery):
     assert catalog()[0]["delivery"] == "disabled"
 
 
+@pytest.mark.parametrize("actor", ["Larch", "Tern Industries"])
+@pytest.mark.parametrize("action,asset,phase", [
+    ("to double", "a data center footprint", "FORWARD_LOOKING"),
+    ("tripled", "its data center capacity", "SOURCE_REPORTED_ACTIVITY"),
+    ("to halve", "its data center capacity", "FORWARD_LOOKING"),
+])
+def test_capacity_scaling_preserves_plans_without_inventing_quantities(discovery, actor, action, asset, phase):
+    _, data, at = discovery
+    _, bundle = scoped_bundle(data)
+    source, fs = facts(f"{actor} {action} {asset}.", at, actor, action, asset)
+    row = assess(fs, source, {"test": bundle}, at)["decisions"][0]
+    assert row["selected"] and row["priority"]
+    mechanism = row["facts"][0]["discoveries"][0]["normalized_mechanism"]
+    assert mechanism["phase"] == phase and mechanism["event_type"] == "FACILITY_PROJECT"
+    assert row["direction"] == row["financial_magnitude"] == row["horizon"] == "UNKNOWN"
+    assert all(v == "UNKNOWN" for v in mechanism["required_parameters"].values())
+
+
+@pytest.mark.parametrize("asset", ["data center profits", "data center revenue", "data center prices", "data center capacity revenue"])
+def test_financial_metric_scaling_is_not_facility_capacity(discovery, asset):
+    _, data, at = discovery
+    _, bundle = scoped_bundle(data)
+    source, fs = facts(f"Larch doubled {asset}.", at, "Larch", "doubled", asset)
+    assert not assess(fs, source, {"test": bundle}, at)["decisions"][0]["selected"]
+
+
 def test_catalog_revision_invalidates_pending_writer(discovery, tmp_path, monkeypatch):
     import json
 

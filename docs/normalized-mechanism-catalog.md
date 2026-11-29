@@ -9,7 +9,7 @@ the reader's event-group label is diagnostic, not authority to select a company.
 
 | Source event | Required existing profile scope | Playbook |
 | --- | --- | --- |
-| Facility construction, opening, expansion or contraction | Data-center facility/infrastructure activity and demand exposure | capacity |
+| Facility construction, opening, expansion or contraction, including explicit footprint/capacity scaling | Data-center facility/infrastructure activity and demand exposure | capacity |
 | Compute deployment or installation | AI-compute or explicitly sourced named product | demand |
 | Financing committed/obtained for a deployment asset | Declared financing activity or exact project-finance relationship | financing |
 | Product integration | Explicitly sourced named product and integration activity | technology |
@@ -53,8 +53,13 @@ catalog hash participates in engine decisions and writer revalidation.
 ## Evidence and limitations
 
 Synthetic rename/metamorphic, negative-scope and lifecycle tests establish contract
-behavior, not market usefulness. The pinned 24-source, 51-reader-fact replay on
-2026-11-29 recovered no additional real matches: experimental score remains 8.73/100.
+behavior, not market usefulness. Initial catalog replay on 24 sources/51 reader facts
+recovered no additional real matches (8.73/100). Adding the shared capacity-scaling
+family recovered three company contexts from one source cluster (19.96/100). An
+infinitive headline remains a plan even if the reader called it REPORTED; footprint
+scaling is not revenue/profit/price scaling. No number or financial coefficient is
+calculated from words such as double/triple/halve. The gain is exposed development
+evidence from one cluster, not a new independent quality study.
 Production company score remains 10.64 and legacy regression score 25.18. These are
 exposed AI references, not fresh blind/human evidence or product completion percentages.
 

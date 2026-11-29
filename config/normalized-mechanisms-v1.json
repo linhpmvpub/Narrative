@@ -13,6 +13,10 @@
   "clause_boundary": "[;!?]|\\b(?:while|whereas|but)\\b",
   "action_asset_bridge": "\\s*(?:(?:a|an|the|new|its|this|that|for|to|in|on|of|build|construct|develop|expand|funding|financing|capital|funds|loan|loans|credit|facility|million|billion|USD|and)\\b\\s*|[$£€]?\\d[\\d,.]*\\s*)*",
   "facility_components": "^\\s*(?:['’]s\\s*)?(?:software|cooling|chips?|servers?|GPUs?|CPUs?|processors?|networking|storage|power supplies|equipment|services|solutions)\\b",
+  "forward_action": "^\\s*to\\s+|\\b(?:plans?|intends?)\\b",
+  "scaling_action": "\\b(?:doubl(?:e|es|ed|ing)|tripl(?:e|es|ed|ing)|halv(?:e|es|ed|ing))\\b",
+  "capacity_asset": "\\b(?:capacity|footprint|number|sites?|facilit(?:y|ies)|campus(?:es)?)\\b",
+  "financial_asset": "\\b(?:profits?|revenues?|sales|prices?|valuations?|earnings|margins?)\\b",
   "blocked_source": "\\b(?:not|never|denied|rumou?rs?|could|might|would|if|cancel(?:led|ed)|abandoned)\\b",
   "finance_marker": "\\b(?:funds?|funding|financing|finances?|financed|loans?|debt|capital|credit facility|bonds?|invest(?:s|ed|ing|ment)?)\\b|[$£€]\\s*\\d",
   "rules": [
@@ -23,7 +27,7 @@
       "markets": ["DATA_CENTER"],
       "playbook_group": "capacity",
       "reader_groups": ["capacity", "demand"],
-      "action": "\\b(?:builds?|built|building|construct(?:s|ed|ing)?|opens?|opened|opening|expands?|expanded|expanding|closes?|closed|reduces?|reduced|develops?|developed|developing|announces?|announced)\\b",
+      "action": "\\b(?:builds?|built|building|construct(?:s|ed|ing)?|opens?|opened|opening|expands?|expanded|expanding|closes?|closed|reduces?|reduced|develops?|developed|developing|announces?|announced|doubl(?:e|es|ed|ing)|tripl(?:e|es|ed|ing)|halv(?:e|es|ed|ing))\\b",
       "actor_required": false,
       "finance_required": false
     },
