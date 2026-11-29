@@ -1,0 +1,64 @@
+{
+  "version": "NORMALIZED_MECHANISMS_V1",
+  "delivery": "disabled",
+  "status": "EXPLICIT_UNCALIBRATED_SOURCE_CONTEXT_RULES",
+  "max_window_chars": 1200,
+  "relation_types": ["AFFECTS_DEMAND"],
+  "intents": ["DEMAND", "DEPLOYMENT"],
+  "markets": {
+    "DATA_CENTER": "\\b(?:data[ -]?cent(?:er|re)s?|datacent(?:er|re)s?)\\b",
+    "AI_COMPUTE": "\\b(?:GPUs?|AI (?:supercomputers?|compute|infrastructure)|accelerated computing)\\b"
+  },
+  "excluded_objects": "\\b(?:software|consulting|conference|survey|strategy|rules?|regulations?|legislation|polic(?:y|ies)|stocks?|shares?|credit yields?|capital city)\\b",
+  "clause_boundary": "[;!?]|\\b(?:while|whereas|but)\\b",
+  "action_asset_bridge": "\\s*(?:(?:a|an|the|new|its|this|that|for|to|in|on|of|build|construct|develop|expand|funding|financing|capital|funds|loan|loans|credit|facility|million|billion|USD|and)\\b\\s*|[$£€]?\\d[\\d,.]*\\s*)*",
+  "facility_components": "^\\s*(?:['’]s\\s*)?(?:software|cooling|chips?|servers?|GPUs?|CPUs?|processors?|networking|storage|power supplies|equipment|services|solutions)\\b",
+  "blocked_source": "\\b(?:not|never|denied|rumou?rs?|could|might|would|if|cancel(?:led|ed)|abandoned)\\b",
+  "finance_marker": "\\b(?:funds?|funding|financing|finances?|financed|loans?|debt|capital|credit facility|bonds?|invest(?:s|ed|ing|ment)?)\\b|[$£€]\\s*\\d",
+  "rules": [
+    {
+      "id": "facility_capacity",
+      "event_type": "FACILITY_PROJECT",
+      "profile_events": ["FACILITY_PROJECT", "INFRASTRUCTURE_DEVELOPMENT"],
+      "markets": ["DATA_CENTER"],
+      "playbook_group": "capacity",
+      "reader_groups": ["capacity", "demand"],
+      "action": "\\b(?:builds?|built|building|construct(?:s|ed|ing)?|opens?|opened|opening|expands?|expanded|expanding|closes?|closed|reduces?|reduced|develops?|developed|developing|announces?|announced)\\b",
+      "actor_required": false,
+      "finance_required": false
+    },
+    {
+      "id": "compute_deployment",
+      "event_type": "COMPUTE_DEPLOYMENT",
+      "profile_events": ["COMPUTE_DEPLOYMENT"],
+      "markets": ["AI_COMPUTE", "NAMED_PRODUCT"],
+      "playbook_group": "demand",
+      "reader_groups": ["capacity", "demand", "technology", "supply"],
+      "action": "\\b(?:deploy(?:s|ed|ing)?|install(?:s|ed|ing)?|commission(?:s|ed|ing)?|launch(?:es|ed|ing)?)\\b",
+      "actor_required": false,
+      "finance_required": false
+    },
+    {
+      "id": "project_financing",
+      "event_type": "PROJECT_FINANCING",
+      "profile_events": ["PROJECT_FINANCING"],
+      "markets": ["DATA_CENTER", "AI_COMPUTE"],
+      "playbook_group": "financing",
+      "reader_groups": ["financing"],
+      "action": "\\b(?:secur(?:es?|ed|ing)|obtain(?:s|ed|ing)?|rais(?:es?|ed|ing)|commit(?:s|ted|ting)?|provid(?:es?|ed|ing)|arrang(?:es?|ed|ing)|financ(?:es?|ed|ing)|fund(?:s|ed|ing)?|invest(?:s|ed|ing)?)\\b",
+      "actor_required": true,
+      "finance_required": true
+    },
+    {
+      "id": "product_integration",
+      "event_type": "PRODUCT_INTEGRATION",
+      "profile_events": ["PRODUCT_INTEGRATION"],
+      "markets": ["NAMED_PRODUCT"],
+      "playbook_group": "technology",
+      "reader_groups": ["technology", "capacity", "demand"],
+      "action": "\\b(?:integrat(?:es?|ed|ing)|incorporat(?:es?|ed|ing)|complement(?:s|ed|ing)?)\\b",
+      "actor_required": false,
+      "finance_required": false
+    }
+  ]
+}

@@ -41,6 +41,15 @@ def assess(item, discoveries):
                     issuer_development = True
                     signals.append({**span, "phase": event["phase"] if event else "SOURCE_REPORTED", "driver_direction": "UNKNOWN",
                                     "rule_id": discovery["rule_id"]})
+        elif discovery.get("normalized_mechanism"):
+            from engine.normalized_mechanisms import attention as normalized_attention
+
+            decision = normalized_attention(discovery, unit.get("title", ""))
+            decisions.append(decision)
+            if decision["eligible"]:
+                signals.append({**decision["source_window"], "rule_id": discovery["rule_id"],
+                                "event_type": decision["event_type"], "phase": decision["phase"],
+                                "driver_direction": "UNKNOWN", "catalog_sha256": decision["catalog_sha256"]})
         else:
             matches = [{**s, "routing_contract": discovery["routing_contract"]} for s in spans]
             activity = source_activity(context, [{"matches": matches,

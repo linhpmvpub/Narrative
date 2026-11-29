@@ -11,9 +11,10 @@ from engine.core_activity import assess as narrative_assess
 from engine.core_decisions import POLICY as NARRATIVE_POLICY
 from engine.ingestion.contracts import digest
 from engine.news_framework import eligible_route
+from engine.normalized_mechanisms import catalog, supported
 from engine.source_facts import aware, citations, verify
 
-VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V1"
+VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V2"
 
 
 def overlaps(a, b):
@@ -84,16 +85,26 @@ def assess(fact_set, source, bundles, at):
     if not identities or len(identities) != len(set(identities)) or len(identities) > 20:
         raise ValueError("Unique bounded company universe required")
     result = []
+    mechanism_trace: list[dict] = []
     pub = aware(source["published_at"] or source["available_at"])
     for key, bundle in sorted(bundles.items()):
+        bindings = {b.id: b for b in bundle.factor_bindings}
+        typed_rules = {r.id for r in bundle.company_discovery if r.kind == "FACTOR_EXPOSURE"
+                       and supported(bindings[r.binding_id])}
         rows = []
         for fact in facts.values():
             quote = source["text"][fact["span"]["start"]:fact["span"]["end"]]
             article = {"title": quote, "summary": ""}
             item = {"headline": quote, "excerpt": ""}
-            raw = decisions(bundle, article, at)
+            raw = [d for d in decisions(bundle, article, at) if d["rule_id"] not in typed_rules]
+            trace: list[dict] = []
+            raw.extend(decisions(bundle, article, at, normalized_fact=fact, mechanism_trace=trace))
             found = [s for d in raw if pub >= at - timedelta(days=d["max_news_age_days"])
                      if (s := scoped(d, fact, fact["span"]["start"])) is not None]
+            accepted = {d["rule_id"] for d in found}
+            mechanism_trace.extend({**t, "company_id": bundle.company_id,
+                "discovery_accepted": t["rule_id"] in accepted,
+                "acceptance_meaning": "CURRENT_SOURCE_PROFILE_AND_FACT_SCOPE_NOT_FINANCIAL_VERIFICATION"} for t in trace)
             assessment = company.assess(item, found)
             if fact["negated"] or fact["phase"] not in {"REPORTED", "PLAN"}:
                 assessment.update(priority=False, tier="RELATED_BACKGROUND", rank=policy["tiers"]["RELATED_BACKGROUND"])
@@ -115,5 +126,6 @@ def assess(fact_set, source, bundles, at):
             "normalization_partial": fact_set.get("partial", False),
             "rejected_assertion_count": len(fact_set.get("rejected_assertions", [])),
             "fact_set_sha256": digest(fact_set), "company_policy_sha256": digest(policy),
+            "mechanism_catalog_sha256": catalog()[2], "mechanism_trace": mechanism_trace,
             "decisions": result, "citations": citations(list(facts), fact_set, source, at),
             "delivery": "disabled"}

@@ -52,6 +52,11 @@ def packet(decision):
                 "event_actor": item["event_actor"], "assessment": {
                     k: item["assessment"][k] for k in ("tier", "priority", "direction", "financial_magnitude", "horizon", "explanation")},
                 "normalization": item["normalization"],
+                "normalization_status": "READER_INTERPRETATION_NOT_ENGINE_DECISION",
+                "engine_mechanisms": [{k: d["normalized_mechanism"][k] for k in (
+                    "mechanism_id", "event_type", "phase", "source_driver_channel", "conditions",
+                    "required_parameters", "source_actor_role", "affected_company_role", "financial_impact")}
+                    for d in item["discoveries"] if d.get("normalized_mechanism")],
                 "business_channels": [{k: c[k] for k in ("type", "scope", "conditions")}
                                       for c in item["assessment"]["business_channels"]],
                 "narratives": [{k: n[k] for k in ("id", "title", "stance", "direction", "financial_magnitude", "meaning")}

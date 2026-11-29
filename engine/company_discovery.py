@@ -30,7 +30,7 @@ def validate_exposure(bundle, rule):
     return binding, path, ownership
 
 
-def decisions(bundle, article, at):
+def decisions(bundle, article, at, *, normalized_fact=None, mechanism_trace=None):
     """Current-profile text relevance; callers own source lifecycle/freshness."""
     if at < bundle.available_at:
         return []
@@ -41,28 +41,49 @@ def decisions(bundle, article, at):
     sources = {s.id: s for s in bundle.sources}
     result = []
     for rule in bundle.company_discovery:
+        def withheld(reason, rule_id=rule.id):
+            if normalized_fact is not None and mechanism_trace is not None:
+                mechanism_trace.append({"rule_id": rule_id, "fact_id": normalized_fact["id"],
+                                        "allowed": False, "reason": reason, "delivery": "disabled"})
         if not rule.enabled or not rule.reviewed_at <= at < rule.review_until:
+            withheld("PROFILE_RULE_NOT_CURRENT")
             continue
         route, membership, contract = [], [], None
         entity = None
+        mechanism = None
         if rule.kind == "ISSUER_EVENT":
+            if normalized_fact is not None:
+                continue  # Direct issuer contracts remain a separate source-actor path.
             spans = list(issuer_matches(rule.names, article))
         else:
             binding, route, membership = validate_exposure(bundle, rule)
             if not binding.enabled or not binding.reviewed_at <= at < binding.review_until:
+                withheld("PROFILE_BINDING_NOT_CURRENT")
                 continue
             if any(r.status != "SOURCE_BACKED" or r.known_at > at or not r.valid_from <= at
                    or r.valid_until is not None and at >= r.valid_until for r in [*route, *membership]):
+                withheld("PROFILE_PATH_NOT_CURRENT")
                 continue
             if binding.entity_reference_id:
                 entity = entity_context(bundle, binding.entity_reference_id, article, at)
                 if entity is None:
+                    withheld("SOURCE_ENTITY_CONTEXT_REQUIRED")
                     continue
-            spans = matches(binding, article, bundle=bundle, at=at)
+            if normalized_fact is None:
+                spans = matches(binding, article, bundle=bundle, at=at)
+            else:
+                from engine.normalized_mechanisms import matches as normalized_matches
+
+                spans, mechanism = normalized_matches(binding, rule, normalized_fact, article, bundle, at)
+                if mechanism_trace is not None:
+                    mechanism_trace.append(mechanism)
             if not spans:
                 continue
             qualified = eligible_route(bundle, None, [route], spans, company_scope=rule)
             if qualified is None:
+                if mechanism is not None:
+                    mechanism.update(allowed=False, reason="PROFILE_ROUTING_CONTRACT_REJECTED")
+                withheld("PROFILE_ROUTING_CONTRACT_REJECTED")
                 continue
             _, contract = qualified
         if not spans:
@@ -76,6 +97,7 @@ def decisions(bundle, article, at):
         result.append({"rule_id": rule.id, "kind": rule.kind, "scope": rule.scope,
                        "source_unit": {"title": article.get("title", ""), "summary": article.get("summary", "")},
                        "entity_context": entity,
+                       **({"normalized_mechanism": mechanism} if mechanism and spans else {}),
                        "matches": spans, "path": [serialize(r) for r in route],
                        "membership_path": [serialize(r) for r in membership],
                        "company": nodes[bundle.company_id], "routing_contract": contract,

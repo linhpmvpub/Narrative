@@ -1,0 +1,69 @@
+# Normalized source events and reviewed company mechanisms
+
+The local reader workflow now uses `NORMALIZED_COMPANY_ASSESSMENT_V2` and
+`config/normalized-mechanisms-v1.json`. The reader supplies literal actor/action/asset
+spans. The engine interprets supported events against existing profile contracts;
+the reader's event-group label is diagnostic, not authority to select a company.
+
+## Bounded v1 coverage
+
+| Source event | Required existing profile scope | Playbook |
+| --- | --- | --- |
+| Facility construction, opening, expansion or contraction | Data-center facility/infrastructure activity and demand exposure | capacity |
+| Compute deployment or installation | AI-compute or explicitly sourced named product | demand |
+| Financing committed/obtained for a deployment asset | Declared financing activity or exact project-finance relationship | financing |
+| Product integration | Explicitly sourced named product and integration activity | technology |
+
+The JSON policy contains reusable verbs, market terms, role-link constraints and
+supported event mappings. It contains no tickers, real headlines, company names,
+reference labels or learned financial coefficients. Company/product applicability
+remains data in the reviewed profile. Adding a company does not add code branches.
+The existing mechanism playbook supplies channel descriptions, conditions and
+required parameters; missing parameter values remain UNKNOWN.
+
+## Processing and authority
+
+1. Verify source version, hash, availability/status and literal fact positions.
+2. Translate role offsets within the original passage; do not create a rewritten
+   sentence or borrow words from a title, different assertion or unrelated clause.
+3. Check action–asset linkage, phase/negation, operating asset versus software or
+   component, actor versus possessive/customer context and passive agent roles.
+4. Match a declared event/market/product scope. Reuse profile review clocks, exact
+   exposure and membership paths, source-backed edge status, entity reference,
+   vendor/infrastructure constraints and the common routing contract.
+5. Produce a company discovery and shared ordinal attention assessment. The source
+   actor is distinct from the company with conditional demand exposure. An operator
+   is not automatically a customer or technology supplier. No verified orders,
+   financial magnitude, price prediction, sign or horizon are created.
+6. Project optional narratives after the company decision. The writer packet separates
+   reader interpretation from engine mechanisms and includes conditions/unknowns.
+   Finalization recomputes current decisions; a changed catalog invalidates a pending
+   draft. Exact citations alone do not verify generated prose.
+
+Typed activity/project-finance bindings in this workflow cannot fall back to the
+old lexical matcher after a catalog rejection. Additional unsupported scope contracts
+are held explicitly. Other bindings and direct-issuer contracts retain their current
+paths; price thresholds and actor-free commodity handling are unchanged.
+
+Trace records distinguish a mechanism's scope check (`allowed`) from final discovery
+acceptance after freshness/fact binding (`discovery_accepted`). Trace counts repeat per
+profile/rule/fact and must not be reported as counts of unique source errors. The current
+catalog hash participates in engine decisions and writer revalidation.
+
+## Evidence and limitations
+
+Synthetic rename/metamorphic, negative-scope and lifecycle tests establish contract
+behavior, not market usefulness. The pinned 24-source, 51-reader-fact replay on
+2026-11-29 recovered no additional real matches: experimental score remains 8.73/100.
+Production company score remains 10.64 and legacy regression score 25.18. These are
+exposed AI references, not fresh blind/human evidence or product completion percentages.
+
+This is a bounded source-role consumer, not a complete semantic event parser. It
+still uses shared linguistic rules, rejects ambiguous role links and does not resolve
+cross-sentence references. It cannot recover assertions omitted/misclassified by the
+reader, create missing profile scopes, or validate generated Vietnamese wording.
+Expand common event families and sourced scopes using stage-level evidence; do not
+weaken the source/graph boundaries to fit individual missed headlines.
+
+The workflow remains local preview only. No feed/queue promotion, real notifications,
+new model/provider calls or cloud data upload is introduced by this catalog.
