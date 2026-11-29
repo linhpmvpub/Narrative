@@ -1,5 +1,15 @@
 # Checkpoint tiếp tục phiên sau — cập nhật 2026-11-29
 
+## Same-event source context — mới nhất 2026-11-29
+
+- Followed AGENTS/direction/workflow/principles/tasks. NORMALIZED_COMPANY_ASSESSMENT_V3 + SOURCE_EVENT_CONTEXT_V1 liên kết hai dữ kiện literal cùng passage/source revision và cùng actor position, mệnh đề nối trực tiếp, thông số dự án có nguồn. Cải thiện priority của discovery đã hợp lệ; không đổi relevance/graph/labels/weights, không vá ticker. Giữ EXPLORATORY_INTENT, vốn/công suất vận hành/tác động UNKNOWN. Link là ngữ cảnh có điều kiện, không proof project identity. Writer bắt buộc cả supporting fact citation và revalidation.
+- Cùng 24 RSS /120 units /51 reader facts: nhánh thử **24,85 → 29,46/100**; relevance giữ8TP/0FP/37FN/24U; priority5→8TP,0FP,18→15FN,33U. Cả3 thay đổi từ1 cụm,1 cặp dữ kiện,4 graph routes; đã rà soát toàn bộ. 24 source packets/4 nonempty/8 company entries;0 model calls mới/0 generated news/0 push. Exposed AI reference, không fresh blind/human gold hay bằng chứng generalization.
+- Production **10,64**, legacy **25,18**, zero changes. Pointer linked-company/linked-legacy và gate current. 30 synthetic tests mới/242 focused đạt; Ruff/mypy196 đạt. CI [46257675224](https://github.com/linhpmvpub/Narrative/actions/runs/46257675224) đạt trên runtime `809177ad99885c249f720f17f365c190b3d44c83`: 2306 tests SQLite + 2306 tests PostgreSQL; Ruff, mypy196, JS, migrations/seed/replay/downgrade, hai dependency audits, 8 syntax + 8 actor smoke đều đạt. Mỗi backend còn một warning Starlette đã tồn tại.
+- Runtime **809177ad99885c249f720f17f365c190b3d44c83** đã push. Private root source-cache/event-context-2026-11-29: linked-experiment/linked, linked-company/linked-legacy, context-review/validation-history/receipts. Kiểm lại73 prior private pins + aggregates/CI. Handoff mới **3c11daf66ba9434598575a147f0941c00770f06d65587cb2d83d55a8600ecaaa**, 75 private pins. Giữ dữ liệu local/ignored; SEND_NOTIFICATIONS=false,ALLOW_SYNTHETIC_LIVE=false,main LLM_MODE=none; không model/server/cloud mới.
+- **NEXT:** source-bound subject/asset references và shipment/access/licensing với exact product/role/edge contracts; giữ phạm vi hẹp có bằng chứng. Context hiện chỉ hỗ trợ adjacent clauses cùng vị trí actor, data-center intent; không general coreference. Sau đó writer fiscal/numeric/semantic, fuller-source unused100-cluster freeze trước independent labels, draft-feed/correction. V1 chưa hoàn tất, không cần quyết định người dùng lúc này.
+- [Report](../reports/event-context-2026-11-29.md), [aggregate](../reports/event-context-2026-11-29.json), [contract](../docs/source-event-context.md), QUALITY_REVIEW và L045.
+
+
 ## Operating plans and scoped capex — mới nhất 2026-11-29
 
 - Followed AGENTS/direction/workflow/principles/tasks. Thêm DEPLOYMENT_PLAN, DEPLOYMENT_INTENT, CAPITAL_SPENDING_CHANGE vào catalog chung. Giữ database/labels/weights; không vá ticker hoặc headlines. Plans là FORWARD_LOOKING; exploratory intent liên quan nhưng không ưu tiên. Capex cần actor và asset/market literal, lớp tài sản riêng không fallback thành financing/capacity. Không suy số tiền, khách hàng/nhà cung cấp, đơn hàng hoặc financial effect.

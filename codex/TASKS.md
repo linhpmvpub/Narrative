@@ -1,5 +1,14 @@
 # TASKS — implementation execution checklist
 
+## Next after source event context — 2026-11-29
+
+- [x] SOURCE_EVENT_CONTEXT_V1 source-only links and normalized assessment V3; same actor position/passage and direct coordinated project details, no new company/graph inference. Preserve intent phase and UNKNOWN financial effect.
+- [x] Supporting fact IDs required by writer; source/revision/policy/graph changes invalidate draft.30 new synthetic tests/242 focused pass, exact runtime CI2306 per backend, dual production benchmark and gate current.
+- [x] Paired replay24.85→29.46;3priority gains in1cluster, relevance unchanged. Context routes reviewed, report/checkpoint/L045 updated; local data,0model calls/0push.
+- [ ] NEXT: source-bound subject/asset references and normalized shipment/access/licensing contracts with exact sourced product/role/edge. No generic intent promotion or cross-event borrowing; improve coverage without ticker patches.
+- [ ] Writer numbers/fiscal/semantic fidelity, fuller-source unused100-cluster freeze before independent labels, then local draft-feed/correction integration and user acceptance. Keep production and experimental benchmark series separate; notifications disabled.
+
+
 ## Next after plans and capital-spending scope — 2026-11-29
 
 - [x] Shared DEPLOYMENT_PLAN / DEPLOYMENT_INTENT / CAPITAL_SPENDING_CHANGE in normalized catalog; literal source asset classes, actor/market scope, context-only exploratory attention; no ticker patches.

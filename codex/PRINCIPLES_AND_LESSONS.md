@@ -1,5 +1,14 @@
 # Nguyên tắc và bài học phát triển
 
+## L045 — Link source facts without upgrading their certainty (2026-11-29)
+
+Evidence: on the same51facts/24sources/120units, bounded source context raised priority TP5→8 and score24.85→29.46 while relevance remained unchanged. All three gains share one exposed source cluster. This is useful regression evidence, not generalization or causal truth.
+
+Keep supporting source facts as separate immutable IDs with literal spans. Require a bounded source relation (same actor position/passage, coordinated clauses, compatible asset detail) before sharing context; equal actor names or graph proximity alone are insufficient. Ambiguous, negated or cross-event evidence must not be borrowed. A physical project specification supports reported specificity, not committed capital, realized capacity, profitability or proof of project identity. Preserve the exploratory phase even when attention rises.
+
+Every fact used to raise attention must reach the writer citation contract and final source/policy/graph revalidation. Packet readiness is not generated prose quality. Verify renamed actors/units, clause boundaries, different subjects/assets, ambiguous pairs, withdrawal/revision and missing support citations. Broaden the contract through event families and new evidence, not ticker exceptions or a threshold tuned to one article.
+
+
 ## L044 — Relevant intent is not committed deployment (2026-11-29)
 
 Evidence: the plan/capex extension recovered three company contexts in one exposed source cluster, raising the pinned-reader score19.96→24.85. Priority metrics did not change. Explicit exploratory intent belongs in company context without being promoted to an operational alert; firm plans remain forward-looking, not completed capacity. Preserve source wording and engine phase separately from the reader's interpretation.

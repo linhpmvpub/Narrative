@@ -1,5 +1,14 @@
 # Quality review after each iteration
 
+## Source-bound event context and conditional priority — 2026-11-29
+
+- Added a source-only link layer between reader and engine, preserving original fact IDs/roles/spans. Same actor position, same passage, adjacent coordinated project clauses and quoted physical specification required. Link changes priority only after reviewed graph discovery; phase stays exploratory, capital/capacity/financial magnitude unknown. Source coordination does not prove project identity. No ticker, profile, reference or weight changes.
+- Paired51fact/24source/120unit replay24.85→29.46: relevance8TP0FP37FN24U unchanged; priority8TP0FP15FN33U (3 recovered units). All gains one exposed cluster; all4 used graph routes reviewed. No FP added in this sample, not a universal precision claim.24 packets/4 nonempty/8 company entries;0 new model calls/generated news/push.
+- 30 new synthetic cases,242 focused tests; Ruff/mypy196 pass. One fixture initially assumed wrong passage after semicolon; corrected to actual source segmentation without runtime relaxation. CI [46257675224](https://github.com/linhpmvpub/Narrative/actions/runs/46257675224) đạt trên runtime `809177ad99885c249f720f17f365c190b3d44c83`: 2306 tests SQLite + 2306 tests PostgreSQL; Ruff, mypy196, JS, migrations/seed/replay/downgrade, hai dependency audits, 8 syntax + 8 actor smoke đều đạt. Mỗi backend còn một warning Starlette đã tồn tại. Production10.64/legacy25.18 unchanged; gate current.73 prior pins and aggregate/CI verified.
+- Limits: narrow initial data-center intent policy; no cross-sentence coreference, no financial-materiality calibration, no proof conditional source details refer to exactly one project.37 relevance misses/24U and15 priority misses/33U remain. No writer generation/semantic validation, latency study, new100-cluster blind study or promotion.
+- Next: common source-role/asset references and shipment/access scope, then faithful writer and fuller-source unused evaluation. Report relevance and attention separately; don't claim source specificity is financial importance. See report and L045.
+
+
 ## Deployment plans, exploratory intent and scoped capex — 2026-11-29
 
 - Added three generic event types to the same source-role/profile catalog. Capital-spending asset classes prevent broad capacity/financing fallback; literal source market and actor remain required. No ticker/headline/profile/label/weight patches. Plans preserve uncertainty; exploratory context is selected without priority. One new negative test exposed investment returns falsely recognized as financing; a shared object exclusion fixes it.
