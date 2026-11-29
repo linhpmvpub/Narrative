@@ -1,5 +1,17 @@
 # Mục tiêu và định hướng sản phẩm
 
+## Workflow và database trước đợt đánh giá mới — 2026-11-29
+
+Sau phép thử Luna, người dùng yêu cầu quay lại ưu tiên sửa nền: tách dữ kiện bài báo
+khỏi suy luận graph, dùng mã dữ kiện để code dựng trích dẫn, phân biệt chủ thể sự kiện
+với công ty chịu ảnh hưởng, rồi cải thiện truy xuất dùng chung. Không tiếp tục thay mô
+hình như giải pháp chính hoặc vá từng ticker/bài. Hoàn thiện và kiểm tra luồng này trước
+khi khóa phiên bản cho đánh giá mù 100 cụm. Giữ dữ liệu cục bộ và thông báo thật tắt;
+company intelligence vẫn là sản phẩm nền, narrative là lớp sau. Xem
+[hợp đồng triển khai](../docs/source-fact-graph.md); không coi cải thiện độ phủ truy xuất
+là chất lượng suy luận đã được chứng minh hoặc tự động đạt nghiệm thu.
+
+
 ## Định hướng đã có nền triển khai — 2026-11-28
 
 Luồng công ty hiện đã tách khỏi narrative: nhận diện, đánh giá, ưu tiên và feed chính.

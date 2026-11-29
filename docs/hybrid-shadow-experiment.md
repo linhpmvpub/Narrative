@@ -1,5 +1,10 @@
 # Local company analyst experiment
 
+2026-11-29: the next [source-fact → graph workflow](source-fact-graph.md) is implemented separately.
+It replaces model-authored citations with source fact IDs in that new workflow, separates event
+actors from affected companies, and uses pooled evidence/scoped retrieval. The V1 comparison below
+and its Qwen/Luna baselines remain unchanged; a new two-stage model-quality result is not implied.
+
 This implements the first executable tranche of [the hybrid plan](hybrid-company-agent-plan.md).
 Company intelligence is the target; narratives are absent from inputs and decisions. Shadow output
 does not write profiles, canonical events, the live feed or notifications. Main `LLM_MODE=none`

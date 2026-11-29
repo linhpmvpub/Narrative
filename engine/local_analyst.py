@@ -79,15 +79,20 @@ class LocalAnalyst:
         return {"model": self.model, "digest": item["digest"], "details": item.get("details"),
                 "show_sha256": digest(detail), "server": self.request("GET", "/api/version"),
                 "endpoint": self.endpoint, "context": self.context, "output_tokens": self.output_tokens,
-                "temperature": 0, "seed": 42, "thinking": False, "prompt_sha256": digest(PROMPT),
-                "schema_sha256": digest(Proposal.model_json_schema())}
+                "temperature": 0, "seed": 42, "thinking": False, "default_prompt_sha256": digest(PROMPT),
+                "default_schema_sha256": digest(Proposal.model_json_schema())}
 
     def analyze(self, packet):
+        receipt = self.generate(packet, PROMPT, response_schema(packet["companies"]))
+        receipt["expected_companies"] = [c["company_id"] for c in packet["companies"]]
+        return receipt
+
+    def generate(self, packet, prompt, schema):
+        """Bounded local transport for explicitly separate extraction/graph contracts."""
         if self.inspect() != self.identity:
             raise ValueError("Local model changed during experiment")
-        messages = [{"role": "system", "content": PROMPT},
+        messages = [{"role": "system", "content": prompt},
                     {"role": "user", "content": json.dumps(packet, ensure_ascii=False)}]
-        schema = response_schema(packet["companies"])
         # The grammar is a decoder constraint, not prompt text in Ollama. Keep a template
         # overhead allowance in addition to the conservative UTF-8 byte upper bound.
         size = len(json.dumps(messages, ensure_ascii=False).encode())
@@ -102,12 +107,12 @@ class LocalAnalyst:
         elapsed = time.monotonic() - start
         # Persist failed/truncated raw responses too; caller decides whether they are scoreable.
         return {"request_sha256": digest(request), "response_schema_sha256": digest(schema),
-                "expected_companies": [c["company_id"] for c in packet["companies"]], "identity": self.identity,
+                "call_prompt_sha256": digest(prompt), "identity": self.identity,
                 "response": response, "seconds": elapsed,
                 "model_stable": self.inspect() == self.identity}
 
 
-def parse_response(receipt):
+def parse_json_response(receipt):
     value = receipt["response"]
     if (not receipt["model_stable"] or not value.get("done") or value.get("done_reason") != "stop"
             or value.get("model") != receipt["identity"]["model"]):
@@ -115,6 +120,11 @@ def parse_response(receipt):
     data = json.loads(value["message"]["content"])
     if not isinstance(data, dict):
         raise ValueError("Model response must be an object")
+    return data
+
+
+def parse_response(receipt):
+    data = parse_json_response(receipt)
     if "expected_companies" in receipt:
         expected = set(receipt["expected_companies"])
         decisions = data.get("decisions")
