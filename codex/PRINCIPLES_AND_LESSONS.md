@@ -1,5 +1,28 @@
 # Nguyên tắc và bài học phát triển
 
+## L049 — Full text, identity and evaluation clocks are distinct contracts (2026-11-29)
+
+Full articles can exceed the single reader envelope. Preserve contiguous windows,
+original revision and parent offsets, including qualifications and disclaimer text.
+Complete text coverage does not prove complete or correct extraction. Literal-valid
+headings, non-entity actors and misclassified future statements remain semantic errors.
+Keep failed/partial windows visible; incomplete is not a negative company label.
+Diagnose source sections, multi-party roles and phase before more headline grammar.
+
+An explicitly named subsidiary belongs on its own node with the sourced ownership
+edge. It is not an exact parent-issuer alias. Missing aliases/product families require
+reviewed source evidence, new profile availability and retained historical snapshots;
+never add aliases just to recover a benchmark case. Product scope does not establish
+orders, revenue mix or financial magnitude. Synthetic alias probes verify interfaces,
+not market recall; keep evaluation articles out of the profile amendment evidence.
+
+When profile revisions need a later cutoff, compare old and new profiles at that
+same cutoff. One source aging past30days changed the shadow score33.82→30.99 even
+with old profiles; the new profiles caused no additional change. Preserve both
+series, report the time effect and do not relax freshness to keep a score constant.
+Verification: parent/source hash and citation tests, real profile quote/clock checks,
+same-cutoff replay, fixed references and explicit semantic-diagnostic limitations.
+
 ## L048 — Context coverage is not delivery authority (2026-11-29)
 
 Evidence: one market-document cluster recovers three related company units with

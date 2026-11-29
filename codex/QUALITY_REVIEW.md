@@ -1,5 +1,13 @@
 # Quality review after each iteration
 
+## Full-body reader and sourced identity/product scope — 2026-11-29
+
+- 32actual local Qwen3:4b calls/4full bodies, unchanged reader prompt. Complete text windows retain appendices and parent offset map. 114literal assertions accepted/50rejected;6held windows,3incomplete articles. Four operator-diagnosed semantic failures demonstrate roles/phase/section problems; no independent labels or quality score. Failed windows are unavailable, not negatives. All4articles older than issuer freshness; no writer calls/generated prose/push. Pilot now exposed development data, not untouched holdout.
+- 5new profile versions:4issuer names/13product nodes+SELLS; separate subsidiary node/OWNS/2names. Source quotes validated from existing official captures, no source-refresh claim or pilot evidence leakage. Parent/subsidiary not merged; source/knowledge clocks preserved.4synthetic alias probes pass; no measured real-source gain. Atlas verified:6profiles/100nodes/122relations.
+- Fixed old cutoff shadow33.82 unchanged. Later cutoff old/new profiles30.99both:1SNDKresults ages beyond30days, no profile-caused change. Relevance10TP0FP35FN24U;priority7TP0FP16FN33U. Production10.64/legacy25.18unchanged. Current pointer profiles registry/new cutoff, gate current; no weights/reference changes.
+- 228focused tests/Ruff/mypy199 pass. CI [46275878775](https://github.com/linhpmvpub/Narrative/actions/runs/46275878775) đạt trên runtime `d85d73c0613f9283b5bfb01d81bea2a7428975ee`: **2402 tests SQLite + 2402 tests PostgreSQL**, Ruff, mypy199, JS, migrations/seed/replay/downgrade, hai dependency audits, 8syntax+8actor smoke; một warning Starlette cũ mỗi backend. Initial mapping iteration/test filename/oversized evidence quote/disabled atlas flag failures corrected; kept validation history. Do not equate schema acceptance with semantic correctness or synthetic names with market recall.
+- NEXT: source sections/quote-list segmentation, multi-party roles and conditional phase; product/group attribution through sourced common contracts. Then unused diverse sources/prediction lock/independent review; not100cluster-ready. Reader total23.8model-minutes is a latency limitation. [Report](../reports/fullbody-reader-2026-11-29.md), [contract](../docs/fullbody-reader-and-profile-evidence.md), L049. Data local, delivery off.
+
 ## Company context and business-event separation — 2026-11-29
 
 - Followed direction/workflow/principles. V4 exposes relevant/push_candidate/delivery_authorized separately; scoped market documents remain context. Shared literal direct-issuer results/backlog/shipment contracts preserve names, roles, clocks, uncertainty/calendar holds and unknown financial quantities. No ticker/profile/label/weight edits.

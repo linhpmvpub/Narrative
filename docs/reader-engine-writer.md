@@ -8,6 +8,11 @@ separates company relevance from editorial push candidacy and disabled delivery
 authorization, and carries literal results/backlog/shipment evidence into writer
 packets. The source reader and fact schema are unchanged in this iteration.
 
+For full articles exceeding a single reader envelope, use the
+[full-body window and profile-evidence contract](fullbody-reader-and-profile-evidence.md).
+Keep all windows, rejected assertions and parent-source citation maps. Source-section
+and multi-party semantics are not solved by literal quote validation.
+
 ## Source role instructions — 2026-11-29
 
 `source_reader.instructions(packet)` now sends the role guide and the exact per-packet

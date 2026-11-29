@@ -10,6 +10,14 @@ New-source screening includes raw HTML/text/SEC/profile economic-event overlap,
 not only URLs or JSON titles. Keep current labels and regression losses. The4source
 pilot is unlabeled and is not the final100cluster freeze; see latest checkpoint.
 
+Full-body pilot continuation: read [full-body/profile evidence](docs/fullbody-reader-and-profile-evidence.md).
+The4sources now have actual local reader outputs, including partial/held windows and
+diagnosed semantic failures; they are exposed development data, not untouched holdout.
+Keep parent-source citation maps, source sections and multi-party/phase work ahead of
+more headline grammar. New profile aliases/products require source/identity/clock
+checks. Compare old/new profiles at the same later cutoff; source aging is separate
+from a database change. Do not merge subsidiary names into parent issuer aliases.
+
 
 ## Phân công LLM và engine — quyết định 2026-11-29
 

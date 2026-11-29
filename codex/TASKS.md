@@ -1,5 +1,17 @@
 # TASKS — implementation execution checklist
 
+## Current work after full-body reader and profile evidence — 2026-11-29
+
+- [x] Run the4source full-body pilot locally with contiguous source windows, raw responses, partial/held states and parent citation mapping. This is now exposed development data; literal acceptance is not semantic quality and no independent labels/score exist.
+- [x] New revisions for5profiles:4issuer names/13product families with exact existing official-source evidence; subsidiary identity and OWNS remain separate from parent issuer aliases. Preserve old registry, validate temporal boundaries and rebuild local atlas.
+- [x] Replay fixed benchmarks plus same-clock old/new profile control; preserve33.82original shadow and30.99later-cutoff shadow. One source aged beyond30days; no profile-caused decision change. See latest checkpoint for tests/CI/private handoff.
+- [ ] NEXT: article section/quote/list boundaries, source-bound multi-party roles and planned/conditional versus reported assertions. Retain qualifications; do not promote disclaimer fragments or headings into developments.
+- [ ] Shared product ownership/group attribution using reviewed database nodes/edges; do not treat a subsidiary name as the parent issuer or fill missing source actors from graph.
+- [ ] Broader unused accessible sources and prediction freeze before independent reviews once reader/engine completeness is adequate. No100cluster acceptance yet; writer fidelity, draft-feed/correction, latency and user acceptance remain open.
+
+Keep production LLM disabled, data local and notifications off. Follow
+[full-body/profile contract](../docs/fullbody-reader-and-profile-evidence.md).
+
 ## Current next steps after context/business separation — 2026-11-29
 
 - [x] Separate company relevance, editorial push candidacy and disabled delivery authority through assessment and writer packets; scoped market-document context stays non-priority.
