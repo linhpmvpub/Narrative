@@ -22,6 +22,7 @@ without qualifying linked detail retains the V2 context-only behavior below.
 | Deployment plan or proposal | Declared facility/infrastructure/compute-deployment scope, literal named actor and operating asset | capacity |
 | Exploratory deployment intent | Declared facility/infrastructure scope; remains context, not attention | capacity |
 | Capital spending change | Operating asset explicitly scoped to data centers/AI compute, with a capital-spending measure and reviewed deployment exposure | capacity |
+| Compute access restriction | Opt-in access contract with exact sourced relationship, literal restricting participant and company/resource object | policy |
 
 The JSON policy contains reusable verbs, market terms, role-link constraints and
 supported event mappings. It contains no tickers, real headlines, company names,
@@ -63,6 +64,12 @@ Typed activity/project-finance bindings in this workflow cannot fall back to the
 old lexical matcher after a catalog rejection. Additional unsupported scope contracts
 are held explicitly. Other bindings and direct-issuer contracts retain their current
 paths; price thresholds and actor-free commodity handling are unchanged.
+
+Access bindings with an explicit relationship ID now also use normalized roles, with
+no lexical fallback after rejection. See [normalized access](normalized-access.md).
+Legacy access profiles lacking the exact relationship opt-in retain their existing
+path. The source must report a restriction, not merely a license application, permit,
+approval or shipment change; these remain distinct mechanisms.
 
 Trace records distinguish a mechanism's scope check (`allowed`) from final discovery
 acceptance after freshness/fact binding (`discovery_accepted`). Trace counts repeat per

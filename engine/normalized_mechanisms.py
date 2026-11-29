@@ -34,7 +34,8 @@ def catalog():
 
 
 def supported(binding):
-    return bool(binding.activity_rule or binding.project_finance)
+    return bool(binding.activity_rule or binding.project_finance
+                or binding.access_constraint and binding.access_constraint.relationship_id)
 
 
 def local_fact(fact, text):
@@ -121,6 +122,10 @@ def matches(binding, rule, fact, article, bundle, at):
              "allowed": False, "delivery": "disabled"}
     if not supported(binding):
         return [], {**audit, "reason": "LEGACY_PROFILE_CONTRACT"}
+    if binding.access_constraint:
+        from engine.normalized_access import matches as access_matches
+
+        return access_matches(binding, rule, fact, text, bundle, policy, playbook, audit)
     # Never bypass an additional scope contract by interpreting a simpler event type.
     if any((binding.assertion_scope, binding.access_constraint, binding.readiness_context,
             binding.relevance_scope, binding.market_scope, binding.routing_guards, binding.issuer_supply_scope)):
@@ -196,6 +201,10 @@ def attention(discovery, text):
     """Only current internally compiled catalog signals can enter the shared ordinal tiers."""
     trace = discovery["normalized_mechanism"]
     policy, _, sha = catalog()
+    if trace["mechanism_id"] == policy["access_rule"]["id"]:
+        from engine.normalized_access import attention as access_attention
+
+        return access_attention(discovery, text, policy, sha)
     window = trace["source_window"]
     roles = trace["source_roles"]
     fact = {**roles, "span": {"start": 0, "end": len(text)}}

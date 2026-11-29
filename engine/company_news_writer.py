@@ -58,9 +58,11 @@ def packet(decision):
                 **({"event_context": {k: item["event_context"][k] for k in (
                     "id", "fact_ids", "quantity", "meaning", "priority_basis", "capital_committed", "operating_capacity")}}
                     if item.get("event_context") else {}),
-                "engine_mechanisms": [{k: d["normalized_mechanism"][k] for k in (
+                "engine_mechanisms": [{**{k: d["normalized_mechanism"][k] for k in (
                     "mechanism_id", "event_type", "phase", "source_driver_channel", "conditions",
-                    "required_parameters", "source_actor_role", "affected_company_role", "financial_impact")}
+                    "required_parameters", "source_actor_role", "affected_company_role", "financial_impact")},
+                    **({"legal_status_verified": d["normalized_mechanism"]["legal_status_verified"]}
+                       if "legal_status_verified" in d["normalized_mechanism"] else {})}
                     for d in item["discoveries"] if d.get("normalized_mechanism")],
                 "business_channels": [{k: c[k] for k in ("type", "scope", "conditions")}
                                       for c in item["assessment"]["business_channels"]],

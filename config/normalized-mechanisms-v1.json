@@ -3,6 +3,18 @@
   "delivery": "disabled",
   "status": "EXPLICIT_UNCALIBRATED_SOURCE_CONTEXT_RULES",
   "max_window_chars": 1200,
+  "access_rule": {
+    "id": "source_compute_access_restriction",
+    "event_type": "ACCESS_RESTRICTION",
+    "playbook_group": "policy",
+    "action": "(?:(?:is|are|was|were|will be)\\s+)?(?:restrict(?:s|ed|ing)?|curb(?:s|ed|ing)?|tighten(?:s|ed|ing)?|ban(?:s|ned|ning)?)",
+    "passive_action": "(?:(?:is|are|was|were|will be)\\s+)?(?:restricted|curbed|tightened|banned)",
+    "resource": "(?:GPUs?|AI chips?|compute|computing capacity|AI infrastructure)",
+    "actor_bridge": "\\s*(?:(?:has|have|had|will|now|recently|also|today)\\s+)*",
+    "passive_bridge": "\\s*(?:(?:is|are|was|were|has been|have been|will be)\\s+)?",
+    "relation_types": ["AFFECTS_ACCESS", "AFFECTS_DEMAND"],
+    "intents": ["DEMAND", "DEPLOYMENT"]
+  },
   "relation_types": ["AFFECTS_DEMAND"],
   "intents": ["DEMAND", "DEPLOYMENT"],
   "markets": {
