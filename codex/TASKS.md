@@ -1,5 +1,14 @@
 # TASKS — implementation execution checklist
 
+## Next after role-guide repair — 2026-11-29
+
+- [x] Model-visible source role definitions/examples/dynamic schema, existing compiler and engine boundaries unchanged.8synthetic paired calls then24real reader calls;134focused tests, both frozen benchmarks/quality gate, exact-runtime CI/checkpoint/aggregate.
+- [x] Separate reader/engine/writer measurement: experimental8.73versus archived0.00, production10.64unchanged.1preview/1writerhold;2call writer probe failed to improve and remains private/unpromoted. No live sending.
+- [ ] NEXT: shared typed-event/mechanism catalog consuming normalized roles and sourced company/product scope; remove dependence on broad cross-field keyword coincidences. Preserve actor versus affected-company identity, source references, graph clocks and explicit unknowns; no issuer-specific patches.
+- [ ] Measure valid context recovery and route correctness separately from company relevance; preserve the2dropped financing cases and43reference misses, without changing old labels.
+- [ ] Source-bound numerical/period equivalence and faithful Vietnamese writer evaluation before draft-feed/correction cancellation integration. Current134tests and8.73score are not release acceptance.
+- [ ] Freeze100unusedeconomic clusters and predictions only after real end-to-end improvements; independentAIlabels remain distinct from human gold. Company foundation first, arbitrary narratives later.
+
 ## Current authority split — 2026-11-29 (supersedes older graph-LLM NEXT items)
 
 - [x] Local source-only reader → deterministic database/engine company and narrative assessment → LLM citation/prose writer, with source/profile/policy revalidation and no sending.

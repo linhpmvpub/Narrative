@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-29",
+  "runtime_commit": "a1eb5fba21c8ec7e156ab6ad3dc99afc796a26d8",
+  "scope": "SOURCE_ROLE_GUIDE_V1; compiler, shared engine, profiles, weights and writer unchanged",
+  "production": {
+    "company_score": 10.64,
+    "legacy_score": 25.18,
+    "decision_changes": 0
+  },
+  "experimental": {
+    "reference": "EXPOSED_AI_DEVELOPMENT_NOT_BLIND_OR_HUMAN_GOLD",
+    "sources": 24,
+    "company_units": 120,
+    "previous_archived_reader_score": 0.0,
+    "guided_reader_score": 8.73,
+    "literal_assertions": 51,
+    "unknown_actors": 15,
+    "rejected_assertions": 0,
+    "partial_sources": 0,
+    "raw_discoveries": 2,
+    "role_bound_discoveries": 2,
+    "relevance": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 51,
+      "fn": 43,
+      "unresolved": 24,
+      "pairs": 120,
+      "clusters": 24,
+      "positive_clusters": 11,
+      "negative_clusters": 11,
+      "selected_positive_clusters": 2,
+      "selected_unresolved": 0,
+      "precision": 1.0,
+      "recall": 0.044444444444444446,
+      "unresolved_fraction": 0.2,
+      "f1": 0.0851063829787234,
+      "resolved_fraction": 0.8
+    },
+    "priority": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 64,
+      "fn": 21,
+      "unresolved": 33,
+      "pairs": 120,
+      "clusters": 24,
+      "positive_clusters": 7,
+      "negative_clusters": 15,
+      "selected_positive_clusters": 2,
+      "selected_unresolved": 0,
+      "precision": 1.0,
+      "recall": 0.08695652173913043,
+      "unresolved_fraction": 0.275,
+      "f1": 0.16,
+      "resolved_fraction": 0.725
+    },
+    "reader_calls": 24,
+    "writer_calls": 2,
+    "preview_cards": 1,
+    "writer_held": 1,
+    "status": "INCOMPLETE",
+    "pipeline_complete": false
+  },
+  "synthetic_pilot": {
+    "sources": 4,
+    "actual_calls": 8,
+    "reference": "DEVELOPER_AUTHORED_NOT_INDEPENDENT"
+  },
+  "writer_probe": {
+    "actual_calls": 2,
+    "preview_cards": 1,
+    "held": 1,
+    "promoted": false,
+    "finding": "No formatting hold improvement; causal strengthening and added country context remain unverified"
+  },
+  "actual_local_calls": 36,
+  "tests": {
+    "focused_passed": 134,
+    "known_warning": 1,
+    "mypy_files": 194
+  },
+  "delivery": "disabled",
+  "push_sent": 0,
+  "production_promotion": false,
+  "comparison_limit": "Archived V2 outputs under V4 versus new current V3 decoder + guided prompt; only synthetic pilot holds current decoder identical",
+  "ci": {
+    "run": 46245413996,
+    "conclusion": "success",
+    "sqlite_passed": 2187,
+    "postgresql_passed": 2187,
+    "dependency_audits": 2,
+    "syntax_smoke": 8,
+    "actor_smoke": 8
+  }
+}

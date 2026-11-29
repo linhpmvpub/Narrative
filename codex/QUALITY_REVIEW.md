@@ -1,5 +1,14 @@
 # Quality review after each iteration
 
+## Source-role interface improvement; company coverage still constrained — 2026-11-29
+
+- Value: recover explicit event roles so the database/engine can evaluate actual news without company-specific patches. Added model-visible field guide/examples/schema; no compiler, profile, label, weight or production engine changes. Typed-event catalog integration remains next, not completed here.
+-8actual synthetic pilot calls support the interface change.24actual real reader calls produce51literal assertions/15unknown actors,0invalid/partial inputs; both existing raw issuer discoveries now bind to roles. Experimental company score0.00→8.73,2TP/43FN/24U, priority2TP/21FN/33U. Production10.64/legacy25.18unchanged. Different fact counts and exposedAIreference prevent claims of independently measured actor accuracy or generalization.
+-2real writer calls yield1preview/1held. Ordinal word→digit triggers the numeric-string guard despite potential semantic equivalence; English title/fiscal-period loss also remain. A2call writer guide probe did not fix holds and introduced/retained ungrounded causal/country wording. Candidate not promoted. Structural quote validity does not establish prose fidelity; no delivery.
+- Compare paths, not only headline score:2production financing matches disappear when cross-field keywords are separated. One is company-reference-positive but developer review flags an incorrect financial reading of geographic language; the other is broad investment commentary. Keep labels/scores unchanged and rebuild valid mechanisms using a general catalog, not ticker/headline patches.
+-134focused tests/Ruff/mypy194pass, frozen suites and quality gate current. CI46245413996 SUCCESS for exact runtime:2187SQLite +2187PostgreSQL tests,1existing warning each; lint/mypy194,JS,migrations/seed/replay/downgrade,2dependency audits and8syntax+8actor smoke pass.
+- Limits/next: shared engine still lexical, only2raw discoveries,43misses;15unknown actors include generic/unnamed subjects and are not automatically errors. Prioritize typed events + sourced scope + explicit cross-sentence references, then numeric/fiscal equivalence and faithful Vietnamese wording. No new100clusterfreeze, human gold, full-article acceptance or production integration.36local calls saved,854old private pins verified, task server stopped and notifications off.
+
 ## Reader/engine/writer boundary and failed real-source coverage — 2026-11-29
 
 - Implemented requested company-first authority split; LLM normalizes source and writes prose, database/shared engine selects companies, relations, priority and optional narrative linkage. Source/policy/profile revalidation and immutable decision IDs protect the boundary. No company-specific rules, profile/label/weight changes or delivery activation.

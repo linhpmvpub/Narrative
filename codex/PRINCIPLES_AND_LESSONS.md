@@ -1,5 +1,12 @@
 # Nguyên tắc và bài học phát triển
 
+## L042 — Decoder grammar is not a model-visible task contract (2026-11-29)
+
+- A JSON schema supplied only to an output decoder constrains syntax but may not teach field meaning. Expose role definitions and the exact dynamic schema in the prompt; keep original article text in a separate untrusted packet. Preserve actual prompt/schema hashes and test on fictional cases before real-source replay.
+- This change recovered source roles in a four-case paired pilot and raised the exposed24source branch0.00→8.73without changing graph/weights. It does not prove one isolated cause: definitions, examples and schema text changed together. Unknown actor counts with different fact denominators are not semantic accuracy or corrected-error counts.
+- A reader can work better while the engine still misses most relevant news. Only2raw discoveries remained; prioritize typed event/mechanism scope instead of more prompt tweaking. A company-level TP may have an incorrect relation explanation; do not restore a questionable route or relabel reference data just to recover the scalar score.
+- Numeric-string guards can hold a valid word→digit translation; faithful localization also needs period/unit and fiscal/calendar meaning. More writer instructions did not fix the observed hold and added causal/country wording. Preserve the failed probe, do not promote it or equate exact citations with a faithful summary. Keep prose unverified until checked.
+
 ## L041 — Separate authority, execution completeness and semantic quality (2026-11-29)
 
 - LLM reads article assertions and writes presentation; database/engine owns company/relationship scope, priority and optional narrative linkage. Writer cannot change a decision or turn unknown engine effects into claims that a publisher withheld information. Source actor and affected company are distinct.
