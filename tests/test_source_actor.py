@@ -169,3 +169,20 @@ def test_questions_do_not_supply_automatic_actor_recovery():
         ["nsubj", "ROOT", "dobj", "punct"], ["PROPN", "VERB", "NOUN", "PUNCT"])
     _, fs = compile_case(text, tokens)
     assert fs["facts"][0]["actor"] is None
+
+
+@pytest.mark.parametrize("role", ["rival", "subsidiary", "customer"])
+def test_compound_relationship_phrase_does_not_promote_an_embedded_issuer(role):
+    text, tokens = parsed(["Fjord", role, "Aster", "expanded", "production"], [2, 2, 3, 3, 3],
+        ["compound", "compound", "nsubj", "ROOT", "dobj"], ["PROPN", "NOUN", "PROPN", "VERB", "NOUN"])
+    _, fs = compile_case(text, tokens)
+    assert fs["facts"][0]["actor"] is None
+
+
+def test_company_and_named_executive_are_not_one_company_actor():
+    text, tokens = parsed(["Fjord", "CEO", "Aster", "expanded", "production"], [2, 2, 3, 3, 3],
+        ["compound", "compound", "nsubj", "ROOT", "dobj"], ["PROPN", "PROPN", "PROPN", "VERB", "NOUN"])
+    for token, entity in zip(tokens, ["ORG", "", "PERSON", "", ""], strict=True):
+        token["entity"] = entity
+    _, fs = compile_case(text, tokens)
+    assert fs["facts"][0]["actor"] is None

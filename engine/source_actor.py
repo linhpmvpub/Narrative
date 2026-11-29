@@ -88,9 +88,14 @@ def recover(passage, spans, syntax):
             reasons.add("ACTOR_NOT_EXPLICIT_NAME")
             continue
         head = heads[0]
-        if any(tokens[i]["dep"] not in {"compound", "flat", "name", "det", "amod", "punct"}
+        if any(tokens[i]["dep"] not in {"compound", "flat", "name", "det", "punct"}
+               or tokens[i]["pos"] not in {"PROPN", "DET", "PUNCT"}
                for i in indices - {head}):
             reasons.add("COMPLEX_ACTOR_SCOPE")
+            continue
+        named_types = {tokens[i].get("entity", "") for i in indices if tokens[i]["pos"] == "PROPN"}
+        if len(named_types) > 1:
+            reasons.add("MIXED_NAMED_ACTOR_SCOPE")
             continue
         if len(actor["text"]) > 240 or passage["text"].count(actor["text"]) != 1:
             reasons.add("AMBIGUOUS_ACTOR_SPAN")
