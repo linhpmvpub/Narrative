@@ -9,7 +9,7 @@
     "DATA_CENTER": "\\b(?:data[ -]?cent(?:er|re)s?|datacent(?:er|re)s?)\\b",
     "AI_COMPUTE": "\\b(?:GPUs?|AI (?:supercomputers?|compute|infrastructure)|accelerated computing)\\b"
   },
-  "excluded_objects": "\\b(?:software|consulting|conference|survey|strategy|rules?|regulations?|legislation|polic(?:y|ies)|stocks?|shares?|credit yields?|capital city)\\b",
+  "excluded_objects": "\\b(?:software|consulting|conference|survey|strategy|rules?|regulations?|legislation|polic(?:y|ies)|stocks?|shares?|profits?|revenues?|returns?|earnings|margins?|credit yields?|capital city)\\b",
   "clause_boundary": "[;!?]|\\b(?:while|whereas|but)\\b",
   "action_asset_bridge": "\\s*(?:(?:a|an|the|new|its|this|that|for|to|in|on|of|build|construct|develop|expand|funding|financing|capital|funds|loan|loans|credit|facility|million|billion|USD|and)\\b\\s*|[$£€]?\\d[\\d,.]*\\s*)*",
   "facility_components": "^\\s*(?:['’]s\\s*)?(?:software|cooling|chips?|servers?|GPUs?|CPUs?|processors?|networking|storage|power supplies|equipment|services|solutions)\\b",
@@ -19,7 +19,51 @@
   "financial_asset": "\\b(?:profits?|revenues?|sales|prices?|valuations?|earnings|margins?)\\b",
   "blocked_source": "\\b(?:not|never|denied|rumou?rs?|could|might|would|if|cancel(?:led|ed)|abandoned)\\b",
   "finance_marker": "\\b(?:funds?|funding|financing|finances?|financed|loans?|debt|capital|credit facility|bonds?|invest(?:s|ed|ing|ment)?)\\b|[$£€]\\s*\\d",
+  "asset_classes": {
+    "CAPITAL_SPENDING": "\\b(?:capex|capital (?:expenditure|spending|budget)s?|investment (?:budget|plan)s?)\\b"
+  },
   "rules": [
+    {
+      "id": "capital_spending_change",
+      "event_type": "CAPITAL_SPENDING_CHANGE",
+      "profile_events": ["FACILITY_PROJECT", "INFRASTRUCTURE_DEVELOPMENT", "COMPUTE_DEPLOYMENT"],
+      "markets": ["DATA_CENTER", "AI_COMPUTE"],
+      "playbook_group": "capacity",
+      "reader_groups": ["capacity", "financing", "demand"],
+      "action": "\\b(?:increas(?:es?|ed|ing)|rais(?:es?|ed|ing)|reduc(?:es?|ed|ing)|cuts?|cutting|revis(?:es?|ed|ing)|adjust(?:s|ed|ing)?|allocat(?:es?|ed|ing))\\b",
+      "asset_class": "CAPITAL_SPENDING",
+      "asset_excluded": "\\b(?:returns?|revenues?|profits?|prices?|sales|shares?|customers?|software|cooling|services)\\b",
+      "planned_asset": "\\b(?:plans?|budgets?|guidance|expectations?|forecasts?)\\b",
+      "actor_required": true,
+      "finance_required": false
+    },
+    {
+      "id": "deployment_plan",
+      "event_type": "DEPLOYMENT_PLAN",
+      "profile_events": ["FACILITY_PROJECT", "INFRASTRUCTURE_DEVELOPMENT", "COMPUTE_DEPLOYMENT"],
+      "markets": ["DATA_CENTER", "AI_COMPUTE", "NAMED_PRODUCT"],
+      "playbook_group": "capacity",
+      "reader_groups": ["capacity", "demand", "technology"],
+      "action": "\\b(?:plans?|planned|propos(?:es?|ed)|intends? to (?:build|deploy|install|expand))\\b",
+      "asset_excluded": "\\b(?:returns?|revenues?|profits?|prices?|sales|shares?|customers?|benchmark|scores?|marketing)\\b",
+      "phase": "FORWARD_LOOKING",
+      "actor_required": true,
+      "finance_required": false
+    },
+    {
+      "id": "exploratory_deployment",
+      "event_type": "DEPLOYMENT_INTENT",
+      "profile_events": ["FACILITY_PROJECT", "INFRASTRUCTURE_DEVELOPMENT"],
+      "markets": ["DATA_CENTER"],
+      "playbook_group": "capacity",
+      "reader_groups": ["capacity", "demand"],
+      "action": "\\b(?:eyes?|eyed|target(?:s|ed|ing)?|consider(?:s|ed|ing)?)\\b",
+      "asset_excluded": "\\b(?:returns?|revenues?|profits?|prices?|sales|shares?|customers?|buyers?|operators?|benchmark|scores?|marketing)\\b",
+      "phase": "EXPLORATORY_INTENT",
+      "attention": false,
+      "actor_required": true,
+      "finance_required": false
+    },
     {
       "id": "facility_capacity",
       "event_type": "FACILITY_PROJECT",

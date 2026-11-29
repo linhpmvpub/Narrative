@@ -24,7 +24,10 @@ def catalog():
             or len({r["id"] for r in policy["rules"]}) != len(policy["rules"])):
         raise ValueError("Versioned unique disabled mechanism catalog required")
     for rule in policy["rules"]:
-        if rule["playbook_group"] not in playbook["groups"] or not rule["profile_events"]:
+        if (rule["playbook_group"] not in playbook["groups"] or not rule["profile_events"]
+                or rule.get("asset_class") and rule["asset_class"] not in policy["asset_classes"]
+                or type(rule.get("attention", True)) is not bool
+                or rule.get("phase") not in {None, "FORWARD_LOOKING", "EXPLORATORY_INTENT"}):
             raise ValueError("Declared event and existing playbook group required")
         re.compile(rule["action"])
     return policy, playbook, digest([policy, playbook])
@@ -89,9 +92,19 @@ def event_candidates(fact, text, policy):
         else:
             return [], "ACTOR_ACTION_OVERLAP"
     result = []
+    asset_classes = {k for k, pattern in policy["asset_classes"].items() if re.search(pattern, asset["text"], re.I)}
     for rule in policy["rules"]:
         predicate = re.search(rule["action"], action["text"], re.I)
         if not predicate or rule["actor_required"] and actor is None:
+            continue
+        if rule.get("asset_class") and rule["asset_class"] not in asset_classes:
+            continue
+        if rule.get("asset_excluded") and (re.search(rule["asset_excluded"], asset["text"], re.I)
+                or re.match(r"\s*" + rule["asset_excluded"], text[asset["end"]:], re.I)):
+            continue
+        # Do not relabel an investment budget as completed facility capacity or
+        # financing just because its action also matches a broader rule.
+        if asset_classes and rule.get("asset_class") not in asset_classes:
             continue
         if rule["finance_required"] and not any(re.search(policy["finance_marker"], s["text"], re.I) for s in (action, asset)):
             continue
@@ -158,13 +171,15 @@ def matches(binding, rule, fact, article, bundle, at):
                 continue
         group = playbook["groups"][event["playbook_group"]]
         forward = (fact["phase"] == "PLAN" or re.search(r"\b(?:will|plans? to|intends? to)\b", text, re.I)
-                   or re.search(policy["forward_action"], roles["action"]["text"], re.I))
-        phase = "FORWARD_LOOKING" if forward else "SOURCE_REPORTED_ACTIVITY"
+                   or re.search(policy["forward_action"], roles["action"]["text"], re.I)
+                   or event.get("planned_asset") and re.search(event["planned_asset"], asset["text"], re.I))
+        phase = event.get("phase") or ("FORWARD_LOOKING" if forward else "SOURCE_REPORTED_ACTIVITY")
         trace = {**audit, "allowed": True, "reason": "NORMALIZED_EVENT_WITH_REVIEWED_PROFILE_SCOPE",
             "mechanism_id": event["id"], "event_type": event["event_type"], "playbook_group": event["playbook_group"],
             "source_driver_channel": group["channel"], "conditions": group["conditions"],
             "required_parameters": {p: "UNKNOWN" for p in group["required_parameters"]},
             "market": market, "phase": phase, "source_roles": roles,
+            "attention_eligible": event.get("attention", True),
             "reader_group_agrees": fact["group"] in event["reader_groups"],
             "source_actor_role": "FINANCING_PARTICIPANT" if event["finance_required"] else "OPERATING_PARTICIPANT",
             "affected_company_role": "CONDITIONAL_DEMAND_EXPOSURE", "company_order_verified": False,
@@ -185,10 +200,13 @@ def attention(discovery, text):
     roles = trace["source_roles"]
     fact = {**roles, "span": {"start": 0, "end": len(text)}}
     candidates, _ = event_candidates(fact, text, policy)
+    selected = next((c["rule"] for c in candidates if c["rule"]["id"] == trace["mechanism_id"]), None)
     valid = (trace["catalog_sha256"] == sha and trace["allowed"] and window["text"] == text
              and discovery["routing_contract"] and discovery["routing_contract"]["allowed"]
-             and any(c["rule"]["id"] == trace["mechanism_id"] for c in candidates)
+             and selected is not None
              and all(text[s["start"]:s["end"]] == s["text"] for s in discovery["matches"]))
-    return {"eligible": bool(valid), "reason": "NORMALIZED_SCOPED_DEVELOPMENT" if valid else "NORMALIZED_TRACE_MISMATCH",
+    eligible = valid and selected is not None and selected.get("attention", True)
+    return {"eligible": bool(eligible), "reason": "NORMALIZED_TRACE_MISMATCH" if not valid else
+            "NORMALIZED_SCOPED_DEVELOPMENT" if eligible else "EXPLORATORY_INTENT_CONTEXT_ONLY",
             "rule_id": discovery["rule_id"], "event_type": trace["event_type"], "phase": trace["phase"],
             "source_window": window, "catalog_sha256": sha, "financial_impact": "UNKNOWN"}
