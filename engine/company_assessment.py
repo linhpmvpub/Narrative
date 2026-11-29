@@ -23,7 +23,17 @@ def assess(item, discoveries):
         unit = discovery.get("source_unit") or {"title": item["headline"], "summary": item["excerpt"]}
         context = {"headline": unit.get("title", ""), "excerpt": unit.get("summary", "")}
         spans = discovery["matches"]
-        if discovery["kind"] == "ISSUER_EVENT":
+        if discovery.get("normalized_business"):
+            from engine.normalized_business import attention as business_attention
+
+            decision = business_attention(discovery)
+            decisions.append(decision)
+            if decision["eligible"]:
+                issuer_development = True
+                signals.append({**decision["source_window"], "phase": decision["phase"],
+                                "event_type": decision["event_type"], "rule_id": discovery["rule_id"],
+                                "driver_direction": "UNKNOWN"})
+        elif discovery["kind"] == "ISSUER_EVENT":
             for span in spans:
                 text = unit.get(span["field"], "")
                 valid = text[span["start"]:span["end"]] == span["text"]
@@ -71,6 +81,9 @@ def assess(item, discoveries):
     # No discoveries means not relevant; callers cannot promote unrelated text.
     attention = bool(discoveries) and tier in policy["attention_tiers"]
     return {"schema": policy["schema"], "relevant": bool(discoveries), "priority": attention,
+            "relevance_decision": "RELATED" if discoveries else "NO_SUPPORTED_CONNECTION",
+            "push_candidate": attention, "delivery_authorized": False,
+            "admission_basis": "SCOPED_RELEVANCE_BEFORE_EDITORIAL_PRIORITY",
             "tier": tier, "rank": policy["tiers"][tier], "rank_basis": policy["rank_basis"],
             "policy_sha256": digest(policy), "signals": signals, "decisions": decisions,
             "business_channels": channels, "sponsored": sponsored,

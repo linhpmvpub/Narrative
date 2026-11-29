@@ -59,11 +59,12 @@ def local_fact(fact, text):
 def event_candidates(fact, text, policy):
     roles = local_fact(fact, text)
     action, asset, actor = (roles[k] for k in ("action", "asset", "actor"))
+    context = bool(asset and re.search(policy["asset_classes"]["MARKET_CONTEXT"], asset["text"], re.I))
     if (not action or not asset or len(text) > policy["max_window_chars"]
-            or fact["negated"] or fact["phase"] not in {"REPORTED", "PLAN"}
+            or fact["negated"] or fact["phase"] not in ({"REPORTED", "PLAN", "BACKGROUND"} if context else {"REPORTED", "PLAN"})
             or re.search(policy["blocked_source"], text, re.I) or exclusion(text)):
         return [], "SOURCE_EVENT_OR_PHASE_REQUIRED"
-    if re.search(policy["excluded_objects"], asset["text"], re.I):
+    if not context and re.search(policy["excluded_objects"], asset["text"], re.I):
         return [], "NONOPERATING_OBJECT"
     if re.search(policy["scaling_action"], action["text"], re.I):
         if (not re.search(policy["capacity_asset"], asset["text"], re.I)
@@ -85,7 +86,7 @@ def event_candidates(fact, text, policy):
     if actor:
         if actor["end"] <= action["start"]:
             bridge = text[actor["end"]:action["start"]]
-            if not re.fullmatch(r"\s*(?:(?:has|have|had|is|are|was|were|will|now|recently|also|jointly|already|today|yesterday|plans? to|intends? to)\s+)*", bridge, re.I):
+            if not re.fullmatch(r"\s*,?\s*(?:(?:has|have|had|is|are|was|were|will|now|recently|also|jointly|already|today|yesterday|plans? to|intends? to)\s+)*", bridge, re.I):
                 return [], "ACTOR_ACTION_ROLE_UNRESOLVED"
         elif action["end"] <= actor["start"]:
             if not re.search(r"\bby\s*$", text[action["end"]:actor["start"]], re.I):
@@ -178,7 +179,7 @@ def matches(binding, rule, fact, article, bundle, at):
         forward = (fact["phase"] == "PLAN" or re.search(r"\b(?:will|plans? to|intends? to)\b", text, re.I)
                    or re.search(policy["forward_action"], roles["action"]["text"], re.I)
                    or event.get("planned_asset") and re.search(event["planned_asset"], asset["text"], re.I))
-        phase = event.get("phase") or ("FORWARD_LOOKING" if forward else "SOURCE_REPORTED_ACTIVITY")
+        phase = "SOURCE_CONTEXT" if event.get("context_only") else event.get("phase") or ("FORWARD_LOOKING" if forward else "SOURCE_REPORTED_ACTIVITY")
         trace = {**audit, "allowed": True, "reason": "NORMALIZED_EVENT_WITH_REVIEWED_PROFILE_SCOPE",
             "mechanism_id": event["id"], "event_type": event["event_type"], "playbook_group": event["playbook_group"],
             "source_driver_channel": group["channel"], "conditions": group["conditions"],
@@ -186,7 +187,8 @@ def matches(binding, rule, fact, article, bundle, at):
             "market": market, "phase": phase, "source_roles": roles,
             "attention_eligible": event.get("attention", True),
             "reader_group_agrees": fact["group"] in event["reader_groups"],
-            "source_actor_role": "FINANCING_PARTICIPANT" if event["finance_required"] else "OPERATING_PARTICIPANT",
+            "source_actor_role": "DOCUMENT_OR_COMMENTARY_AUTHOR" if event.get("context_only") else
+                "FINANCING_PARTICIPANT" if event["finance_required"] else "OPERATING_PARTICIPANT",
             "affected_company_role": "CONDITIONAL_DEMAND_EXPOSURE", "company_order_verified": False,
             "identity_verified": False, "financial_impact": "UNKNOWN", "horizon": "UNKNOWN",
             "source_window": {"field": "title", "start": 0, "end": len(text), "text": text},
@@ -220,6 +222,7 @@ def attention(discovery, text):
     eligible = valid and selected is not None and (selected.get("attention", True) or linked)
     return {"eligible": bool(eligible), "reason": "NORMALIZED_TRACE_MISMATCH" if not valid else
             "SCOPED_PROJECT_INTENT_WITH_LINKED_DETAIL" if linked else
+            "SCOPED_MARKET_CONTEXT_NOT_PUSH" if valid and selected and selected.get("context_only") else
             "NORMALIZED_SCOPED_DEVELOPMENT" if eligible else "EXPLORATORY_INTENT_CONTEXT_ONLY",
             **({"event_context_id": discovery["event_context"]["id"],
                 "supporting_fact_ids": discovery["event_context"]["fact_ids"]} if linked else {}),

@@ -79,7 +79,6 @@ def test_catalog_families_and_passive_agent(discovery, market, events, text, act
 
 
 @pytest.mark.parametrize("text,actor,action,asset,phase,negated", [
-    ("Larch publishes a data center strategy for the capital city.", "Larch", "publishes", "a data center strategy", "REPORTED", False),
     ("Larch reviews credit yields for data centers.", "Larch", "reviews", "credit yields for data centers", "REPORTED", False),
     ("Larch obtains financing for software; Bay opens a data center.", "Larch", "obtains financing", "software", "REPORTED", False),
     ("Larch plans a school while Bay opens a data center.", "Larch", "opens", "a data center", "PLAN", False),

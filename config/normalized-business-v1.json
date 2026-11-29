@@ -1,0 +1,15 @@
+{
+  "version": "NORMALIZED_BUSINESS_EVENTS_V1",
+  "delivery": "disabled",
+  "max_window_chars": 1200,
+  "actor_bridge": "\\s*(?:(?:has|have|had|will|now|recently|also|today|yesterday)\\s+)*",
+  "object_bridge": "\\s*(?:(?:a|an|the|its|new|of|in|for|that|this)\\s+)*",
+  "uncertain": "\\b(?:could|might|would|rumou?rs?|if|whether|not|never|denies?|denied|fake|falsely)\\b|[?]",
+  "forward": "\\b(?:will|plans?|expects?|expected|forecasts?|forecast|guidance|outlook)\\b",
+  "rules": [
+    {"id": "reported_results", "event_type": "FINANCIAL_RESULTS", "group": "results", "channel": "FINANCIAL_PERFORMANCE", "action": "\\b(?:reports?|reported|posts?|posted|records?|recorded|sees?|saw|announces?|announced)\\b", "object": "\\b(?:financial results|revenues?|sales|earnings|net income|gross margins?|operating margins?|profits?)\\b", "exclude": "\\b(?:backlog|stocks?|share price|conference|webcast|release date|calendar|survey)\\b"},
+    {"id": "reported_backlog", "event_type": "ORDER_BACKLOG", "group": "demand", "channel": "ORDER_VISIBILITY", "action": "\\b(?:reports?|reported|posts?|posted|records?|recorded|discloses?|disclosed|sees?|saw|announces?|announced)\\b", "object": "\\b(?:order backlog|backlog|bookings|order book)\\b", "exclude": "\\b(?:software bugs?|tickets?|court|litigation)\\b"},
+    {"id": "shipment_change", "event_type": "SHIPMENT_STATUS", "group": "supply", "channel": "PRODUCT_AVAILABILITY", "action": "\\b(?:halts?|halted|pauses?|paused|suspends?|suspended|resumes?|resumed|delays?|delayed|stops?|stopped|starts?|started|increases?|increased|reduces?|reduced|begins?|began)\\b", "object": "\\b(?:shipments?|deliveries)\\b", "exclude": "\\b(?:software|updates?|patches?|dividends?|emails?)\\b"},
+    {"id": "product_shipment", "event_type": "PRODUCT_SHIPMENT", "group": "supply", "channel": "PRODUCT_AVAILABILITY", "action": "^(?:(?:will|has|have|had)\\s+)?(?:ships?|shipped|shipping|delivers?|delivered|delivering)$", "object": "\\b(?:servers?|GPUs?|CPUs?|processors?|memory|DRAM|NAND|SSDs?|chips?|semiconductors?|components?)\\b", "exclude": "\\b(?:software|updates?|patches?|dividends?|emails?)\\b"}
+  ]
+}

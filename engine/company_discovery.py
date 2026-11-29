@@ -51,10 +51,18 @@ def decisions(bundle, article, at, *, normalized_fact=None, mechanism_trace=None
         route, membership, contract = [], [], None
         entity = None
         mechanism = None
+        business = None
         if rule.kind == "ISSUER_EVENT":
             if normalized_fact is not None:
-                continue  # Direct issuer contracts remain a separate source-actor path.
-            spans = list(issuer_matches(rule.names, article))
+                from engine.normalized_business import matches as business_matches
+
+                spans, business = business_matches(rule, normalized_fact, article)
+                if mechanism_trace is not None:
+                    mechanism_trace.append({"rule_id": rule.id, "fact_id": normalized_fact["id"],
+                        "allowed": bool(spans), "reason": business["reason"] if business else "BUSINESS_SOURCE_ROLES_REQUIRED",
+                        "delivery": "disabled"})
+            else:
+                spans = list(issuer_matches(rule.names, article))
         else:
             binding, route, membership = validate_exposure(bundle, rule)
             if not binding.enabled or not binding.reviewed_at <= at < binding.review_until:
@@ -98,6 +106,7 @@ def decisions(bundle, article, at, *, normalized_fact=None, mechanism_trace=None
                        "source_unit": {"title": article.get("title", ""), "summary": article.get("summary", "")},
                        "entity_context": entity,
                        **({"normalized_mechanism": mechanism} if mechanism and spans else {}),
+                       **({"normalized_business": business} if business and spans else {}),
                        "matches": spans, "path": [serialize(r) for r in route],
                        "membership_path": [serialize(r) for r in membership],
                        "company": nodes[bundle.company_id], "routing_contract": contract,

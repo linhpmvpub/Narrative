@@ -15,7 +15,7 @@ from engine.news_framework import eligible_route
 from engine.normalized_mechanisms import catalog, supported
 from engine.source_facts import aware, citations, verify
 
-VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V3"
+VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V4"
 
 
 def overlaps(a, b):
@@ -100,7 +100,9 @@ def assess(fact_set, source, bundles, at):
             item = {"headline": quote, "excerpt": ""}
             raw = [d for d in decisions(bundle, article, at) if d["rule_id"] not in typed_rules]
             trace: list[dict] = []
-            raw.extend(decisions(bundle, article, at, normalized_fact=fact, mechanism_trace=trace))
+            normalized = decisions(bundle, article, at, normalized_fact=fact, mechanism_trace=trace)
+            business_rules = {d["rule_id"] for d in normalized if d.get("normalized_business")}
+            raw = [d for d in raw if d["rule_id"] not in business_rules] + normalized
             found = [s for d in raw if pub >= at - timedelta(days=d["max_news_age_days"])
                      if (s := scoped(d, fact, fact["span"]["start"])) is not None]
             accepted = {d["rule_id"] for d in found}
@@ -118,7 +120,7 @@ def assess(fact_set, source, bundles, at):
                 "acceptance_meaning": "CURRENT_SOURCE_PROFILE_AND_FACT_SCOPE_NOT_FINANCIAL_VERIFICATION"} for t in trace)
             assessment = company.assess(item, found)
             if fact["negated"] or fact["phase"] not in {"REPORTED", "PLAN"}:
-                assessment.update(priority=False, tier="RELATED_BACKGROUND", rank=policy["tiers"]["RELATED_BACKGROUND"])
+                assessment.update(priority=False, push_candidate=False, tier="RELATED_BACKGROUND", rank=policy["tiers"]["RELATED_BACKGROUND"])
                 assessment["decisions"].append({"eligible": False, "reason": "NORMALIZED_PHASE_OR_NEGATION_HOLD"})
             if found:
                 used_context = next((d["event_context"] for d in found if d.get("event_context")), None)
@@ -129,13 +131,18 @@ def assess(fact_set, source, bundles, at):
         # Company relevance/priority is calculated before any narrative projection is consumed.
         row = {"company_id": bundle.company_id, "profile_id": key, "ticker": bundle.ticker,
             "selected": bool(rows), "priority": any(r["assessment"]["priority"] for r in rows),
+            "relevant": bool(rows), "push_candidate": any(r["assessment"]["push_candidate"] for r in rows),
+            "delivery_authorized": False,
             "rank": max((r["assessment"]["rank"] for r in rows), default=0),
             "facts": rows, "profile_sha256": digest(bundle.model_dump(mode="json")),
             "direction": "UNKNOWN", "financial_magnitude": "UNKNOWN", "horizon": "UNKNOWN",
             "delivery": "disabled", "decision_owner": "DATABASE_AND_ENGINE"}
         row["id"] = "d:" + digest([VERSION, fact_set, at.isoformat(), row])
         result.append(row)
+    from engine.normalized_business import catalog as business_catalog
+
     return {"version": VERSION, "as_of": at.isoformat(), "source_key": fact_set["source_key"],
+            "business_catalog_sha256": business_catalog()[1],
             "normalization_partial": fact_set.get("partial", False),
             "rejected_assertion_count": len(fact_set.get("rejected_assertions", [])),
             "fact_set_sha256": digest(fact_set), "company_policy_sha256": digest(policy),

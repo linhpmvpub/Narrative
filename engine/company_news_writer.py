@@ -52,9 +52,13 @@ def packet(decision):
         for item in row["facts"]:
             facts.append({"fact_id": item["fact_id"], "quote": quotes[item["fact_id"]]["quote"],
                 "event_actor": item["event_actor"], "assessment": {
-                    k: item["assessment"][k] for k in ("tier", "priority", "direction", "financial_magnitude", "horizon", "explanation")},
+                    k: item["assessment"][k] for k in ("tier", "priority", "relevant", "push_candidate", "delivery_authorized", "direction", "financial_magnitude", "horizon", "explanation")},
                 "normalization": item["normalization"],
                 "normalization_status": "READER_INTERPRETATION_NOT_ENGINE_DECISION",
+                "business_events": [{k: d["normalized_business"][k] for k in (
+                    "mechanism_id", "event_type", "phase", "source_driver_channel", "conditions",
+                    "required_parameters", "source_actor_role", "affected_company_role", "financial_impact")}
+                    for d in item["discoveries"] if d.get("normalized_business")],
                 **({"event_context": {k: item["event_context"][k] for k in (
                     "id", "fact_ids", "quantity", "meaning", "priority_basis", "capital_committed", "operating_capacity")}}
                     if item.get("event_context") else {}),
@@ -79,7 +83,9 @@ def packet(decision):
                     "normalization": {k: support[k] for k in ("group", "phase", "negated", "action", "asset")},
                     "normalization_status": "READER_INTERPRETATION_NOT_ENGINE_DECISION"})
         cards.append({"id": row["id"], "company_id": row["company_id"], "ticker": row["ticker"],
-                      "priority": row["priority"], "rank": row["rank"], "facts": facts})
+                      "priority": row["priority"], "relevant": row["relevant"],
+                      "push_candidate": row["push_candidate"], "delivery_authorized": False,
+                      "rank": row["rank"], "facts": facts})
     return {"version": VERSION, "decision_sha256": digest(decision), "cards": cards,
             "normalization_partial": decision["normalization_partial"],
             "delivery": "disabled", "financial_effect": "UNKNOWN",
