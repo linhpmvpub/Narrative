@@ -1,0 +1,831 @@
+{
+  "date": "2026-11-29",
+  "runtime_commit": "a8885125c440c8a4b7c9033cf75963b701f3b7cd",
+  "benchmark": {
+    "company_production": 10.64,
+    "legacy": 25.18,
+    "normalized_cached_shadow": 30.99,
+    "as_of": "2026-11-29T14:54:04.124151+00:00",
+    "decision_changes": 0,
+    "reference": "EXPOSED_AI_NOT_NEW_BLIND_OR_HUMAN_GOLD",
+    "dimensions": {
+      "relevance": {
+        "overall": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 51,
+          "fn": 35,
+          "unresolved": 24,
+          "pairs": 120,
+          "clusters": 24,
+          "positive_clusters": 11,
+          "negative_clusters": 11,
+          "selected_positive_clusters": 4,
+          "selected_unresolved": 0,
+          "precision": 1.0,
+          "recall": 0.2222222222222222,
+          "unresolved_fraction": 0.2,
+          "f1": 0.36363636363636365,
+          "resolved_fraction": 0.8
+        },
+        "by_company": {
+          "AMD": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 11,
+            "fn": 9,
+            "unresolved": 4,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 11,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.16666666666666666
+          },
+          "DELL": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 11,
+            "fn": 6,
+            "unresolved": 4,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 11,
+            "selected_positive_clusters": 3,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "unresolved_fraction": 0.16666666666666666
+          },
+          "MU": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 10,
+            "fn": 6,
+            "unresolved": 5,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 10,
+            "selected_positive_clusters": 3,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "unresolved_fraction": 0.20833333333333334
+          },
+          "NVDA": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 9,
+            "fn": 5,
+            "unresolved": 6,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 9,
+            "selected_positive_clusters": 4,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "unresolved_fraction": 0.25
+          },
+          "SNDK": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 10,
+            "fn": 9,
+            "unresolved": 5,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 10,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.20833333333333334
+          }
+        },
+        "by_group": {
+          "UNKNOWN": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 5,
+            "unresolved": 11,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.55
+          },
+          "capacity": {
+            "tp": 6,
+            "fp": 0,
+            "tn": 0,
+            "fn": 9,
+            "unresolved": 5,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 3,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 2,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.4,
+            "unresolved_fraction": 0.25
+          },
+          "competition": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 4,
+            "unresolved": 1,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.2
+          },
+          "financing": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 10,
+            "fn": 5,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 1,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.0
+          },
+          "governance": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.0
+          },
+          "input_price": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 0,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "other": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 0,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "policy": {
+            "tp": 4,
+            "fp": 0,
+            "tn": 15,
+            "fn": 6,
+            "unresolved": 10,
+            "pairs": 35,
+            "clusters": 7,
+            "positive_clusters": 2,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 2,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.4,
+            "unresolved_fraction": 0.2857142857142857
+          },
+          "results": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 8,
+            "fn": 7,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 2,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.0
+          },
+          "supply": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 4,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.2,
+            "unresolved_fraction": 0.0
+          },
+          "technology": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 7,
+            "unresolved": 3,
+            "pairs": 10,
+            "clusters": 2,
+            "positive_clusters": 2,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.3
+          }
+        }
+      },
+      "priority": {
+        "overall": {
+          "tp": 7,
+          "fp": 0,
+          "tn": 64,
+          "fn": 16,
+          "unresolved": 33,
+          "pairs": 120,
+          "clusters": 24,
+          "positive_clusters": 7,
+          "negative_clusters": 15,
+          "selected_positive_clusters": 3,
+          "selected_unresolved": 0,
+          "precision": 1.0,
+          "recall": 0.30434782608695654,
+          "unresolved_fraction": 0.275,
+          "f1": 0.4666666666666667,
+          "resolved_fraction": 0.725
+        },
+        "by_company": {
+          "AMD": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 13,
+            "fn": 5,
+            "unresolved": 6,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 5,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.25
+          },
+          "DELL": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 13,
+            "fn": 4,
+            "unresolved": 5,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 6,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 2,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "unresolved_fraction": 0.20833333333333334
+          },
+          "MU": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 13,
+            "fn": 2,
+            "unresolved": 7,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 4,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 2,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "unresolved_fraction": 0.2916666666666667
+          },
+          "NVDA": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 12,
+            "fn": 1,
+            "unresolved": 8,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 4,
+            "negative_clusters": 12,
+            "selected_positive_clusters": 3,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.75,
+            "unresolved_fraction": 0.3333333333333333
+          },
+          "SNDK": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 13,
+            "fn": 4,
+            "unresolved": 7,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 4,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.2916666666666667
+          }
+        },
+        "by_group": {
+          "UNKNOWN": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1,
+            "unresolved": 15,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.75
+          },
+          "capacity": {
+            "tp": 6,
+            "fp": 0,
+            "tn": 0,
+            "fn": 9,
+            "unresolved": 5,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 3,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 2,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.4,
+            "unresolved_fraction": 0.25
+          },
+          "competition": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 2,
+            "fn": 2,
+            "unresolved": 1,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.2
+          },
+          "financing": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 0,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "governance": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 0,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "input_price": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 0,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "other": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 0,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "policy": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 17,
+            "fn": 2,
+            "unresolved": 15,
+            "pairs": 35,
+            "clusters": 7,
+            "positive_clusters": 1,
+            "negative_clusters": 4,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "unresolved_fraction": 0.42857142857142855
+          },
+          "results": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 8,
+            "fn": 7,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 2,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.0
+          },
+          "supply": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "unresolved": 2,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "unresolved_fraction": 0.4
+          },
+          "technology": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 2,
+            "unresolved": 3,
+            "pairs": 10,
+            "clusters": 2,
+            "positive_clusters": 1,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.3
+          }
+        }
+      }
+    }
+  },
+  "cached_hardening": {
+    "version": "SOURCE_EVENT_FACTS_V3",
+    "assertions": 61,
+    "projections": 64,
+    "rejected": 37,
+    "joint_assertions": 3,
+    "phase_downgrades": 7,
+    "statuses": {
+      "PARTIAL": 11,
+      "COMPLETED": 3,
+      "HELD": 1
+    },
+    "newly_rejected": 5,
+    "changed_packet_decisions": 0,
+    "complete_sources": 1,
+    "model_calls": 0,
+    "raw_outputs_changed": false,
+    "score": null,
+    "labels": 0,
+    "writer_calls": 0,
+    "push_sent": 0,
+    "delivery": "disabled"
+  },
+  "initial_ci": {
+    "id": 46279079460,
+    "head_sha": "7bb1db3d3f6b9e4568d07cd796a538d8ba9db653",
+    "conclusion": "success",
+    "sqlite_tests": 2450,
+    "postgresql_tests": 2450,
+    "url": "https://github.com/linhpmvpub/Narrative/actions/runs/46279079460"
+  },
+  "intermediate_ci": {
+    "id": 46280823042,
+    "head_sha": "55253ad8e6bc63d87110abd0c242c71d6f8f14c9",
+    "conclusion": "success",
+    "sqlite_tests": 2456,
+    "postgresql_tests": 2456,
+    "url": "https://github.com/linhpmvpub/Narrative/actions/runs/46280823042"
+  },
+  "v2_hardening": {
+    "version": "SOURCE_EVENT_FACTS_V2",
+    "assertions": 61,
+    "projections": 64,
+    "rejected": 37,
+    "joint_assertions": 3,
+    "phase_downgrades": 9,
+    "statuses": {
+      "PARTIAL": 11,
+      "COMPLETED": 3,
+      "HELD": 1
+    },
+    "newly_rejected": 5,
+    "changed_packet_decisions": 0,
+    "complete_sources": 1,
+    "model_calls": 0,
+    "raw_outputs_changed": false,
+    "score": null,
+    "labels": 0,
+    "writer_calls": 0,
+    "push_sent": 0,
+    "delivery": "disabled"
+  },
+  "calendar_phase_corrections": 2,
+  "reader": {
+    "sources": 4,
+    "packets": 15,
+    "model_calls": 15,
+    "assertions": 66,
+    "projections": 69,
+    "rejected": 32,
+    "joint_assertions": 3,
+    "phase_downgrades": 10,
+    "statuses": {
+      "PARTIAL": 10,
+      "COMPLETED": 4,
+      "HELD": 1
+    },
+    "seconds": 1106.8707757001976,
+    "score": null,
+    "labels": 0,
+    "writer_calls": 0,
+    "push_sent": 0,
+    "delivery": "disabled"
+  },
+  "reader_sources": [
+    {
+      "packets": 6,
+      "statuses": {
+        "PARTIAL": 5,
+        "COMPLETED": 1
+      },
+      "complete": false,
+      "sections": {
+        "BODY": 33,
+        "HEADING": 3
+      },
+      "chars_by_section": {
+        "BODY": 4342,
+        "CONTEXT": 0,
+        "HEADING": 77
+      },
+      "assertions": 26,
+      "joint_assertions": 0,
+      "participants_by_role": {
+        "ACTOR": 24,
+        "RECIPIENT": 2
+      },
+      "phases": {
+        "BACKGROUND": 5,
+        "REPORTED": 18,
+        "PLAN": 3
+      },
+      "rejected": 16
+    },
+    {
+      "packets": 4,
+      "statuses": {
+        "PARTIAL": 3,
+        "COMPLETED": 1
+      },
+      "complete": false,
+      "sections": {
+        "HEADING": 2,
+        "BODY": 19,
+        "CONTEXT": 32
+      },
+      "chars_by_section": {
+        "BODY": 4268,
+        "CONTEXT": 11044,
+        "HEADING": 61
+      },
+      "assertions": 14,
+      "joint_assertions": 3,
+      "participants_by_role": {
+        "ACTOR": 16,
+        "RECIPIENT": 3,
+        "OTHER": 1
+      },
+      "phases": {
+        "PLAN": 5,
+        "REPORTED": 1,
+        "BACKGROUND": 8
+      },
+      "rejected": 6
+    },
+    {
+      "packets": 1,
+      "statuses": {
+        "COMPLETED": 1
+      },
+      "complete": true,
+      "sections": {
+        "BODY": 6,
+        "HEADING": 1,
+        "CONTEXT": 7
+      },
+      "chars_by_section": {
+        "BODY": 879,
+        "CONTEXT": 802,
+        "HEADING": 91
+      },
+      "assertions": 9,
+      "joint_assertions": 0,
+      "participants_by_role": {
+        "ACTOR": 8,
+        "RECIPIENT": 1
+      },
+      "phases": {
+        "SPECULATION": 2,
+        "PLAN": 5,
+        "REPORTED": 2
+      },
+      "rejected": 0
+    },
+    {
+      "packets": 4,
+      "statuses": {
+        "PARTIAL": 2,
+        "HELD": 1,
+        "COMPLETED": 1
+      },
+      "complete": false,
+      "sections": {
+        "HEADING": 2,
+        "BODY": 22,
+        "CONTEXT": 15
+      },
+      "chars_by_section": {
+        "BODY": 3576,
+        "CONTEXT": 1226,
+        "HEADING": 126
+      },
+      "assertions": 17,
+      "joint_assertions": 0,
+      "participants_by_role": {
+        "ACTOR": 17
+      },
+      "phases": {
+        "REPORTED": 12,
+        "BACKGROUND": 3,
+        "PLAN": 2
+      },
+      "rejected": 10
+    }
+  ],
+  "complete_body_sources": 1,
+  "median_packet_seconds": 75.02040709997527,
+  "max_packet_seconds": 172.6939224000089,
+  "full_source_preserved": true,
+  "body_packet_coverage_verified": true,
+  "context_model_read": false,
+  "semantic_accuracy_measured": false,
+  "input_scope_comparable_to_previous_reader": false,
+  "validation": {
+    "focused_tests": 217,
+    "new_tests": 61,
+    "ruff": "PASS",
+    "mypy_files": 201,
+    "ci": {
+      "id": 46281394029,
+      "head_sha": "a8885125c440c8a4b7c9033cf75963b701f3b7cd",
+      "conclusion": "success",
+      "sqlite_tests": 2463,
+      "postgresql_tests": 2463,
+      "url": "https://github.com/linhpmvpub/Narrative/actions/runs/46281394029",
+      "warning": "Existing Starlette/httpx deprecation per backend; pinned Node20 actions forced to Node24 by runner"
+    },
+    "settings": {
+      "LLM_MODE": "none",
+      "SEND_NOTIFICATIONS": false,
+      "ALLOW_SYNTHETIC_LIVE": false
+    },
+    "quality_gate": {
+      "current": true,
+      "quality_status": "CURRENT_EXPOSED_REGRESSION_ONLY",
+      "delivery": "disabled",
+      "company_benchmark": {
+        "current": true,
+        "kind": "COMPANY_EFFECTIVENESS_V1",
+        "delivery": "disabled"
+      }
+    },
+    "corrections": [
+      "Initial mypy required explicit collection annotations; fixed before pilot/replays.",
+      "V2 review found two calendar-month May false speculative cues; versioned V3 guard corrected both on cached raw outputs, with prior V1/V2 verification retained.",
+      "Post-stop HTTP probe timed out; Windows process/socket inventory subsequently confirmed owned process absent and no listener. Timeout alone is not closure evidence.",
+      "First source preflight rejected a 4126-character risk sentence. Context is now retained whole without becoming model input; BODY remains bounded. Added regression test.",
+      "Initial import/lambda lint errors corrected before final runtime; no raw output edits or selective model retries."
+    ],
+    "no_runtime_changes_during_pilot": true,
+    "subsequent_hardening_replay_uses_same_raw_outputs": true,
+    "profile_label_weight_changes": false,
+    "raw_outputs_hand_repaired": false,
+    "delivery": "disabled"
+  },
+  "private_data": "LOCAL_IGNORED_ONLY",
+  "delivery": "disabled"
+}
