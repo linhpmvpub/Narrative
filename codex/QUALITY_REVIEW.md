@@ -1,5 +1,16 @@
 # Quality review after each iteration
 
+## Source fact/graph separation and retrieval — 2026-11-29
+
+- Product fit: implements the requested foundation repair, not another model substitution. Source extractor cannot see company graph; graph proposal cannot author news quotations or source actors. Common source IDs/route roles/selection contracts retain company-first direction and evidence integrity, independent of narrative examples.
+- Implemented source-version-bound facts/citations, separate event actor and affected company, primary-fact-specific retrieval, coupled decision states, pooled scoped retrieval and an immutable loopback-only two-stage runner. No main feed, profile, label, target or financial-weight changes. Contract [here](../docs/source-fact-graph.md).
+- Measured: production10.64/legacy25.18unchanged in four replays. Source-span retrieval diagnostic21→26of45positive units receive any route (+7/-2);74offers/max15877bytes. First pooling implementation21→21retained. Any-route coverage is not path correctness or extraction recall, and two losses remain. [Report](../reports/source-fact-graph-2026-11-29.md) separates these metrics.
+- Real smoke found mistyped passage IDs; dynamic decoder enums constrain supplied passage/fact/company-route IDs without weakening validation. Corrected local Qwen run completes2calls/2assertions but misses source actors and produces0accepted items; issuer guard blocks it. This is functional transport evidence and a semantic limitation, not a successful market-accuracy result.
+- Tests75focused/1existingwarning; exact-codeCI46229287267on9836f11passed2089SQLite/2089PostgreSQL, lint/types188/JS/migrations/2audits/8spaCy cases. Windows local full-suite stopped after partial setup errors; targeted reproduction shows hard-link permission denial,16relatedtests pass outside sandbox. Model startup/socket sandbox failures preserved; local server stopped. Initial type/lint fixes and compact-ID packing correction remain in local logs/stage receipts. Git permission review first timed out and succeeded on its permitted retry; remote push ref-lock race resolved by verifying exact commit/CI already present, not force-pushing.
+- Limits: source assertions/actor/action/group/phase remain unverified semantic extraction; explicit cross-sentence subjects, facts omitted by extractor, unseen scope and retrieval budget still constrain recall. Graph conditional relevance is not a verified contract, order, causal effect or financial magnitude. No new actual-news model score, human utility evidence, live cache/queue proof or100clusterblind claim.
+- Next: real/full-source extraction completeness and typed subject/asset references, route applicability and two losses, live lifecycle/multipleevents/explanation checks; then deliberate version lock and100unused-event prediction freeze before independentAIreview. L039 adds empirical lessons; unknowns/gates/acceptance retained. MainLLMnone, local data, notifications/cloud off.
+
+
 ## Requested GPT-6 Luna replay — 2026-11-29
 
 - Product fit: tests the company analyst model before changing database/algorithm. Same 48 packet hashes, 24 articles/120 units, prompt/schema/graph/policy/reference. Forty-eight fresh Codex model contexts; no old labels/predictions supplied, no output repairs or production integration.

@@ -1,5 +1,15 @@
 # Nguyên tắc và bài học phát triển
 
+## L039 — Fact IDs separate authority; compact references preserve usable context (2026-11-29)
+
+- Extract from source-only passages before company/graph inference. Compile literal spans into revision-bound IDs and render citations in code. The graph selects IDs and conditional paths; it cannot write source text, actor names or numeric facts. An affected company is not automatically the event actor, and an unknown actor cannot be filled from the graph.
+- Long identifiers are an operational model interface: real local Qwen returned a mistyped passage hash and was blocked. Enumerate supplied IDs in decoder schemas, then still validate source/context/ownership at the boundary. Enum compliance does not prove correct actor/group interpretation; the corrected smoke still had unknown actors and a withheld direct-issuer proposal.
+- Pooling is not automatically compression. Full hash references consumed budget; compact references authenticated by a whole-context digest improved the same-source any-route diagnostic21→26/45, with7gains/2losses, without trimming evidence. Preserve complete paths and omission reasons; do not call these26correct matches or suppress the losses.
+- Search each source assertion independently and bind its candidate routes to its fact ID. A different event in the article must not supply the primary event's missing retrieval signal. Literal/source/route checks still cannot verify semantic or causal applicability.
+- Keep metrics at their proper layer: production effectiveness10.64unchanged, candidate retrieval coverage improved, actual-news two-stage extraction quality unmeasured. Source passages used in a retrieval audit are not model-extracted facts. A successful synthetic pipeline or JSON decode cannot justify the100-cluster freeze or product release.
+- Diagnose environment failures without weakening provenance. Windows sandbox denied hard links in an existing capture fixture; relatedtests passed outside sandbox and fullCIpassed. Preserve failed/aborted attempts and unknown semantic fields rather than inventing successful outputs or relaxing integrity checks.
+
+
 ## L038 — Better model contracts do not resolve coverage or prove graph advantage (2026-11-29)
 
 - Preserve identical inputs, source/profile clocks, prompt/schema and scoring when changing a model. Record execution-interface changes explicitly: Codex agent instructions and artifact IO are not Ollama's decoder-constrained API. A requested model selector is not a provider weight digest; unknown cost/timing/seed remains unknown.

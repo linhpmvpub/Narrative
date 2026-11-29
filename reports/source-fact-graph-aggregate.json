@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-29",
+  "runtime_commit": "9836f11ec49ebdf7dc48eced4cd79de65e078770",
+  "company_score": 10.64,
+  "legacy_score": 25.18,
+  "changed_production_decisions": 0,
+  "new_model_quality_score": null,
+  "retrieval_diagnostic": {
+    "kind": "SOURCE_SPAN_RETRIEVAL_DIAGNOSTIC_NOT_MODEL_EXTRACTION_OR_QUALITY_SCORE",
+    "counts": {
+      "reference_positive_units": 45,
+      "old_any_route": 21,
+      "new_any_route": 26,
+      "gained": 7,
+      "lost": 2
+    },
+    "old_route_offers": 66,
+    "new_route_offers": 74,
+    "max_context_bytes": 15877,
+    "omissions": {
+      "NO_SOURCE_SIGNAL": 1314,
+      "PER_COMPANY_LIMIT": 78,
+      "CONTEXT_BUDGET": 190
+    },
+    "limit": "Any route is not necessarily the correct mechanism. Query spans are source passages, not claimed extracted facts. No new model predictions.",
+    "delivery": "disabled"
+  },
+  "initial_retrieval_counts": {
+    "reference_positive_units": 45,
+    "old_any_route": 21,
+    "new_any_route": 21,
+    "gained": 3,
+    "lost": 3
+  },
+  "validation": {
+    "focused_tests": 75,
+    "ci": {
+      "run": {
+        "id": 46229287267,
+        "sha": "9836f11ec49ebdf7dc48eced4cd79de65e078770",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/linhpmvpub/Narrative/actions/runs/46229287267"
+      },
+      "jobs": [
+        {
+          "job_id": 141241259329,
+          "tests": [
+            "2089 passed, 1 warning in 125.34s (0:02:05)",
+            "2089 passed, 1 warning in 239.76s (0:03:59)"
+          ],
+          "mypy": [
+            "Success: no issues found in 188 source files"
+          ],
+          "audits": null,
+          "smoke": null
+        },
+        {
+          "job_id": 141241259433,
+          "tests": null,
+          "mypy": null,
+          "audits": [
+            "No known vulnerabilities found",
+            "No known vulnerabilities found"
+          ],
+          "smoke": null
+        },
+        {
+          "job_id": 141241259455,
+          "tests": null,
+          "mypy": null,
+          "audits": null,
+          "smoke": [
+            "2026-11-29T05:28:37.2111573Z {\"synthetic_model_cases_passed\": 8, \"human_gold\": false}"
+          ]
+        }
+      ]
+    },
+    "local_permission_recheck_tests": 16,
+    "local_full_suite": "INTERRUPTED_WITH_WINDOWS_HARDLINK_PERMISSION_ERRORS",
+    "quality_gate": "CURRENT_EXPOSED_REGRESSION_ONLY"
+  },
+  "local_model_synthetic_smoke": {
+    "model": "qwen3:4b",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "status": "COMPLETED",
+    "facts": 2,
+    "selected": 0,
+    "faults": [
+      "SOURCE_ACTOR_NOT_ISSUER"
+    ],
+    "scope": "TRANSPORT_AND_BOUNDARY_NOT_MARKET_QUALITY"
+  },
+  "blind_100_clusters": "NOT_LOCKED",
+  "production_model": "none",
+  "delivery": "disabled"
+}

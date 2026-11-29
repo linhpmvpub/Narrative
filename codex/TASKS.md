@@ -1,5 +1,16 @@
 # TASKS — implementation execution checklist
 
+## Source facts before graph — implemented 2026-11-29
+
+- [x] Source-only extraction contract, literal spans and revision-bound fact/actor IDs; code-rendered citations and invalidation for changed/held/withdrawn/future sources.
+- [x] ID-only graph decisions, coupled relevance/attention, distinct event actor/affected company, primary-fact retrieval binding, issuer/exposure roles and unknown financial effects.
+- [x] Shared scoped retrieval with company turns, whole-path16KBbudget, lossless pooled evidence and omission traces. Preserve initial21/45and final26/45any-route audits (+7/-2versus old), not a model-quality score.
+- [x] Local two-stage CLI/immutable stage calls, dynamic allowed-ID schemas, synthetic positive/failure/lifecycle tests, four unchanged benchmark replays, exact-codeCI2089SQLite/2089PostgreSQL, actual local fictional-data smoke with unknown actor correctly withheld.
+- [ ] NEXT: real source-only extraction review and fuller-source actor/action/asset/phase completeness; distinguish source failures, wrong/missing routes and semantic path interpretation. Do not guess actors from graph or introduce ticker/headline exceptions.
+- [ ] Trace-preserving cross-sentence identity, live revision cancellation/cache/queue, multiple-event assessment and explanation fidelity; measure these before production integration.
+- [ ] Only after real pipeline verification, lock a version and freeze predictions on100unused economic-event clusters before independentAIlabels. The old exposed24source references, Qwen/Luna failures and2retrieval losses remain regression evidence.
+
+
 ## Requested model comparison completed — 2026-11-29
 
 - [x] Replay the previous 48 source/arm packets with explicitly requested GPT-6 Luna in independent Codex contexts; pin original outputs, use unchanged validators/scorer, report model/interface confounders and unknown telemetry. See [results](../reports/luna-company-shadow-2026-11-29.md).
