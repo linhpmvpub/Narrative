@@ -1,5 +1,6 @@
 """Source-only literal quote selections with explicit occurrence, avoiding token arithmetic."""
 
+import json
 import re
 from typing import Literal
 
@@ -119,3 +120,41 @@ def compile_partial(source, extraction, at):
             "facts": sorted(facts.values(), key=lambda f: (f["span"]["start"], f["id"])),
             "rejected_assertions": rejected, "partial": bool(rejected),
             "semantic_verification": "UNVERIFIED_SOURCE_ASSERTIONS", "delivery": "disabled"}
+
+
+GUIDE_VERSION = "SOURCE_ROLE_GUIDE_V1"
+ROLE_GUIDE = """
+OUTPUT FIELD GUIDE (read this before filling the JSON):
+Return {"facts": [...]}. Each fact describes ONE source event, not one word or entity.
+passage: supplied p0/p1/etc. actor: {"text": exact organization/person name performing
+the action, "occurrence": null for a unique match}, or null when the source does not
+name the actor. actor is NOT the action, the affected investor's company or the asset.
+In passive voice use the explicit by-agent as actor, not the passive patient. In an
+active sentence copy the named subject. Do not discard a name just because it is not
+in a target list: there is NO target list. For unnamed market movements actor may be null.
+action: {"text": exact verb or verb phrase, "occurrence": null}; never a company name.
+asset: {"text": exact product, facility, metric or other object, "occurrence": null},
+or null if not stated. Do not copy actor/action into asset just to fill it.
+group: results=financial performance; supply=shipments/deliveries; input_price=commodity
+prices; capacity=plants/production/infrastructure; demand=orders/consumption;
+financing=funding/debt; policy=regulation/access rules; competition=competitive position;
+technology=product/technical development; governance=management/board; other or UNKNOWN.
+phase: REPORTED for an asserted event/current fact (even if a report is not independently
+verified); PLAN for explicit plans/will/to; SPECULATION only if may/might/could/rumor or
+uncertainty applies to this event; BACKGROUND for general historical context; UNKNOWN if unclear.
+negated: true if this specific action is denied or negated. Keep its actor and verb.
+One passage can contain multiple facts with different actors. A standalone mention is not a fact.
+
+FICTIONAL FORMAT EXAMPLES ONLY (never copy these into answers about other passages):
+Source p0: "Fjord Devices resumes deliveries of memory modules."
+Output: {"facts":[{"passage":"p0","actor":{"text":"Fjord Devices","occurrence":null},"action":{"text":"resumes","occurrence":null},"asset":{"text":"memory modules","occurrence":null},"group":"supply","phase":"REPORTED","negated":false}]}
+Source p0: "The plant will be financed by Maple Capital."
+Output: {"facts":[{"passage":"p0","actor":{"text":"Maple Capital","occurrence":null},"action":{"text":"will be financed","occurrence":null},"asset":{"text":"plant","occurrence":null},"group":"financing","phase":"PLAN","negated":false}]}
+Source p0: "Tin prices increased over the quarter."
+Output: {"facts":[{"passage":"p0","actor":null,"action":{"text":"increased","occurrence":null},"asset":{"text":"Tin prices","occurrence":null},"group":"input_price","phase":"REPORTED","negated":false}]}
+"""
+
+
+def instructions(p):
+    """Expose field meanings and the exact decoder schema to the model, not only grammar."""
+    return PROMPT + ROLE_GUIDE + "\nJSON schema:\n" + json.dumps(response_schema(p), ensure_ascii=False)

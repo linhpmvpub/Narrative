@@ -43,7 +43,7 @@ def run(directory, expected, output, analyst=None):
                 write(output / f"{index:03d}-source.json", source)
                 packet = reader.packet(source, at)
                 write(output / f"{index:03d}-reader-packet.json", packet)
-                raw = analyst.generate(packet, reader.PROMPT, reader.response_schema(packet))
+                raw = analyst.generate(packet, reader.instructions(packet), reader.response_schema(packet))
                 write(output / f"{index:03d}-reader-call.json", raw)
                 facts = reader.compile_partial(source, parse_json_response(raw), at)
                 write(output / f"{index:03d}-facts.json", facts)
@@ -85,6 +85,7 @@ def run(directory, expected, output, analyst=None):
     reference = cb.load_reference(p["reference"], p["reference_sha256"], p["freeze_sha256"])
     complete = len(predictions) == len(rows)
     report = {"version": "READER_ENGINE_WRITER_V2", "normalization_compiler": reader.PARTIAL_VERSION,
+        "reader_instruction_version": reader.GUIDE_VERSION,
         "model": analyst.identity if analyst else None,
         "sources": len(records), "engine_units": len(predictions), "expected_units": len(rows),
         "status": "COMPLETED" if all(r["status"] == "COMPLETED" for r in records) else "INCOMPLETE",

@@ -3,6 +3,23 @@
 User decision:2026-11-29. This supersedes the experimental LLM graph-decision stage,
 not the company-first product target or the requirement to preserve source evidence.
 
+## Source role instructions — 2026-11-29
+
+`source_reader.instructions(packet)` now sends the role guide and the exact per-packet
+JSON schema in the model's system prompt as well as passing the schema to the decoder.
+The original adapter supplied the schema only as an output grammar. The guide defines
+actor/action/asset, passive agents, multiple events, group meanings, reported versus
+planned/speculative events and negation, with fictional format examples. Source text
+stays in the untrusted user packet; no company targets, graph or labels enter extraction.
+`SOURCE_ROLE_GUIDE_V1` is a prompt version, not a new literal fact or verification contract.
+Archived V2/V3/V4 outputs and their IDs remain verifiable without reinterpretation.
+
+A predeclared four-source synthetic paired pilot corrected missing named actors and
+event fields under the guided prompt. This is interface evidence, not a market benchmark
+or proof of independently correct semantics. Keep actual calls, failures and the full
+24-source development replay separate from production scores. The engine still owns
+decisions; typed normalized-event consumption by a wider shared rule catalog remains work.
+
 | Stage | Owner | Output | Authority boundary |
 |---|---|---|---|
 | Read/normalize | Local LLM | Literal actor/action/asset selections with occurrence, group, phase, negation | Source only; no graph, target list or labels |
