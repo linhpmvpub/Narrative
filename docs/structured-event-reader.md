@@ -1,6 +1,6 @@
 # Structured article events and source participants
 
-ARTICLE_STRUCTURE_V1 → SOURCE_EVENT_FACTS_V2 → NORMALIZED_COMPANY_ASSESSMENT_V5.
+ARTICLE_STRUCTURE_V1 → SOURCE_EVENT_FACTS_V3 → NORMALIZED_COMPANY_ASSESSMENT_V5.
 This is an explicit local experimental reader contract, not a production feed rollout.
 Follow the [product direction](../codex/PRODUCT_DIRECTION.md) and
 [reader/engine/writer separation](reader-engine-writer.md). No ticker exceptions,
@@ -55,6 +55,12 @@ REPORTED to PLAN/SPECULATION. Never upgrade uncertainty to reported completion.
 Negation stays explicit. The phase guard is conservative and incomplete; it is not a
 general temporal inference system. Distinct actions should be separate assertions:
 signing an agreement does not mean its investment or factory has been delivered.
+
+V3 excludes `May` followed by a numeric day/year from the modal cue, including when
+the model selects an entire dated action. Actual `may/might/could` remain uncertain.
+V1/V2 verification preserves the earlier behavior for audit; a later source-role
+replay must not overwrite those locked facts. This bounded date guard does not solve
+arbitrary temporal or quoted-speech interpretation.
 
 REPORTED means source-asserted activity, not independent truth or realized financial
 effect. completion_verified remains false. Writer packets carry participants,

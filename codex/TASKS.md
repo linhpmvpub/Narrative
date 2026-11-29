@@ -6,6 +6,7 @@
 - [x] Add source-only participant roles, shared assertion IDs and coordinated actor projections; retain common engine identity/path/action checks. No ticker, profile, label or weight patches.
 - [x] Preserve proposed/effective phase and literal future/modal cues; keep reported activity distinct from verified completion, propagate metadata to writer and revalidate current source/decisions.
 - [x] After locking the actual V1 pilot, reject overlapping actor/action spans in V2 and replay the same raw outputs. Preserve V1 verification and all rejected proposals; no selective model retry or semantic accuracy claim.
+- [x] Audit phase downgrades against source: V3 distinguishes numeric May dates from modal may, correcting two false speculative phases; preserve V1/V2 verification and benchmark history.
 - [ ] NEXT: quantify remaining role/action/section omissions from the pinned local pilot. Develop shared entity-kind and statement-attribution contracts; do not fill missing actors from graph or broaden rules for one article.
 - [ ] Preserve material qualifications when packetizing; evaluate document-specific section boundaries and source-bound references without crossing events. BODY-only processing is not semantic completeness.
 - [ ] Reviewed product/group attribution and broader unused source strata; freeze predictions before independent labels. Only then100cluster evaluation, writer fidelity, local draft-feed/correction and latency/user acceptance.

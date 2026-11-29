@@ -17,6 +17,10 @@ the reader's proposed phase plus an effective conservative phase and exact cue.
 Future/modal/negative language may reduce certainty, never increase it. A signed
 agreement can coexist with a planned investment; one action's completion cannot be
 transferred to another. A phase guard does not prove realized financial effects.
+Review the guard itself against source context: V2 mistook two calendar dates
+containing May for modal uncertainty. V3 excludes numeric May dates, preserves true
+modal language and keeps V1/V2 replay. Conservative downgrades can also be wrong;
+counting more of them is not a quality metric.
 
 Preserve all source text/offsets even when only operating body sections enter the
 reader. Long risk lists should remain context rather than becoming fragmented events.

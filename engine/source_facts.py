@@ -141,7 +141,7 @@ def compile_facts(source, extraction, as_of, *, actor_annotations=None, expected
 
 
 def verify(fact_set, current_source, as_of):
-    if fact_set.get("version") in {"SOURCE_EVENT_FACTS_V1", "SOURCE_EVENT_FACTS_V2"}:
+    if fact_set.get("version") in {"SOURCE_EVENT_FACTS_V1", "SOURCE_EVENT_FACTS_V2", "SOURCE_EVENT_FACTS_V3"}:
         from engine.event_reader import compile_facts as compile_events
 
         expected = compile_events(current_source, fact_set["extraction"], as_of,

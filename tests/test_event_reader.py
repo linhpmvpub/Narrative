@@ -229,7 +229,7 @@ def test_actor_and_action_are_distinct_source_roles(actor, action):
     source = document("Fjord reports revenue.")
     raw = {"facts": [proposal([actor], action, "revenue")]}
     fs = reader.compile_facts(source, raw, AT)
-    assert fs["version"] == "SOURCE_EVENT_FACTS_V2"
+    assert fs["version"] == "SOURCE_EVENT_FACTS_V3"
     assert not fs["facts"] and fs["partial"]
     assert fs["rejected_assertions"][0]["reason"] == "Actor and action spans must be disjoint"
     assert fs["extraction"] == raw
@@ -251,3 +251,32 @@ def test_historical_v1_structured_facts_keep_their_original_contract():
 def test_unknown_event_contract_version_is_not_silently_interpreted():
     with pytest.raises(ValueError, match="version"):
         reader.compile_facts(document("Fjord reports revenue."), {"facts": []}, AT, version="future")
+
+
+@pytest.mark.parametrize("date", ["May 6, 2025", "May 28, 2025", "May 2026"])
+def test_calendar_month_in_action_is_not_a_speculative_modal(date):
+    action = "will report revenue on " + date
+    source = document("Fjord " + action + ".")
+    raw = {"facts": [proposal(["Fjord"], action, "revenue", phase="PLAN")]}
+    current = reader.compile_facts(source, raw, AT)
+    assert current["facts"][0]["phase"] == "PLAN"
+    assert current["facts"][0]["phase_review"]["literal_cue"] is None
+    for version in ["SOURCE_EVENT_FACTS_V1", "SOURCE_EVENT_FACTS_V2"]:
+        historical = reader.compile_facts(source, raw, AT, version=version)
+        assert historical["facts"][0]["phase"] == "SPECULATION"
+        assert sf.verify(historical, source, AT)
+
+
+@pytest.mark.parametrize("modal", ["may", "might", "could"])
+def test_calendar_guard_preserves_actual_uncertainty(modal):
+    action = modal + " report revenue"
+    source = document("Fjord " + action + ".")
+    facts = reader.compile_facts(source, {"facts": [proposal(["Fjord"], action, "revenue")]}, AT)
+    assert facts["facts"][0]["phase"] == "SPECULATION"
+    assert facts["facts"][0]["phase_review"]["literal_cue"] == modal
+
+
+def test_reported_action_with_month_stays_reported():
+    action = "reported revenue on May 6"
+    facts = reader.compile_facts(document("Fjord " + action + "."), {"facts": [proposal(["Fjord"], action, "revenue")]}, AT)
+    assert facts["facts"][0]["phase"] == "REPORTED"
