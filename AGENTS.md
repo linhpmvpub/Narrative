@@ -1,5 +1,15 @@
 # Hướng dẫn cho agent làm việc trong repository
 
+## Phân công LLM và engine — quyết định 2026-11-29
+
+Theo yêu cầu mới: LLM đọc/chuẩn hóa bài; database và engine quyết định công ty, quan hệ,
+phạm vi, ưu tiên và liên hệ narrative; LLM viết thẻ tin và lắp trích dẫn từ kết quả đó.
+Code kiểm chứng trích dẫn/phiên bản, không trao quyền đổi quyết định cho writer.
+Đọc [contract](docs/reader-engine-writer.md) và phần direction/checkpoint mới nhất.
+Luồng LLM tự chọn route/company trong thử nghiệm fact_graph cũ giữ làm lịch sử,
+không phải kiến trúc đích. Company-first, dữ liệu cục bộ và thông báo tắt giữ nguyên.
+
+
 ## Company benchmark now active — 2026-11-28
 
 Read [docs/company-benchmark.md](docs/company-benchmark.md) and [docs/company-assessment.md](docs/company-assessment.md).

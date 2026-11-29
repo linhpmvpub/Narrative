@@ -1,5 +1,23 @@
 # Mục tiêu và định hướng sản phẩm
 
+## Reader → database/engine → writer — quyết định người dùng 2026-11-29
+
+LLM đọc và chuẩn hóa bài báo thành dữ kiện có vị trí nguồn. Database quan hệ và engine
+quyết định công ty liên quan, đường quan hệ, phạm vi ảnh hưởng, ưu tiên và liên hệ narrative.
+LLM dùng quyết định đó để viết tin cuối cùng và dựng trích dẫn; code đối chiếu trích dẫn
+với nguồn và kiểm tra quyết định/phiên bản trước khi chấp nhận bản xem trước.
+
+Phần này thay cách để LLM thứ hai tự chọn company/route/priority trong fact_graph cũ.
+Giữ thử nghiệm và kết quả cũ làm bằng chứng, không đổi nhãn/điểm hồi tố. LLM không được
+thêm quan hệ vào database hoặc tự tăng mức ảnh hưởng trong phần văn bản. Tác động tài chính
+và kết quả narrative vẫn UNKNOWN nếu chưa đủ dữ liệu; không coi một đường graph là bằng
+chứng luận điểm đã đúng. Narrative là lớp tùy chọn trên nền company intelligence.
+
+Luồng cuối hướng tới push phù hợp người dùng, nhưng task này không bật gửi thật hoặc cloud.
+Triển khai và đo local preview trước, tách chất lượng đọc nguồn, quyết định engine và
+độ trung thực của tin viết lại. Xem [contract](../docs/reader-engine-writer.md).
+
+
 ## Workflow và database trước đợt đánh giá mới — 2026-11-29
 
 Sau phép thử Luna, người dùng yêu cầu quay lại ưu tiên sửa nền: tách dữ kiện bài báo
