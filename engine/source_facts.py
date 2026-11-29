@@ -5,6 +5,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from engine import source_actor
 from engine.ingestion.contracts import digest
 from engine.source_sentences import sentences
 
@@ -91,11 +92,15 @@ def packet(source, as_of):
             "revision": canonical["revision"], "passages": passages}
 
 
-def compile_facts(source, extraction, as_of):
+def compile_facts(source, extraction, as_of, *, actor_annotations=None, expected_annotations_sha256=None):
     """Only this source boundary accepts literal model strings; downstream uses IDs."""
     p = packet(source, as_of)
     drafts = Extraction.model_validate(extraction).model_dump(mode="json")
     passages = {v["id"]: v for v in p["passages"]}
+    syntax = (source_actor.validate(p, actor_annotations, expected_annotations_sha256)
+              if actor_annotations is not None else None)
+    if actor_annotations is None and expected_annotations_sha256 is not None:
+        raise ValueError("Missing pinned actor annotations")
     facts = {}
     for draft in drafts["facts"]:
         passage = passages.get(draft["passage_id"])
@@ -111,18 +116,34 @@ def compile_facts(source, extraction, as_of):
                 raise ValueError("Source span absent or ambiguous; no graph evidence as news")
             start = passage["start"] + passage["text"].index(value)
             spans[field] = {"start": start, "end": start + len(value), "text": value}
-        fact_id = "f:" + digest([VERSION, p["source_key"], draft])
+        resolution = None
+        if syntax is not None and spans["actor"] is None:
+            resolution = source_actor.recover(passage, spans, syntax[passage["id"]])
+            if resolution["status"] == "SOURCE_SYNTAX_PROPOSAL":
+                spans["actor"] = resolution["actor"]
+        identity = [VERSION, p["source_key"], draft]
+        if resolution is not None:
+            identity.append({"resolution": resolution, "annotations_sha256": expected_annotations_sha256})
+        fact_id = "f:" + digest(identity)
         facts[fact_id] = {"id": fact_id, "passage_id": passage["id"], "source_key": p["source_key"],
             "span": {k: passage[k] for k in ("start", "end")}, **spans,
             "actor_id": "a:" + digest([p["source_key"], spans["actor"]]) if spans["actor"] else None,
             "group": draft["group"], "phase": draft["phase"], "negated": draft["negated"],
             "status": "SOURCE_ASSERTION_NOT_INDEPENDENTLY_VERIFIED"}
-    return {"version": VERSION, "source_key": p["source_key"], "extraction": drafts,
+        if resolution is not None:
+            facts[fact_id]["actor_resolution"] = resolution
+    result = {"version": VERSION, "source_key": p["source_key"], "extraction": drafts,
             "facts": sorted(facts.values(), key=lambda f: (f["span"]["start"], f["span"]["end"], f["id"]))}
+    if syntax is not None:
+        result["actor_annotations"] = actor_annotations
+        result["actor_annotations_sha256"] = expected_annotations_sha256
+    return result
 
 
 def verify(fact_set, current_source, as_of):
-    expected = compile_facts(current_source, fact_set["extraction"], as_of)
+    expected = compile_facts(current_source, fact_set["extraction"], as_of,
+                             actor_annotations=fact_set.get("actor_annotations"),
+                             expected_annotations_sha256=fact_set.get("actor_annotations_sha256"))
     if expected != fact_set:
         raise ValueError("Fact set changed or source revision/lifecycle mismatch")
     return {f["id"]: f for f in expected["facts"]}

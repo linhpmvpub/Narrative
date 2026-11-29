@@ -59,6 +59,24 @@ def test_direct_issuer_requires_source_actor_not_affected_company(discovery):
     assert not fr.assess(d, f, doc, ctx, at, expected_context_sha256=digest(ctx))[0]["selected"]
 
 
+def test_recovered_actor_reaches_graph_with_source_provenance(discovery):
+    from test_source_actor import compile_case, fixture
+
+    root, _, at = discovery
+    doc, facts = compile_case(*fixture("Fjord"))
+    # Source availability, not the profile fixture clock, bounds this synthetic context.
+    ctx, _ = fr.context(facts, doc, [{"company_id": "co"}], catalog({"co": load_bundle(root)}, at), NOW)
+    f = facts["facts"][0]
+    raw = {"decisions": {"co": dict(company_id="co", selection="DIRECT_CONTEXT",
+        fact_ids=[f["id"]], route_id="example:issuer", rationale="synthetic")}}
+    result = fr.assess(raw, facts, doc, ctx, NOW, expected_context_sha256=digest(ctx))[0]
+    assert result["selected"] and result["event_actor"]["text"] == "Fjord"
+    assert facts["extraction"]["facts"][0]["actor"] == ""
+    old = sf.compile_facts(doc, facts["extraction"], NOW)
+    with pytest.raises(ValueError):
+        fr.assess(raw, old, doc, ctx, NOW, expected_context_sha256=digest(ctx))
+
+
 @pytest.mark.parametrize("phase,negated", [("SPECULATION", False), ("BACKGROUND", False), ("REPORTED", True)])
 def test_graph_cannot_upgrade_source_phase_or_negation(discovery, phase, negated):
     doc, f, _, _, raw, at = setup_graph(discovery)
@@ -126,6 +144,17 @@ def test_absent_model_is_unavailable_not_zero_quality(benchmark, tmp_path):
     directory, sha = setup(benchmark, tmp_path)
     result = fact_graph.run(directory, sha, tmp_path / "unavailable")
     assert result["status"] == "UNAVAILABLE" and result["benchmark"] is None
+
+
+def test_optional_annotation_bundle_cannot_silently_fall_back(benchmark, tmp_path):
+    directory, sha = setup(benchmark, tmp_path)
+    output = tmp_path / "missing-annotations"
+    with pytest.raises(ValueError, match="Pinned"):
+        fact_graph.run(directory, sha, output, Synthetic(), actor_annotations={}, expected_annotations_sha256="wrong")
+    assert not output.exists()
+    result = fact_graph.run(directory, sha, output, Synthetic(), actor_annotations={}, expected_annotations_sha256=digest({}))
+    assert result["status"] == "INCOMPLETE" and result["benchmark"] is None
+    assert not list(output.glob("*-graph-call.json"))
 
 
 def test_positive_end_to_end_model_contract_builds_citation_from_fact_id(benchmark, tmp_path):

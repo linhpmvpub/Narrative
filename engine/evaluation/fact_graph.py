@@ -16,12 +16,19 @@ from engine.ingestion.contracts import digest
 from engine.local_analyst import LocalAnalyst, parse_json_response
 
 
-def run(directory, expected, output, analyst=None):
+def run(directory, expected, output, analyst=None, *, actor_annotations=None, expected_annotations_sha256=None):
     directory, output = Path(directory), Path(output)
     exp = verify(directory, expected)
+    if actor_annotations is not None:
+        if not expected_annotations_sha256 or digest(actor_annotations) != expected_annotations_sha256:
+            raise ValueError("Pinned actor annotation bundle required")
+    elif expected_annotations_sha256 is not None:
+        raise ValueError("Missing actor annotation bundle")
     if output.exists():
         raise ValueError("New immutable fact-graph run required")
     output.mkdir(parents=True)
+    if actor_annotations is not None:
+        write(output / "actor-annotations.json", actor_annotations)
     inputs = read(directory / "inputs.json")
     routes = read(directory / "catalog.json")
     at = datetime.fromisoformat(exp["as_of"])
@@ -38,7 +45,11 @@ def run(directory, expected, output, analyst=None):
                 write(output / f"{index:03d}-source-packet.json", source_packet)
                 extracted = analyst.generate(source_packet, facts.PROMPT, facts.response_schema(source_packet))
                 write(output / f"{index:03d}-extraction-call.json", extracted)
-                fact_set = facts.compile_facts(source, parse_json_response(extracted), at)
+                syntax = actor_annotations[source_packet["source_key"]] if actor_annotations is not None else None
+                if actor_annotations is not None and not isinstance(syntax, dict):
+                    raise ValueError("Source actor annotations missing; no silent fallback")
+                fact_set = facts.compile_facts(source, parse_json_response(extracted), at,
+                    actor_annotations=syntax, expected_annotations_sha256=digest(syntax) if syntax is not None else None)
                 write(output / f"{index:03d}-facts.json", fact_set)
                 ctx, model_packet = reasoning.context(fact_set, source, exp["companies"], routes, at)
                 write(output / f"{index:03d}-context.json", ctx)
@@ -75,6 +86,7 @@ def run(directory, expected, output, analyst=None):
             "no financial magnitude, human utility or 100-cluster blind claim"]}
     write(output / "report.json", report)
     write(output / "receipt.json", {"experiment_sha256": expected,
+        "actor_annotations_sha256": expected_annotations_sha256,
         "files": [pin(p) for p in sorted(output.glob("*.json"))], "delivery": "disabled"})
     return report
 
@@ -87,6 +99,8 @@ def main():
     parser.add_argument("--sha256")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model")
+    parser.add_argument("--actor-annotations", type=Path)
+    parser.add_argument("--actor-annotations-sha256")
     parser.add_argument("--endpoint", default="http://127.0.0.1:11435")
     args = parser.parse_args()
     if args.action == "prepare":
@@ -96,7 +110,9 @@ def main():
             parser.error("Pinned experiment required")
         analyst = LocalAnalyst(args.model, endpoint=args.endpoint) if args.model else None
         try:
-            result = run(args.experiment, args.sha256, args.output, analyst)
+            result = run(args.experiment, args.sha256, args.output, analyst,
+                actor_annotations=read(args.actor_annotations) if args.actor_annotations else None,
+                expected_annotations_sha256=args.actor_annotations_sha256)
         finally:
             if analyst:
                 analyst.close()
