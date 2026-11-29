@@ -1,5 +1,14 @@
 # Quality review after each iteration
 
+## Normalized event catalog and bounded real recovery — 2026-11-29
+
+- Implemented four shared mechanism families, exact sourced company scope, literal source-role checks, explicit unknowns and immutable writer boundary. No ticker/profile/label/weight patch; company decisions precede narratives. Typed rejects cannot leak through the old matcher.
+- Initial catalog8.73did not improve source coverage. Generic footprint/capacity scaling raised the paired pinned-reader score to19.96:5TP0FP40FN24U, priority5TP0FP18FN33U. Three recovered units share one source cluster; four exact routes inspected as conditional demand only. No supplier/customer/order confirmation, derived amount or verified impact.5prepared packets are not generated cards;0new modelcalls/0push.
+- Four negative financial-metric tests exposed a real overbroad scaling interpretation; shared capacity-measure guard fixed it without ticker rules. Prior fixture errors and33sandbox hard-link setup errors retained in validationhistory; final175focused+66archive tests pass. CI [46251092115](https://github.com/linhpmvpub/Narrative/actions/runs/46251092115) SUCCESS trên đúng runtime `c2c339ab1ba35a8faffc58b80a263f85e672d258`: 2239 SQLite + 2239 PostgreSQL; lint/mypy195, JS, migrations/seed/replay/downgrade, hai dependency audits và 8syntax+8actor smoke đạt. Both production fixed series remain10.64/25.18and quality gate current.
+- Limits:40misses remain; role/asset context, unsupported families and missing SNDKtypedactivity remain blockers. No independent exhaustive attribution of the40misses. Reference exposed, no semantic gold or100clusterholdout. Reader source-valid spans are not verified meanings; writer previously failed fiscal/numeric/wording checks and was not retested/promoted here.
+- Next: generic capex/operating/shipments/access event mapping and scoped context resolution, staged source→mechanism→company diagnostics; then faithful writer and new full-source blind evaluation. Keep data local and delivery disabled.
+
+
 ## Source-role interface improvement; company coverage still constrained — 2026-11-29
 
 - Value: recover explicit event roles so the database/engine can evaluate actual news without company-specific patches. Added model-visible field guide/examples/schema; no compiler, profile, label, weight or production engine changes. Typed-event catalog integration remains next, not completed here.

@@ -1,5 +1,14 @@
 # TASKS — implementation execution checklist
 
+## Next after normalized catalog — 2026-11-29
+
+- [x] Shared4family normalized-event catalog + reviewed profile scopes + writer mechanism packet; no ticker patches or new inferred graph facts. Generic footprint/capacity scaling and source plan phase; financial-metric exclusions;52new synthetic tests.
+- [x] Paired same51facts/24sources/120units:8.73→19.96,3newcompany contexts from1cluster. Production10.64/legacy25.18unchanged; both frozen replays/qualitygate and exact-runtime CI, checkpoint/review/aggregate. No modelcalls, real feed or push.
+- [ ] NEXT: reusable capex/operating-plan, shipment and access/licensing event families with source-role context and reviewed profile scope. Separate extraction misses from missing mechanisms/profile coverage; no case/ticker workaround.
+- [ ] Source-bound numbers/fiscal periods and faithful Vietnamese writer; reuse engine facts/conditions without asserting orders, causality or missing disclosures.
+- [ ] Fuller-source unused100cluster freeze before independent AI labels; declared exposed datasets stay regression. Then local draft-feed/correction integration, customer acceptance and operational reliability; delivery remains disabled.
+
+
 ## Next after role-guide repair — 2026-11-29
 
 - [x] Model-visible source role definitions/examples/dynamic schema, existing compiler and engine boundaries unchanged.8synthetic paired calls then24real reader calls;134focused tests, both frozen benchmarks/quality gate, exact-runtime CI/checkpoint/aggregate.

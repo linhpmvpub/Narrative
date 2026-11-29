@@ -1,0 +1,874 @@
+{
+  "date": "2026-11-29",
+  "runtime_commit": "c2c339ab1ba35a8faffc58b80a263f85e672d258",
+  "initial_catalog_commit": "5fcd6556d586ce3ed1f1e9cda5dff320e1f3e781",
+  "contract": "NORMALIZED_COMPANY_ASSESSMENT_V2",
+  "catalog_version": "NORMALIZED_MECHANISMS_V1",
+  "catalog_sha256": "fea7cf4cd78660fc7d3a2aeb7672bec9057268f1d5f878722a6c9dd4bd2430eb",
+  "production": {
+    "company_score": 10.64,
+    "legacy_score": 25.18,
+    "decision_changes": 0
+  },
+  "experimental": {
+    "reference": "EXPOSED_AI_NOT_FRESH_BLIND_OR_HUMAN_GOLD",
+    "sources": 24,
+    "company_units": 120,
+    "pinned_reader_facts": 51,
+    "actor_unknown": 15,
+    "model_calls": 0,
+    "new_generated_news": 0,
+    "prepared_writer_cards": 5,
+    "baseline_score": 8.73,
+    "initial_catalog_score": 8.73,
+    "scaling_score": 19.96,
+    "final_score": 19.96,
+    "added_company_contexts": 3,
+    "added_source_clusters": 1,
+    "typed_routes": 4,
+    "relevance": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 51,
+      "fn": 40,
+      "unresolved": 24,
+      "pairs": 120,
+      "clusters": 24,
+      "positive_clusters": 11,
+      "negative_clusters": 11,
+      "selected_positive_clusters": 3,
+      "selected_unresolved": 0,
+      "precision": 1.0,
+      "recall": 0.1111111111111111,
+      "unresolved_fraction": 0.2,
+      "f1": 0.2,
+      "resolved_fraction": 0.8
+    },
+    "priority": {
+      "tp": 5,
+      "fp": 0,
+      "tn": 64,
+      "fn": 18,
+      "unresolved": 33,
+      "pairs": 120,
+      "clusters": 24,
+      "positive_clusters": 7,
+      "negative_clusters": 15,
+      "selected_positive_clusters": 3,
+      "selected_unresolved": 0,
+      "precision": 1.0,
+      "recall": 0.21739130434782608,
+      "unresolved_fraction": 0.275,
+      "f1": 0.35714285714285715,
+      "resolved_fraction": 0.725
+    },
+    "dimensions": {
+      "relevance": {
+        "overall": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 51,
+          "fn": 40,
+          "unresolved": 24,
+          "pairs": 120,
+          "clusters": 24,
+          "positive_clusters": 11,
+          "negative_clusters": 11,
+          "selected_positive_clusters": 3,
+          "selected_unresolved": 0,
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "unresolved_fraction": 0.2,
+          "f1": 0.2,
+          "resolved_fraction": 0.8
+        },
+        "by_company": {
+          "AMD": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 11,
+            "fn": 9,
+            "unresolved": 4,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 11,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.16666666666666666
+          },
+          "DELL": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 11,
+            "fn": 8,
+            "unresolved": 4,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 11,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "unresolved_fraction": 0.16666666666666666
+          },
+          "MU": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 10,
+            "fn": 8,
+            "unresolved": 5,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 10,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "unresolved_fraction": 0.20833333333333334
+          },
+          "NVDA": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 9,
+            "fn": 7,
+            "unresolved": 6,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 9,
+            "selected_positive_clusters": 2,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.2222222222222222,
+            "unresolved_fraction": 0.25
+          },
+          "SNDK": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 10,
+            "fn": 8,
+            "unresolved": 5,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 9,
+            "negative_clusters": 10,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.1111111111111111,
+            "unresolved_fraction": 0.20833333333333334
+          }
+        },
+        "by_group": {
+          "UNKNOWN": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 5,
+            "unresolved": 11,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.55
+          },
+          "capacity": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 0,
+            "fn": 12,
+            "unresolved": 5,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 3,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.2,
+            "unresolved_fraction": 0.25
+          },
+          "competition": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 4,
+            "unresolved": 1,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.2
+          },
+          "financing": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 10,
+            "fn": 5,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 1,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.0
+          },
+          "governance": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.0
+          },
+          "input_price": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 0,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "other": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 0,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "policy": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 15,
+            "fn": 9,
+            "unresolved": 10,
+            "pairs": 35,
+            "clusters": 7,
+            "positive_clusters": 2,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.1,
+            "unresolved_fraction": 0.2857142857142857
+          },
+          "results": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 8,
+            "fn": 6,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 2,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "unresolved_fraction": 0.0
+          },
+          "supply": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 4,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.2,
+            "unresolved_fraction": 0.0
+          },
+          "technology": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 7,
+            "unresolved": 3,
+            "pairs": 10,
+            "clusters": 2,
+            "positive_clusters": 2,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.3
+          }
+        }
+      },
+      "priority": {
+        "overall": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 64,
+          "fn": 18,
+          "unresolved": 33,
+          "pairs": 120,
+          "clusters": 24,
+          "positive_clusters": 7,
+          "negative_clusters": 15,
+          "selected_positive_clusters": 3,
+          "selected_unresolved": 0,
+          "precision": 1.0,
+          "recall": 0.21739130434782608,
+          "unresolved_fraction": 0.275,
+          "f1": 0.35714285714285715,
+          "resolved_fraction": 0.725
+        },
+        "by_company": {
+          "AMD": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 13,
+            "fn": 5,
+            "unresolved": 6,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 5,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.25
+          },
+          "DELL": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 13,
+            "fn": 5,
+            "unresolved": 5,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 6,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.16666666666666666,
+            "unresolved_fraction": 0.20833333333333334
+          },
+          "MU": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 13,
+            "fn": 3,
+            "unresolved": 7,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 4,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.25,
+            "unresolved_fraction": 0.2916666666666667
+          },
+          "NVDA": {
+            "tp": 2,
+            "fp": 0,
+            "tn": 12,
+            "fn": 2,
+            "unresolved": 8,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 4,
+            "negative_clusters": 12,
+            "selected_positive_clusters": 2,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "unresolved_fraction": 0.3333333333333333
+          },
+          "SNDK": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 13,
+            "fn": 3,
+            "unresolved": 7,
+            "pairs": 24,
+            "clusters": 24,
+            "positive_clusters": 4,
+            "negative_clusters": 13,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.25,
+            "unresolved_fraction": 0.2916666666666667
+          }
+        },
+        "by_group": {
+          "UNKNOWN": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 4,
+            "fn": 1,
+            "unresolved": 15,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.75
+          },
+          "capacity": {
+            "tp": 3,
+            "fp": 0,
+            "tn": 0,
+            "fn": 12,
+            "unresolved": 5,
+            "pairs": 20,
+            "clusters": 4,
+            "positive_clusters": 3,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.2,
+            "unresolved_fraction": 0.25
+          },
+          "competition": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 2,
+            "fn": 2,
+            "unresolved": 1,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.2
+          },
+          "financing": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 0,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "governance": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 0,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "input_price": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 0,
+            "negative_clusters": 1,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "other": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 15,
+            "fn": 0,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 0,
+            "negative_clusters": 3,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": null,
+            "unresolved_fraction": 0.0
+          },
+          "policy": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 17,
+            "fn": 2,
+            "unresolved": 15,
+            "pairs": 35,
+            "clusters": 7,
+            "positive_clusters": 1,
+            "negative_clusters": 4,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "unresolved_fraction": 0.42857142857142855
+          },
+          "results": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 8,
+            "fn": 6,
+            "unresolved": 0,
+            "pairs": 15,
+            "clusters": 3,
+            "positive_clusters": 2,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.14285714285714285,
+            "unresolved_fraction": 0.0
+          },
+          "supply": {
+            "tp": 1,
+            "fp": 0,
+            "tn": 0,
+            "fn": 2,
+            "unresolved": 2,
+            "pairs": 5,
+            "clusters": 1,
+            "positive_clusters": 1,
+            "negative_clusters": 0,
+            "selected_positive_clusters": 1,
+            "selected_unresolved": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "unresolved_fraction": 0.4
+          },
+          "technology": {
+            "tp": 0,
+            "fp": 0,
+            "tn": 5,
+            "fn": 2,
+            "unresolved": 3,
+            "pairs": 10,
+            "clusters": 2,
+            "positive_clusters": 1,
+            "negative_clusters": 2,
+            "selected_positive_clusters": 0,
+            "selected_unresolved": 0,
+            "precision": null,
+            "recall": 0.0,
+            "unresolved_fraction": 0.3
+          }
+        }
+      }
+    },
+    "unique_fact_catalog_diagnosis": {
+      "SOURCE_EVENT_OR_PHASE_REQUIRED": 14,
+      "NO_SUPPORTED_ACTION_OBJECT": 17,
+      "NONOPERATING_OBJECT": 7,
+      "ACTION_ASSET_LINK_UNRESOLVED": 4,
+      "CATALOG_EVENT": 1,
+      "ACTION_ASSET_OVERLAP": 1,
+      "ACTOR_ACTION_ROLE_UNRESOLVED": 4,
+      "CAPACITY_MEASURE_REQUIRED": 1,
+      "PASSIVE_AGENT_REQUIRED": 1,
+      "PASSIVE_ASSET_LINK_UNRESOLVED": 1
+    },
+    "profile_coverage": [
+      {
+        "company": "AMD",
+        "typed_rules": 1,
+        "additional_contract_held": 0,
+        "supported_declared_rules": 1
+      },
+      {
+        "company": "DELL",
+        "typed_rules": 3,
+        "additional_contract_held": 1,
+        "supported_declared_rules": 2
+      },
+      {
+        "company": "MU",
+        "typed_rules": 1,
+        "additional_contract_held": 0,
+        "supported_declared_rules": 1
+      },
+      {
+        "company": "NVDA",
+        "typed_rules": 4,
+        "additional_contract_held": 1,
+        "supported_declared_rules": 3
+      },
+      {
+        "company": "SNDK",
+        "typed_rules": 0,
+        "additional_contract_held": 0,
+        "supported_declared_rules": 0
+      }
+    ]
+  },
+  "validation": {
+    "focused_tests": 175,
+    "archive_tests_outside_sandbox": 66,
+    "ruff": "PASS",
+    "mypy_files": 195,
+    "ci": {
+      "id": 46251092115,
+      "head_sha": "c2c339ab1ba35a8faffc58b80a263f85e672d258",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141309261133,
+          "name": "verify",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Initialize containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install pip==26.3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pip install -c requirements-validated.txt -e '.[dev]'",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run ruff check engine alembic tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node --check engine/web/core.js",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run mypy engine",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pytest -q",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pytest -q",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run alembic upgrade head",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "conclusion": "success"
+            },
+            {
+              "name": "Stop containers",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141309261346,
+          "name": "dependency-audit",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install pip==26.3 pip-audit==2.10.1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pip-audit -r requirements-validated.txt --no-deps --disable-pip",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run pip-audit -r requirements-container.txt --no-deps --disable-pip",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 141309261392,
+          "name": "extraction-model-smoke",
+          "conclusion": "success",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install pip==26.3",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r requirements-extraction.txt",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m tests.model_extraction_smoke",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "sqlite_tests": 2239,
+      "postgres_tests": 2239,
+      "existing_warnings_each": 1,
+      "dependency_audit_logs": [
+        "2026-11-29T10:11:48.6152583Z No known vulnerabilities found",
+        "2026-11-29T10:11:49.0627392Z No known vulnerabilities found"
+      ],
+      "model_smoke_logs": [
+        "2026-11-29T10:11:39.6866898Z Complete job name: extraction-model-smoke",
+        "2026-11-29T10:11:51.3088988Z ##[group]Run python -m tests.model_extraction_smoke",
+        "2026-11-29T10:11:51.3089222Z \u001b[36;1mpython -m tests.model_extraction_smoke\u001b[0m",
+        "2026-11-29T10:11:52.2316235Z {\"synthetic_model_cases_passed\": 8, \"actor_resolution_cases_passed\": 8, \"human_gold\": false}"
+      ],
+      "verification_logs": [
+        "2026-11-29T10:12:06.9500972Z All checks passed!",
+        "2026-11-29T10:12:16.9419776Z Success: no issues found in 195 source files",
+        "2026-11-29T10:15:10.7879399Z 2239 passed, 1 warning in 172.53s (0:02:52)",
+        "2026-11-29T10:20:34.1300358Z 2239 passed, 1 warning in 321.63s (0:05:21)"
+      ]
+    },
+    "quality_gate": "CURRENT_EXPOSED_REGRESSION_ONLY"
+  },
+  "limits": [
+    "Shared linguistic rules remain bounded, not full semantic understanding",
+    "Three recovered company units are one exposed source cluster; no generalization claim",
+    "40 relevance misses, 24 unresolved; priority18 misses,33 unresolved remain",
+    "No profile/label/weight changes; no invented counterparts, orders or impact magnitudes",
+    "Missing SNDK typed activity scope, incomplete event families and source role/reference errors remain",
+    "Writer fiscal/number equivalence and semantic fidelity remain unverified; packets are not generated or approved cards",
+    "No new 100-cluster study or production feed integration"
+  ],
+  "delivery": "disabled",
+  "push_sent": 0,
+  "private_data": "LOCAL_IGNORED_ONLY"
+}

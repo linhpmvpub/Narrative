@@ -1,5 +1,14 @@
 # Nguyên tắc và bài học phát triển
 
+## L043 — Capacity language is not a financial measurement (2026-11-29)
+
+Evidence: the initial typed catalog recovered no new real cases; shared capacity scaling recovered3company units from1exposed source cluster,8.73→19.96. Four synthetic negatives showed double/triple financial metrics could be misread as facility expansion. A common capacity-asset guard fixes the distinction; generic actor renaming and passive/plan/role tests cover the contract.
+
+Principle: reader event-group/phase are interpretations. Let source action/asset and sourced profile scope select a bounded mechanism, retain raw interpretation, and preserve infinitive plans as plans. Never turn scaling words into fabricated MW, sales, margins or investment returns. Do not repair a mechanism reject through broad lexical fallback. Additional unsupported scope contracts must remain held.
+
+Measurement: count unique clusters separately from company matches and graph paths. Four paths can be one event and three company contexts;5writer packets are not5generated/approved news cards. Pair fixed facts before/after engine changes, keep failed pilots and exposed-reference caveats. Synthetic contract success and zero observed FP do not establish market usefulness or independent accuracy.
+
+
 ## L042 — Decoder grammar is not a model-visible task contract (2026-11-29)
 
 - A JSON schema supplied only to an output decoder constrains syntax but may not teach field meaning. Expose role definitions and the exact dynamic schema in the prompt; keep original article text in a separate untrusted packet. Preserve actual prompt/schema hashes and test on fictional cases before real-source replay.
