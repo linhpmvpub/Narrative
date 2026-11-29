@@ -23,7 +23,10 @@ compatible object when the model supplies an asset. Passive subjects are patient
 an explicit passive agent can supply the actor. Pronouns, generic noun heads, ownership
 and apposition ambiguity, coordination, questions, conditional/negated or attributed
 sentences remain unresolved. The current parser proposer also requires an explicit
-object, so intransitive actions are a known recall limitation.
+object, so intransitive actions are a known recall limitation. Reject compound relationship
+nouns and mixed company/person named-entity spans as well; otherwise a named executive or
+a rival can accidentally promote an embedded issuer. Parser POS/NER errors still remain
+possible even when these structural rules pass.
 
 An accepted actor is marked `SOURCE_SYNTAX_PROPOSAL`, identity `UNVERIFIED`. Preserve
 the original extraction, annotation evidence/hash, resolution policy and support spans;

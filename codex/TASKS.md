@@ -1,5 +1,15 @@
 # TASKS — implementation execution checklist
 
+## Real-source extraction audit — 2026-11-29
+
+- [x] Run32actual local source-only calls: all24exposed RSS inputs plus8deterministically selected full-body-derived passages. Keep invalid raw outputs and freeze selection before calls; no graph/labels supplied.
+- [x] Add optional, revision-bound source syntax recovery for omitted named subjects, separate original extraction/proposed actor/affected company, preserve evidence and abstain on ambiguous scope. Synthetic tests, pinned parser smoke and paired real replay; **zero real recoveries**. Do not promote the fallback.
+- [x] Replay both fixed benchmarks after implementation and hardening: company10.64/legacy25.18unchanged; quality gate current. No profiles, labels, weights or active feed changes.
+- [ ] NEXT: source-position/span-selection contract for repeated names and exact action/asset extraction; retain raw string-contract failures. Generic actor/action binding for headlines and finite clauses, including intransitive actions; no issuer-specific exceptions or graph-filled source names.
+- [ ] Evaluate real fuller-source extraction completeness and semantic actor/phase errors, then end-to-end source facts → retrieval → company assessment. Keep source validity, actor correctness, retrieval coverage and relevance scores separate.
+- [ ] Freeze100unused economic-event clusters only after the real-source bottlenecks are addressed and the version/predictions are locked before independent labels. This audit supplied no fresh actor gold and does not satisfy that gate.
+
+
 ## Source facts before graph — implemented 2026-11-29
 
 - [x] Source-only extraction contract, literal spans and revision-bound fact/actor IDs; code-rendered citations and invalidation for changed/held/withdrawn/future sources.

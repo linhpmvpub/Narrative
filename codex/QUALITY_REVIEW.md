@@ -1,5 +1,17 @@
 # Quality review after each iteration
 
+## Real-source extraction and bounded actor recovery — 2026-11-29
+
+- Product target remains company-first coverage with explainable source/graph separation. Read current AGENTS/direction/workflow/principles/tasks; no ticker/headline branches, profile/label/weight changes or production promotion. New syntax contract is optional local shadow only.
+- Actual local Qwen:24exposed RSS sources →22valid/2held,44assertions/21unknown actors. Additional8preselected body-derived passages →2valid/6held,3assertions/2unknown actors. No graph or labels supplied; raw calls/failures retained. These are not full-article or fresh-blind quality results.
+- Paired identical-output replay with pinned spaCy:0actors recovered in either cohort. Strict explicit named subject/action/object rules reject complex ownership, coordinated/attributed/modal/negated/question clauses and unresolved names. All original semantic fields remain unchanged; source corruption, stale revisions and omitted annotation tokens fail closed. Actor proposals remain unverified.
+- Main finding: syntactic fallback alone does not address current omissions. Real headline POS errors and an explicit-object requirement constrain recall. Longer passages expose absent/paraphrased spans and repeated-name ambiguity. Literal consistency also cannot prove actor/group/phase correctness. Do not weaken source validation or add company-specific fixes to claim gains.
+- Both implementation/final-hardening replays preserve company10.64and legacy25.18: relevance3TP/0FP/42FN/24U; priority2TP/0FP/21FN/33U. Quality gate current, no production-score improvement. Old reference is exposed AI, with a small positive support; zeroFP is not broad precision evidence.
+- Local final75source/graph tests, lint/mypy189files and8syntax+8actor pinned parser smoke pass. Earlier93focused tests passed outside sandbox; initial89pass/4setup errors traced to Windows hardlink restrictions. Final scope review also rejects compound relationship nouns/mixed company-person names; third benchmark replay unchanged,187baseline pins verified. Runtime4a37f06d6b1f0f3f07e9bd39849abb6df2569ba6CI46232591198SUCCESS:2128SQLite/2128PostgreSQL, one existing warning each; lint/mypy/JS/migrations/seed/replay/downgrade,2dependency audits,8syntax+8actor smoke all pass. Initial0bd564bCI2124/2124also passed and remains historical.
+- Self-review: the new mechanism is testable and provenance-safe but has no demonstrated real recovery benefit. Keep it experimental; do not accumulate additional validators as the product goal. Prioritize source-position/span-selection and common headline/finite-clause extraction, then source-to-company replay before100unusedclusters. No independent actor gold/human utility or financial magnitude claim. L040 records this limitation.
+- Dedicated model service stopped after all32calls; no hosted-model/cloud transfer, live notification or main-service model change. Detailed sources, annotations and calls remain ignored locally. See [aggregate report](../reports/source-actor-audit-2026-11-29.md).
+
+
 ## Source fact/graph separation and retrieval — 2026-11-29
 
 - Product fit: implements the requested foundation repair, not another model substitution. Source extractor cannot see company graph; graph proposal cannot author news quotations or source actors. Common source IDs/route roles/selection contracts retain company-first direction and evidence integrity, independent of narrative examples.

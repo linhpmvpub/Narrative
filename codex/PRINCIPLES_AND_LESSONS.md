@@ -1,5 +1,14 @@
 # Nguyên tắc và bài học phát triển
 
+## L040 — Unknown actors are not automatically misses; audit the source layer first (2026-11-29)
+
+- Real source-only calls on24RSSexcerpts returned44literal assertions from22valid sources, with21unknown actors. The longer-source sample passed only2/8passages. Count invalid source spans, repeated-name ambiguity, explicit missing subjects, generic/metric subjects and unresolved references separately; an empty actor is not proof of a false negative.
+- A syntax fallback can pass synthetic tests and recover zero real omissions. Record this zero and keep the fallback experimental. The pinned parser misreads some title-case verbs and even some fictional names as common nouns. Do not add issuer-name exceptions or convert parser confidence into identity/causal proof.
+- Optional recovery must preserve original model output and exact source offsets, bind parser/model artifacts and revisions, and reject omitted source tokens that could hide qualifiers. Active subject/passive agent is distinct from patient, owner, rival and affected company. Keep ambiguity unresolved; never take the issuer from the URL or graph to complete an article assertion.
+- Unique substring matching prevents invented quotes but cannot locate repeated legitimate names. Improve the position/span-selection interface with source-checked offsets instead of weakening citation gates or repairing individual outputs. Keep original failures as exposed regression cases; select fuller-source validation inputs before future calls.
+- The purpose is useful company coverage, not accumulating validators. After this bounded failed recovery attempt, prioritize the extraction interface and general headline/finite-clause handling before adding more fallback rules or launching100blindclusters. See [the measured audit](../reports/source-actor-audit-2026-11-29.md).
+
+
 ## L039 — Fact IDs separate authority; compact references preserve usable context (2026-11-29)
 
 - Extract from source-only passages before company/graph inference. Compile literal spans into revision-bound IDs and render citations in code. The graph selects IDs and conditional paths; it cannot write source text, actor names or numeric facts. An affected company is not automatically the event actor, and an unknown actor cannot be filled from the graph.
