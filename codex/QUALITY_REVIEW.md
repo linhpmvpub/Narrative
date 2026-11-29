@@ -1,5 +1,11 @@
 # Quality review after each iteration
 
+## Reader latency analysis saved — 2026-11-29
+
+- Documentation-only checkpoint after inspecting the existing15local call receipts and server log.1106.871seconds total across4articles;1081.203seconds decode/97.681%,13488outputtokens,12.475tokens/sec;prompt evaluation17.958seconds.32Kcontext,1072–1579inputtokens/call,19/37layers on4GB GPU; sequential small packets and verbose literal output are current design constraints.
+- No new calls, runtime/profile/label/weight edits, optimization result or new quality score. Previous217focused tests,CI2463/backend and fixed scores30.99shadow/10.64production/25.18legacy remain historical validation of unchanged runtime. Documentation/link/diff checks only for this save.
+- Proposed compact source-reference schema and budget/packet experiments must measure semantic omissions/roles/phases along with speed. CPU/GPU contribution is not isolated; no hardware/cloud/model change justified by this inspection alone. Existing entity-kind/statement-attribution and source-section limits remain. See L051 and latest CHECKPOINT/TASKS; data local and delivery off.
+
 ## Structured article events and participant/phase contracts — 2026-11-29
 
 - Implemented versioned paragraph/sentence sections, source-bound participant projections with shared assertion IDs, conservative phase/negation review and common engine/writer integration. No ticker/profile/label/weight exceptions. Legacy contracts unchanged; company-first scope retained. [Contract](../docs/structured-event-reader.md), [report](../reports/structured-events-2026-11-29.md), L050.

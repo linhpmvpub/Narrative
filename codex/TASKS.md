@@ -1,5 +1,13 @@
 # TASKS — implementation execution checklist
 
+## Reader latency discussion checkpoint — 2026-11-29
+
+- [x] Inspect existing raw timing and server logs:15calls/4articles,18.4model-minutes;97.681% decode,13488output tokens,12.475tokens/sec.32Kcontext with1072–1579inputtokens/call;19/37layers onGPU. No new inference/runtime changes or measured optimization gain.
+- [ ] Proposed next experiment: compact source-reference output/schema, jointly sized context/output budget, then larger packets. Preserve citations, full-source accounting, source roles/phase and partial states; no ticker shortcuts or silent truncation.
+- [ ] Compare quality and latency on the same pinned inputs/cutoff/model; retain raw failures and exposed-reference limitations. Run appropriate tests and fixed benchmarks after implementation. Keep entity-kind/speech/qualification work below in scope; no new100cluster freeze or cloud/hardware decision yet.
+
+This request saves the discussion only; optimization has not been implemented.
+
 ## Structured source-event continuation — 2026-11-29
 
 - [x] Version article sections and sentence boundaries without reinterpreting legacy facts; preserve parent source offsets, full context and explicit BODY-only scope.

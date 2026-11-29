@@ -1,5 +1,21 @@
 # Nguyên tắc và bài học phát triển
 
+## L051 — Measure decode and output burden before changing models (2026-11-29)
+
+Existing local receipts show1081.203seconds decoding out of1106.871seconds of model
+calls,13488output tokens and17.958seconds prompt evaluation across4articles/15calls.
+The32Kcontext configuration placed only19/37layers on a4GB GPU. These observations
+identify output generation as the measured bottleneck; they do not quantify the
+independent effect of memory placement or prove that a different model is required.
+
+Budget schema verbosity, repeated literals, input/context and output together.
+Reducing output or grouping passages must preserve source IDs/offsets, role/phase
+correctness, qualifications and complete/partial accounting. Test on matched inputs;
+record speed and omissions/errors together. More accepted assertions, fewer calls,
+or a shorter JSON response alone is not a semantic-quality improvement. Do not promise
+a speedup from hardware/context changes without a measured comparison. These are
+model-call timings, not a measured end-to-end crawler/graph/writer latency breakdown.
+
 ## L050 — Source participants and event state are not graph truth (2026-11-29)
 
 One assertion can have multiple actors. Preserve a shared assertion identity and
