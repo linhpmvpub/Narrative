@@ -1,5 +1,14 @@
 # Quality review after each iteration
 
+## Deployment plans, exploratory intent and scoped capex — 2026-11-29
+
+- Added three generic event types to the same source-role/profile catalog. Capital-spending asset classes prevent broad capacity/financing fallback; literal source market and actor remain required. No ticker/headline/profile/label/weight patches. Plans preserve uncertainty; exploratory context is selected without priority. One new negative test exposed investment returns falsely recognized as financing; a shared object exclusion fixes it.
+- Paired fixed 51 facts / 24 sources / 120 units:19.96→24.85, relevance8TP0FP37FN24U, priority5TP0FP18FN33U unchanged. Three new company contexts share one exposed cluster; all four new graph routes reviewed as conditional demand, not orders or committed capital. Eight prepared company-card entries in4nonempty source packets (24total packets), zero new model calls/generated news/push. Real gain is intent only; capex/firm-plan tests are synthetic evidence, not measured market usefulness.
+- 212 focused tests / 37 new synthetic cases pass; lint/mypy195 pass. CI [46253400828](https://github.com/linhpmvpub/Narrative/actions/runs/46253400828) đạt trên runtime `4ce97648949de975259b5edae976b940c905cca8`: 2276 tests SQLite + 2276 tests PostgreSQL; lint, mypy 195 files, JS, migrations/seed/replay/downgrade, hai dependency audits và 8 syntax + 8 actor smoke đều đạt. Mỗi backend có một warning Starlette đã tồn tại. Both frozen production series remain10.64/25.18; current pointer/gate preserved. Prior handoff pins verified; data local.
+- Limits: recall8/45,24unresolved; priority did not improve. All3new contexts have reference PRIORITY and remain priority misses; review linked event/project evidence before changing attention, not blanket promotion. No independent causal attribution of all37misses; source-role and missing scope/family remain unresolved. SNDK typed scope, shipments/access, cross-sentence context and writer fiscal/number/Vietnamese fidelity still need work. No new100-cluster study or production promotion.
+- Next: reusable shipment/access/licensing facts on exact profile scope; source-bound references, then faithful writer/new fuller-source blind evaluation. Keep source/extraction/engine/wording metrics separate and retain failed cases.
+
+
 ## Normalized event catalog and bounded real recovery — 2026-11-29
 
 - Implemented four shared mechanism families, exact sourced company scope, literal source-role checks, explicit unknowns and immutable writer boundary. No ticker/profile/label/weight patch; company decisions precede narratives. Typed rejects cannot leak through the old matcher.

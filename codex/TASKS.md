@@ -1,5 +1,14 @@
 # TASKS — implementation execution checklist
 
+## Next after plans and capital-spending scope — 2026-11-29
+
+- [x] Shared DEPLOYMENT_PLAN / DEPLOYMENT_INTENT / CAPITAL_SPENDING_CHANGE in normalized catalog; literal source asset classes, actor/market scope, context-only exploratory attention; no ticker patches.
+- [x] Same51fact/24source/120unit replay19.96→24.85;3newcontext units in1cluster, no priority increase. Production10.64/legacy25.18 unchanged, quality gate current,212focused tests and exact runtime CI; report/checkpoint/lessons updated.0newmodel calls or push.
+- [ ] NEXT: normalized shipment and access/licensing events with sourced product/entity-role/exact-edge contracts; no implied supplier/customer or status from a headline keyword. Preserve old/direct issuer paths and rejection reasons.
+- [ ] Source-bound subject/asset references and missing profile scopes (including SNDK); do not manufacture asset market for bare capex.
+- [ ] Writer numeric/fiscal/semantic fidelity; fuller-source unused100cluster freeze before independent AI labels; then local draft-feed/correction integration and user acceptance. Notifications remain disabled.
+
+
 ## Next after normalized catalog — 2026-11-29
 
 - [x] Shared4family normalized-event catalog + reviewed profile scopes + writer mechanism packet; no ticker patches or new inferred graph facts. Generic footprint/capacity scaling and source plan phase; financial-metric exclusions;52new synthetic tests.

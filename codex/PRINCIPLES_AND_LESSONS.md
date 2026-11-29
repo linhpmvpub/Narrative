@@ -1,5 +1,14 @@
 # Nguyên tắc và bài học phát triển
 
+## L044 — Relevant intent is not committed deployment (2026-11-29)
+
+Evidence: the plan/capex extension recovered three company contexts in one exposed source cluster, raising the pinned-reader score19.96→24.85. Priority metrics did not change. Explicit exploratory intent belongs in company context without being promoted to an operational alert; firm plans remain forward-looking, not completed capacity. Preserve source wording and engine phase separately from the reader's interpretation.
+
+Capital spending, capital raised, investment returns and installed capacity are different measures. A literal market name plus a financing verb does not distinguish them. Assign a source asset class and require reviewed deployment scope; do not let a rejected budget event fall back to a broader financing/capacity rule. One synthetic negative exposed this ambiguity; class/exclusion tests with renamed actors verify the general rule.
+
+Do not overstate coverage: the real gain exercised exploratory intent only; capex and firm-plan coverage currently has synthetic positives. All3new contexts are PRIORITY in the AI reference and still priority misses; context-only is policy behavior, not proven editorial correctness. Company units, graph routes and economic clusters have different denominators. Prepared writer packets are not generated or approved news. Report unchanged priority and remaining misses alongside the headline score.
+
+
 ## L043 — Capacity language is not a financial measurement (2026-11-29)
 
 Evidence: the initial typed catalog recovered no new real cases; shared capacity scaling recovered3company units from1exposed source cluster,8.73→19.96. Four synthetic negatives showed double/triple financial metrics could be misread as facility expansion. A common capacity-asset guard fixes the distinction; generic actor renaming and passive/plan/role tests cover the contract.
