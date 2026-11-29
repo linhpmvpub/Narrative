@@ -1,5 +1,27 @@
 # Nguyên tắc và bài học phát triển
 
+## L048 — Context coverage is not delivery authority (2026-11-29)
+
+Evidence: one market-document cluster recovers three related company units with
+zero change in editorial priority. Keep relevance, push candidacy and delivery
+authorization explicit through the writer. Scoped context is useful without proof
+of a company order, local geographic exposure or financial magnitude. Do not let
+an operating-event-only contract erase this context, or let a broad context family
+inherit operating-event priority.
+
+Direct-issuer business events require literal actor/action/object plus a reviewed
+name. Results, backlog and shipments are different states; a calendar notice is
+not released results, backlog is not revenue and shipments are not end demand.
+Missing aliases belong in sourced database revisions, not company-specific code.
+Missing source assertions cannot be supplied by graph knowledge.
+
+Verification: all changed decisions reviewed against source/profile paths; separate
+relevance and priority metrics, synthetic renamed organizations, temporal/withdrawal
+and writer-revalidation negatives. The measured gain comes from one exposed cluster;
+two structured business routes were already selected. Do not claim generalization
+or backlog recall from synthetic tests. Next use full-body unused sources and
+stage-level diagnosis before further syntax expansion.
+
 ## L047 — Diagnose missing coverage; novelty includes raw evidence (2026-11-29)
 
 Evidence:37shadow misses are11clusters. Exclusive triage categories14context/14event-role/

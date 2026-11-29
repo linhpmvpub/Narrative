@@ -3,6 +3,11 @@
 User decision:2026-11-29. This supersedes the experimental LLM graph-decision stage,
 not the company-first product target or the requirement to preserve source evidence.
 
+Current normalized assessment is V4. The [business/context contract](normalized-business-events.md)
+separates company relevance from editorial push candidacy and disabled delivery
+authorization, and carries literal results/backlog/shipment evidence into writer
+packets. The source reader and fact schema are unchanged in this iteration.
+
 ## Source role instructions — 2026-11-29
 
 `source_reader.instructions(packet)` now sends the role guide and the exact per-packet

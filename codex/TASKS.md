@@ -1,5 +1,17 @@
 # TASKS — implementation execution checklist
 
+## Current next steps after context/business separation — 2026-11-29
+
+- [x] Separate company relevance, editorial push candidacy and disabled delivery authority through assessment and writer packets; scoped market-document context stays non-priority.
+- [x] Shared source-role contracts for direct-issuer results/backlog and shipment status/product shipment. Preserve source/profile clocks, literal roles, calendar/uncertainty holds; no ticker branches or profile/label/weight changes.
+- [x] Fixed shadow replay 29.46 → 33.82: three relevance recoveries in one cluster, no priority changes. Review all changes; two existing issuer events now have business traces. Production10.64/legacy25.18 unchanged. See [report](../reports/context-business-2026-11-29.md).
+- [ ] NEXT: full-body reader output on the unused pilot and accessible missing strata; diagnose missing source assertions versus name/product/profile scope. Keep raw economic-event novelty checks and lock each prediction track before labels.
+- [ ] Source reviewed aliases/product ownership into database; shared product-as-subject, peer-results, availability/licensing and guidance-vs-calendar contracts only with supporting evidence. Do not resume headline-specific grammar patches.
+- [ ] Broader independent evaluation after pipeline readiness, then 100-cluster freeze, writer fidelity, local draft-feed/correction and user acceptance. Current4source pilot remains unlabeled; live notifications/cloud remain off.
+
+The older unchecked items below are historical work orders; this section records
+partial completion and remaining scope rather than claiming all event forms solved.
+
 ## Current next steps after coverage diagnosis — 2026-11-29
 
 - [x] Classify all37shadow misses/11clusters with pinned source/fact/profile/trace evidence;14context,14event-role,4profile,5source-identity. Preserve1production success missed by shadow; no labels/runtime/weights changed.

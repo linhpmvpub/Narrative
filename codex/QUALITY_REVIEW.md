@@ -1,5 +1,13 @@
 # Quality review after each iteration
 
+## Company context and business-event separation — 2026-11-29
+
+- Followed direction/workflow/principles. V4 exposes relevant/push_candidate/delivery_authorized separately; scoped market documents remain context. Shared literal direct-issuer results/backlog/shipment contracts preserve names, roles, clocks, uncertainty/calendar holds and unknown financial quantities. No ticker/profile/label/weight edits.
+- Fixed exposed AI shadow **29.46→33.82**: relevance11TP/0FP/34FN/24U, priority8TP/0FP/15FN/33U. All3changes in1cluster reviewed against4graph routes; none gains priority. Recovers1production-to-shadow context loss. Two business routes only restructure already-selected events, not new recall. Production10.64/legacy25.18 unchanged, gate current.
+- 268focused tests pass; Ruff/mypy198 pass. CI [46273460661](https://github.com/linhpmvpub/Narrative/actions/runs/46273460661) đạt trên runtime `30c808507aa2f3fb3fde1cd553a27f9e433c9403`: **2385 tests SQLite + 2385 tests PostgreSQL**, Ruff, mypy198, JS, migrations/seed/replay/downgrade, hai dependency audits, 8syntax+8actor smoke. Mỗi backend có một warning Starlette đã tồn tại. Retained failed filename/hardlink runs and corrected two fixture assumptions without relaxing guards. Final source/trace pins and previous183pins checked; no model calls/generated news/push.
+- Limits: low recall, gain concentrated in one known cluster, market context narrower than all background news. Missing reviewed alias, product-as-subject/ownership and peer-results routes are not solved by ticker exceptions. Financial forward guidance may be conservatively held with calendar notices. Backlog assertion extraction/periods remain incomplete. Four-source full-body pilot is still unlabeled and has no normalized output; not a100cluster freeze.
+- NEXT: unused full-body reader/source completeness and sourced alias/product/profile scope, then missing event families with separate stage diagnosis. Validate writer fidelity and draft-feed/correction before release; no cloud or live notification. [Report](../reports/context-business-2026-11-29.md), [contract](../docs/normalized-business-events.md), L048.
+
 ## Coverage diagnosis and full-source pilot — 2026-11-29
 
 - Complete37unit/11cluster ledger:14context,14event-role contract,4profile scope,5source/identity context. Counts are triage, not proven causal attribution; contributors overlap. All37FN remain.1production-selected unit is a shadow miss; preserve it. No runtime/profile/reference/weight edits or new modelcalls.
