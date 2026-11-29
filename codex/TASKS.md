@@ -1,5 +1,13 @@
 # TASKS — implementation execution checklist
 
+## Requested model comparison completed — 2026-11-29
+
+- [x] Replay the previous 48 source/arm packets with explicitly requested GPT-6 Luna in independent Codex contexts; pin original outputs, use unchanged validators/scorer, report model/interface confounders and unknown telemetry. See [results](../reports/luna-company-shadow-2026-11-29.md).
+- [x] Tests39passed, both frozen benchmarks unchanged, quality gate, Qwen validator parity, one repeat probe, aggregate/checkpoint/self-review. Keep runtime/model/feed/notifications unchanged.
+- [ ] NEXT: source fact/actor IDs; distinguish direct issuer developments from conditional industry exposure without requiring fabricated orders. Improve common product/market/mechanism retrieval and context coverage. Preserve the Luna16.29generic/15.93graph and Qwen failed baselines; no per-ticker fixes or retrospective relabeling.
+- [ ] After shared improvements, replay both suites, lock predictions on unused fuller-source clusters, then independent AI evaluation with unresolved/human limitations. No automatic production activation from this small development comparison.
+
+
 ## Next after local A/B/C experiment — 2026-11-28 (latest)
 
 - [x] Isolated company analyst contracts, immutable all-source packets, read-only sourced route catalog/retrieval, validators, raw/gated A/B/C metrics, failure and cost/latency receipts.

@@ -1,5 +1,16 @@
 # Quality review after each iteration
 
+## Requested GPT-6 Luna replay — 2026-11-29
+
+- Product fit: tests the company analyst model before changing database/algorithm. Same 48 packet hashes, 24 articles/120 units, prompt/schema/graph/policy/reference. Forty-eight fresh Codex model contexts; no old labels/predictions supplied, no output repairs or production integration.
+- Results: generic16.29, graph15.93 gated/21.18raw versus engine10.64. Graph relevance6TP0FP39FN, priority2TP0FP21FN; generic5TP0FP40FN and3TP0FP20FN. 24/33unresolved remain. Graph adds4and loses3true relevance decisions versus generic; no overall graph advantage established. Detailed [report](../reports/luna-company-shadow-2026-11-29.md).
+- Improvement: 48 complete schemas; source/attention contracts largely respected. Two graph outputs still fail actor grounding. Qwen's previous all-withheld result stays intact. Lower Luna raw scores accompany fewer proposed positives/false positives; compliance and coverage must be separated.
+- Limitations: 24/45positives have no offered route;15of21with any route missed, including two gate losses. Offered routes may have wrong scope. Other model rationales demand named participation for industry context, suggesting a shared relevance-contract mismatch to review prospectively. Do not assume an AI reference or every retrieved path is correct. 39remaining misses and a small zeroFP denominator prevent readiness claims.
+- Execution caveat: hosted Codex agent wrappers/tools/instruction-based schema differ from local Ollama decoder constraints. Provider digest, seed, token/cost/inference timing unavailable. No model-only causal attribution, fresh-blind/human score or API availability claim. Detail storage remains local; no hosting/notifications enabled.
+- Validation:39focusedtests/1existingwarning; both fixed replays unchanged10.64/25.18; quality gate passes;240oldQwenpredictions identical under current validators. First-source repeat differs only in rationale, not labels/selection/priority. Full previous CI remains historical. No runtime/config/profile change this turn.
+- Next: source fact/actor references, conditional industry exposure versus direct issuer assertions, relevant graph retrieval/context allocation, then unused fuller-source freeze and independent review. Keep Luna as a candidate, not a production replacement. L038 records the measured lessons; direction/weights/acceptance unchanged.
+
+
 ## Checkpoint save — 2026-11-28
 
 Saved an explicit resume point at the user's request. Verified the existing handoff SHA, all 136 local artifact pins and the unchanged benchmark pointer. No runtime, profile, source, label or policy changes; previous CI results remain historical validation, with no new test or model run claimed. Next work remains source fact IDs, actor/affected-company separation and shared retrieval improvements. L037 and product direction remain unchanged.

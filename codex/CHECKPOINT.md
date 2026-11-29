@@ -1,4 +1,17 @@
-# Checkpoint tiếp tục phiên sau — cập nhật 2026-11-28
+# Checkpoint tiếp tục phiên sau — cập nhật 2026-11-29
+
+## Đã thử GPT-6 Luna trên cùng tập Qwen — 2026-11-29
+
+- Theo yêu cầu mới nhất, chạy lại thử nghiệm trước khi sửa thuật toán. Đã đọc AGENTS/direction/workflow/principles/tasks; không đổi runtime, hồ sơ, graph, nhãn, trọng số hoặc nguồn. Ưu tiên sản phẩm cấp công ty, narrative là lớp sau.
+- 48 agent calls yêu cầu `gpt-6-luna`, `fork_turns=none` riêng cho từng bài/nhánh; 24 bài RSS × 5 công ty = 120 đơn vị/nhánh. Tất cả 48 packet hashes trùng Qwen. Không cung cấp nhãn/kết quả cũ cho agent; khóa phản hồi và dự đoán trước chấm. Đây là mô hình hosted qua Codex, không phải inference cục bộ hay API đã tích hợp; wrapper/tools/schema khác Ollama, không tách được riêng hiệu quả model weights. Chi phí/token/seed/model digest/độ trễ inference chưa đo.
+- Kết quả COMPANY_EFFECTIVENESS_V1: engine **10,64**; Luna thường **16,29** thô và sau kiểm tra; Luna + graph **21,18 thô → 15,93 sau kiểm tra**. Qwen cũ giữ nguyên 28,41/33,57 thô và 0/0 sau kiểm tra. Nhãn AI đã lộ, không phải đánh giá mù mới/human gold; trần tham chiếu 77.
+- Luna thường: relevance 5TP/0FP/40FN/24U; priority 3TP/0FP/20FN/33U. Graph: relevance 6TP/0FP/39FN/24U; priority 2TP/0FP/21FN/33U. Graph thêm 4 ca đúng nhưng mất 3 ca đúng so với nhánh thường; chưa có lợi thế tổng thể. Không suy ra độ chính xác production từ 0FP trên mẫu chọn nhỏ.
+- Không lỗi schema/thiếu công ty; nhánh thường 6 đề xuất liên quan đều qua kiểm tra. Graph 10 đề xuất, 8 qua; 2 bị chặn do actor không có trong quote hoặc tên executive không đáp ứng issuer name. Không sửa phản hồi hoặc nới gate. 24/45 ca reference-positive không được cấp route; trong 21 có route chỉ 6 qua, 15 bỏ sót. Có cả route sai phạm vi và yêu cầu bằng chứng hợp đồng quá chặt đối với bối cảnh ngành có điều kiện. Cần phân biệt, không kết luận mọi route đã cấp đều hữu ích.
+- Tests: **39 passed**, 1 cảnh báo Starlette cũ. Chạy lại cả hai benchmark: company10,64/legacy25,18, không đổi quyết định; `quality_gate --all` đạt. Revalidate 240 dự đoán Qwen cũ giống hoàn toàn. Một probe lặp packet graph đầu tiên chỉ đổi rationale, không đổi nhãn/selection/priority; không phải kiểm tra ổn định cả cohort. CI toàn bộ của runtime `ffcde6ad22a580b5845fa70b90d0d159cb774373` là bằng chứng phiên trước, không tuyên bố chạy lại CI toàn bộ lượt này.
+- Dữ liệu riêng tại `source-cache/luna-shadow-2026-11-29`; handoff SHA **e132e19cc53ac1f7c3d0965d97320b0cd8a172b76be3c937cacd439be37c87a6**, 170 file pins. Giao thức SHA `3e926a0affc3647b6b21fc3e5c1d15f8ca5a61c68f7befc072f274b247fc6f60`. Benchmark pointer cũ giữ nguyên; replay mới nằm tại `replay-legacy`/`replay-company`. Báo cáo [Luna](../reports/luna-company-shadow-2026-11-29.md), [aggregate](../reports/luna-company-shadow-aggregate.json), [giao thức](../docs/codex-model-replay.md). Git chỉ nhận tài liệu/tổng hợp; nguồn/graph/nhãn/outputs chi tiết được ignore.
+- **NEXT:** giữ Luna làm ứng viên thử nghiệm; xây fact/actor IDs từ nguồn, tách tin trực tiếp khỏi bối cảnh phơi nhiễm ngành có điều kiện, cải thiện truy xuất chung theo sản phẩm/thị trường/cơ chế và phân bổ context. Không vá ticker/headline, không sửa nhãn cũ, không coi thiếu hợp đồng trực tiếp là tự động không liên quan, cũng không bịa hợp đồng từ graph. Chạy hai benchmark sau mỗi thay đổi, rồi khóa tập fuller-source chưa dùng để đánh giá độc lập. Nghiên cứu 100 cụm và tích hợp production chưa hoàn tất.
+- Luồng chính `LLM_MODE=none`, `SEND_NOTIFICATIONS=false`, `ALLOW_SYNTHETIC_LIVE=false`; chưa bật feed agent, cloud hosting hoặc thông báo thật. Việc dùng GPT-6 Luna theo yêu cầu không phải quyền gửi dữ liệu cho các nhà cung cấp khác.
+
 
 ## Điểm tiếp tục đã lưu theo yêu cầu người dùng — 2026-11-28
 

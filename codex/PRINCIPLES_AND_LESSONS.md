@@ -1,5 +1,15 @@
 # Nguyên tắc và bài học phát triển
 
+## L038 — Better model contracts do not resolve coverage or prove graph advantage (2026-11-29)
+
+- Preserve identical inputs, source/profile clocks, prompt/schema and scoring when changing a model. Record execution-interface changes explicitly: Codex agent instructions and artifact IO are not Ollama's decoder-constrained API. A requested model selector is not a provider weight digest; unknown cost/timing/seed remains unknown.
+- Separate compliance, relevance recall and reading priority. Luna completed48schemas and accepted6generic/8graph relevant outputs, but still missed40/39reference positives. ZeroFP on five/six resolved positive selections does not establish useful production precision. Raw and gated scores answer different questions.
+- Compare paired gains and losses, not only a scalar. Graph added4true relevance decisions over generic but lost3; it also lost net1priority decision. Generic16.29 versus graph15.93 therefore does not establish graph advantage, despite graph's higher raw21.18. Preserve the Qwen all-withheld baseline and the exposed-AI reference unchanged.
+- A route for a company is not necessarily the route needed for an event. Here24/45positive units received no route;15of21with some route were still missed. Diagnose absent retrieval, wrong mechanism/scope, source insufficiency, model interpretation and actor gates separately before expanding the database.
+- Conditional industry exposure need not prove a specific order, but a generic industry theme does not prove exposure either. Encode that distinction with sourced product/market paths and explicit unknown commercial/financial consequences. Inspect reference/rubric disagreements prospectively; never relabel an exposed benchmark merely to justify a model.
+- Exact actor/quote association remains necessary with a different model. Use source-only fact and actor references for cross-sentence context instead of dropping evidence gates or inventing aliases. A one-source stable decision repeat does not establish whole-cohort reproducibility.
+
+
 ## L037 — Real model experiments need complete targets and separated evidence roles (2026-11-28)
 
 - A valid model JSON response can omit most requested companies. In the local pilot, an array contained only one of five targets. Require named target keys in decoder schema and validate the complete unique identity set afterwards. Never fill omissions with negative judgments or silently substitute regex predictions.
