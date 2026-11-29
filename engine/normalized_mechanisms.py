@@ -205,8 +205,14 @@ def attention(discovery, text):
              and discovery["routing_contract"] and discovery["routing_contract"]["allowed"]
              and selected is not None
              and all(text[s["start"]:s["end"]] == s["text"] for s in discovery["matches"]))
-    eligible = valid and selected is not None and selected.get("attention", True)
+    from engine.event_context import eligible as context_eligible
+
+    linked = bool(valid and context_eligible(discovery, text))
+    eligible = valid and selected is not None and (selected.get("attention", True) or linked)
     return {"eligible": bool(eligible), "reason": "NORMALIZED_TRACE_MISMATCH" if not valid else
+            "SCOPED_PROJECT_INTENT_WITH_LINKED_DETAIL" if linked else
             "NORMALIZED_SCOPED_DEVELOPMENT" if eligible else "EXPLORATORY_INTENT_CONTEXT_ONLY",
+            **({"event_context_id": discovery["event_context"]["id"],
+                "supporting_fact_ids": discovery["event_context"]["fact_ids"]} if linked else {}),
             "rule_id": discovery["rule_id"], "event_type": trace["event_type"], "phase": trace["phase"],
             "source_window": window, "catalog_sha256": sha, "financial_impact": "UNKNOWN"}

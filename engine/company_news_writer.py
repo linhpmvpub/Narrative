@@ -24,6 +24,8 @@ are possible business channels, not proof of orders, causality, profit changes o
 Use a short headline and summary. Explicitly preserve unknown effects and conditional language.
 Construct citations for every supplied fact using its fact_id and EXACT supplied quote. No new
 URLs, numbers, evidence or outside facts. No investment instructions. Return JSON only.
+Supporting event-context facts also require their own citations. A specific project intent can
+be newsworthy while remaining exploratory: never turn it into committed capital or operating capacity.
 """
 
 
@@ -53,6 +55,9 @@ def packet(decision):
                     k: item["assessment"][k] for k in ("tier", "priority", "direction", "financial_magnitude", "horizon", "explanation")},
                 "normalization": item["normalization"],
                 "normalization_status": "READER_INTERPRETATION_NOT_ENGINE_DECISION",
+                **({"event_context": {k: item["event_context"][k] for k in (
+                    "id", "fact_ids", "quantity", "meaning", "priority_basis", "capital_committed", "operating_capacity")}}
+                    if item.get("event_context") else {}),
                 "engine_mechanisms": [{k: d["normalized_mechanism"][k] for k in (
                     "mechanism_id", "event_type", "phase", "source_driver_channel", "conditions",
                     "required_parameters", "source_actor_role", "affected_company_role", "financial_impact")}
@@ -61,6 +66,16 @@ def packet(decision):
                                       for c in item["assessment"]["business_channels"]],
                 "narratives": [{k: n[k] for k in ("id", "title", "stance", "direction", "financial_magnitude", "meaning")}
                                for n in item["narratives"]]})
+        included = {f["fact_id"] for f in facts}
+        for item in row["facts"]:
+            for support in item.get("supporting_facts", []):
+                if support["id"] in included:
+                    continue
+                included.add(support["id"])
+                facts.append({"fact_id": support["id"], "quote": quotes[support["id"]]["quote"],
+                    "event_actor": support["actor"], "role": "SUPPORTING_EVENT_CONTEXT_NOT_SEPARATE_COMPANY_DISCOVERY",
+                    "normalization": {k: support[k] for k in ("group", "phase", "negated", "action", "asset")},
+                    "normalization_status": "READER_INTERPRETATION_NOT_ENGINE_DECISION"})
         cards.append({"id": row["id"], "company_id": row["company_id"], "ticker": row["ticker"],
                       "priority": row["priority"], "rank": row["rank"], "facts": facts})
     return {"version": VERSION, "decision_sha256": digest(decision), "cards": cards,
@@ -96,7 +111,8 @@ def finalize(raw, decision, fact_set, source, bundles, at, *, expected_decision_
     for key, row in expected.items():
         copy = Copy.model_validate(raw["cards"][key]).model_dump(mode="json")
         ids = [c["fact_id"] for c in copy["citations"]]
-        required = {f["fact_id"] for f in row["facts"]}
+        required = {f["fact_id"] for f in row["facts"]} | {
+            s["id"] for f in row["facts"] for s in f.get("supporting_facts", [])}
         if len(ids) != len(set(ids)) or set(ids) != required:
             raise ValueError("Writer citations must cover exactly the engine-selected facts")
         if any(c["quote"] != citations[c["fact_id"]]["quote"] for c in copy["citations"]):

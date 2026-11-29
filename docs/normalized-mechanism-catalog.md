@@ -1,9 +1,15 @@
 # Normalized source events and reviewed company mechanisms
 
-The local reader workflow now uses `NORMALIZED_COMPANY_ASSESSMENT_V2` and
+The local reader workflow now uses `NORMALIZED_COMPANY_ASSESSMENT_V3` and
 `config/normalized-mechanisms-v1.json`. The reader supplies literal actor/action/asset
 spans. The engine interprets supported events against existing profile contracts;
 the reader's event-group label is diagnostic, not authority to select a company.
+
+V3 adds [source event context](source-event-context.md) for priority only: a bounded,
+same-actor coordinated project detail may make an exploratory intent noteworthy while
+preserving its exploratory phase. It cannot select new companies or manufacture graph
+facts. Supporting source fact IDs become mandatory writer citations. Generic intent
+without qualifying linked detail retains the V2 context-only behavior below.
 
 ## Bounded v1 coverage
 

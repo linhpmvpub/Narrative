@@ -1,0 +1,18 @@
+{
+  "version": "SOURCE_EVENT_CONTEXT_V1",
+  "delivery": "disabled",
+  "market": "DATA_CENTER",
+  "anchor_event": "DEPLOYMENT_INTENT",
+  "anchor_asset": "(?:(?:a|an|the|new|AI)\\s+)*data[ -]?cent(?:er|re)s?",
+  "actions": "(?:eyes?|eyed|target(?:s|ed|ing)?|consider(?:s|ed|ing)?|plans?|planned|propos(?:es?|ed))",
+  "connector": "\\s*(?:,\\s*(?:and\\s+)?|and\\s+)",
+  "detail_bridge": "\\s*(?:(?:a|an|the|new|its)\\s+)?",
+  "project_asset": "(?:(?:a|an|the|new|its)\\s+)?(?P<quantity>(?P<value>\\d+(?:\\.\\d+)?)\\s*-?\\s*(?:MW|GW|megawatts?|gigawatts?))\\s+(?:project|facility|data[ -]?cent(?:er|re))",
+  "tail": "\\s*(?:(?:in|near|at|outside)\\s+[A-Z][A-Za-z'-]*(?:\\s+[A-Z][A-Za-z'-]*){0,5})?\\s*[.!]?\\s*",
+  "max_window_chars": 1200,
+  "meaning": "SOURCE_COORDINATED_PROJECT_CONTEXT_NOT_CONFIRMED_PROJECT_IDENTITY",
+  "priority_basis": "SPECIFIC_REPORTED_PROJECT_INTENT_NOT_FINANCIAL_MATERIALITY",
+  "financial_impact": "UNKNOWN",
+  "capital_committed": "UNKNOWN",
+  "operating_capacity": "UNKNOWN"
+}

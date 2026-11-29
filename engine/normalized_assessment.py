@@ -9,12 +9,13 @@ from engine.company_discovery import decisions
 from engine.company_profiles import paths
 from engine.core_activity import assess as narrative_assess
 from engine.core_decisions import POLICY as NARRATIVE_POLICY
+from engine.event_context import build as event_contexts
 from engine.ingestion.contracts import digest
 from engine.news_framework import eligible_route
 from engine.normalized_mechanisms import catalog, supported
 from engine.source_facts import aware, citations, verify
 
-VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V2"
+VERSION = "NORMALIZED_COMPANY_ASSESSMENT_V3"
 
 
 def overlaps(a, b):
@@ -80,6 +81,7 @@ def narratives(bundle, discovery, item, fact, at):
 def assess(fact_set, source, bundles, at):
     at = aware(at)
     facts = verify(fact_set, source, at)
+    contexts, context_trace, context_sha = event_contexts(facts, source)
     policy = json.loads(company.POLICY.read_text(encoding="utf-8"))
     identities = [b.company_id for b in bundles.values()]
     if not identities or len(identities) != len(set(identities)) or len(identities) > 20:
@@ -102,6 +104,15 @@ def assess(fact_set, source, bundles, at):
             found = [s for d in raw if pub >= at - timedelta(days=d["max_news_age_days"])
                      if (s := scoped(d, fact, fact["span"]["start"])) is not None]
             accepted = {d["rule_id"] for d in found}
+            context = contexts.get(fact["id"])
+            if context:
+                from engine.event_context import eligible as context_eligible
+
+                for d in found:
+                    if d.get("normalized_mechanism"):
+                        candidate = {**d, "event_context": context}
+                        if context_eligible(candidate, quote):
+                            d["event_context"] = context
             mechanism_trace.extend({**t, "company_id": bundle.company_id,
                 "discovery_accepted": t["rule_id"] in accepted,
                 "acceptance_meaning": "CURRENT_SOURCE_PROFILE_AND_FACT_SCOPE_NOT_FINANCIAL_VERIFICATION"} for t in trace)
@@ -110,7 +121,9 @@ def assess(fact_set, source, bundles, at):
                 assessment.update(priority=False, tier="RELATED_BACKGROUND", rank=policy["tiers"]["RELATED_BACKGROUND"])
                 assessment["decisions"].append({"eligible": False, "reason": "NORMALIZED_PHASE_OR_NEGATION_HOLD"})
             if found:
+                used_context = next((d["event_context"] for d in found if d.get("event_context")), None)
                 rows.append({"fact_id": fact["id"], "event_actor": fact["actor"], "discoveries": found,
+                    **({"event_context": used_context, "supporting_facts": [used_context["detail"]]} if used_context else {}),
                     "normalization": {k: fact[k] for k in ("group", "phase", "negated", "action", "asset")},
                     "assessment": assessment, "narratives": [n for d in found for n in narratives(bundle, d, item, fact, at)]})
         # Company relevance/priority is calculated before any narrative projection is consumed.
@@ -127,5 +140,6 @@ def assess(fact_set, source, bundles, at):
             "rejected_assertion_count": len(fact_set.get("rejected_assertions", [])),
             "fact_set_sha256": digest(fact_set), "company_policy_sha256": digest(policy),
             "mechanism_catalog_sha256": catalog()[2], "mechanism_trace": mechanism_trace,
+            "event_context_policy_sha256": context_sha, "event_context_trace": context_trace,
             "decisions": result, "citations": citations(list(facts), fact_set, source, at),
             "delivery": "disabled"}
