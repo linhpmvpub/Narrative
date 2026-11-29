@@ -141,6 +141,13 @@ def compile_facts(source, extraction, as_of, *, actor_annotations=None, expected
 
 
 def verify(fact_set, current_source, as_of):
+    if fact_set.get("version") == "SOURCE_QUOTED_FACTS_V2":
+        from engine.source_reader import compile_facts as compile_quotes
+
+        expected = compile_quotes(current_source, fact_set["extraction"], as_of)
+        if expected != fact_set:
+            raise ValueError("Quoted facts changed or source revision/lifecycle mismatch")
+        return {f["id"]: f for f in expected["facts"]}
     if fact_set.get("version") == "SOURCE_TOKEN_FACTS_V1":
         from engine.source_normalization import compile_facts as compile_tokens
 

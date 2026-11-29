@@ -8,7 +8,7 @@ from pathlib import Path
 import httpx
 
 from engine import company_news_writer as writer
-from engine import source_normalization as reader
+from engine import source_reader as reader
 from engine.evaluation import company_benchmark as cb
 from engine.evaluation.benchmark import local_environment, pin, read, state, write
 from engine.evaluation.hybrid_shadow import prepare, verify

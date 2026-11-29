@@ -13,6 +13,7 @@ from test_hybrid_shadow import setup
 from engine import company_news_writer as writer
 from engine import source_facts as sf
 from engine import source_normalization as reader
+from engine import source_reader as quoted_reader
 from engine.company_profiles import ProfileBundle, load_bundle
 from engine.evaluation import reader_engine_writer as workflow
 from engine.evaluation.benchmark import read
@@ -285,13 +286,12 @@ def test_positive_reader_engine_writer_runner(benchmark, tmp_path, monkeypatch):
     class Positive(Synthetic):
         def generate(self, packet, prompt, schema):
             if "passages" in packet:
-                assert prompt == reader.PROMPT and set(packet) == {"version", "source_key", "passages"}
+                assert prompt == quoted_reader.PROMPT and set(packet) == {"version", "source_key", "passages"}
                 p = packet["passages"][0]
-                tokens = [t[1] for t in p["tokens"]]
                 facts = []
-                if tokens[:2] == ["Fjord", "reports"]:
-                    facts = [dict(passage=p["id"], actor={"start": 0, "end": 0},
-                        action={"start": 1, "end": 1}, asset={"start": 2, "end": 3},
+                if p["text"].startswith("Fjord reports"):
+                    facts = [dict(passage=p["id"], actor={"text": "Fjord", "occurrence": 0},
+                        action={"text": "reports", "occurrence": 0}, asset={"text": "financial results", "occurrence": 0},
                         group="results", phase="REPORTED", negated=False)]
                 content = {"facts": facts}
             else:
@@ -318,3 +318,59 @@ def test_positive_reader_engine_writer_runner(benchmark, tmp_path, monkeypatch):
     assert len(list(out.glob("*-writer-call.json"))) == 1
     assert not list(out.glob("*-graph-call.json"))
     assert read(out / "preview-feed.json")["cards"][0]["engine_decision"]["decision_owner"] == "DATABASE_AND_ENGINE"
+
+
+def quote_case(occurrence=0):
+    source = sf.document("synthetic", "1", "Fjord reports financial results while Fjord expands production.", available_at=NOW)
+    raw = {"facts": [dict(passage="p0", actor={"text": "Fjord", "occurrence": occurrence},
+        action={"text": "reports", "occurrence": 0}, asset={"text": "financial results", "occurrence": 0},
+        group="results", phase="REPORTED", negated=False)]}
+    return source, raw
+
+
+def test_quoted_reader_resolves_repeated_names_without_token_arithmetic():
+    source, raw = quote_case()
+    first = quoted_reader.compile_facts(source, raw, NOW)
+    raw["facts"][0]["actor"]["occurrence"] = 1
+    second = quoted_reader.compile_facts(source, raw, NOW)
+    assert first["facts"][0]["actor"]["start"] == 0
+    assert second["facts"][0]["actor"]["start"] > 0
+    assert first["facts"][0]["id"] != second["facts"][0]["id"]
+    sf.verify(first, source, NOW)
+    sf.verify(second, source, NOW)
+    assert sf.citations([second["facts"][0]["id"]], second, source, NOW)[0]["quote"] == source["text"]
+    assert "tokens" not in quoted_reader.packet(source, NOW)["passages"][0]
+
+
+def test_wrong_occurrence_cannot_borrow_other_occurrence_action(discovery):
+    root, _, at = discovery
+    source, raw = quote_case(occurrence=1)
+    source.update(available_at=at.isoformat(), published_at=at.isoformat())
+    facts = quoted_reader.compile_facts(source, raw, at)
+    assert not assess(facts, source, {"example": load_bundle(root)}, at)["decisions"][0]["selected"]
+
+
+@pytest.mark.parametrize("fault", ["absent", "occurrence", "negative", "foreign", "priority", "changed", "withdrawn"])
+def test_quoted_reader_does_not_repair_or_infer_missing_source_spans(fault):
+    source, raw = quote_case()
+    if fault == "absent":
+        raw["facts"][0]["action"]["text"] = "announced record profits"
+    elif fault == "occurrence":
+        raw["facts"][0]["actor"]["occurrence"] = 2
+    elif fault == "negative":
+        raw["facts"][0]["actor"]["occurrence"] = -1
+    elif fault == "foreign":
+        raw["facts"][0]["passage"] = "p100"
+    elif fault == "priority":
+        raw["facts"][0]["priority"] = True
+    else:
+        facts = quoted_reader.compile_facts(source, raw, NOW)
+        if fault == "changed":
+            source["revision"] = "2"
+        else:
+            source["status"] = "WITHDRAWN"
+        with pytest.raises(ValueError):
+            sf.verify(facts, source, NOW)
+        return
+    with pytest.raises(ValueError):
+        quoted_reader.compile_facts(source, raw, NOW)

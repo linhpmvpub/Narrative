@@ -5,17 +5,20 @@ not the company-first product target or the requirement to preserve source evide
 
 | Stage | Owner | Output | Authority boundary |
 |---|---|---|---|
-| Read/normalize | Local LLM | Actor/action/asset token spans, group, phase, negation | Source only; no graph, target list or labels |
+| Read/normalize | Local LLM | Literal actor/action/asset selections with occurrence, group, phase, negation | Source only; no graph, target list or labels |
 | Assess | Database and engine | Company relevance, scoped paths, attention tier/rank, narrative links | Existing reviewed profile rules and shared algorithms |
 | Write/cite | Local LLM | Vietnamese headline, summary and citation objects | Cannot change/add selected companies, relations or priority |
 | Validate/preview | Code | Source-backed citations plus immutable engine decisions | Current source/profile/policy recheck; no actual sending |
 
-`source_normalization` numbers original source tokens per passage. The reader selects
-inclusive start/end indices instead of copying/paraphrasing quotes or guessing character
-offsets. Repeated names are distinguishable. Code reconstructs literal text and creates
-revision-bound fact IDs. An invalid index, cross-passage span, changed source or withdrawn
-revision fails closed. A valid token range still does not prove semantic actor/action
-selection or phase correctness; group and phase remain model interpretations.
+The default `source_reader` selects an exact source substring and its zero-based occurrence
+within a passage. Repeated names are distinguishable without asking the model to calculate
+token or character positions. Code computes exact offsets and revision-bound fact IDs.
+An absent quote, invalid occurrence, changed source or withdrawn revision fails closed.
+Literal alignment still does not prove semantic actor/action selection or phase correctness;
+group and phase remain model interpretations. `source_normalization` retains the first token
+selection contract and verifier for historical replay: the actual24-source trial showed
+syntactically valid but semantically shifted ranges and two invalid-range source failures.
+Do not silently reinterpret these old drafts under the new reader contract.
 
 `normalized_assessment` passes the original fact passage through the existing shared
 `company_discovery` and `company_assessment` engines. Issuer decisions require the exact
@@ -39,6 +42,10 @@ The LLM writes prose and assembles citation objects; code checks exact quotes an
 rejects extra/omitted companies, decision-field injection, unsupported numeric strings,
 URLs and markup. It re-evaluates the current source/profile/engine decision before accepting
 the preview. Exact source quotes and immutable decisions are retained with the writer proposal.
+The writer sees only selected assertions. UNKNOWN means the engine has not quantified the
+effect; it never proves that the publisher withheld or did not report financial information.
+An initial real writer draft made that unsupported inference and used English despite the
+Vietnamese instruction; preserve the failure and audit wording independently from citations.
 These checks do not establish semantic faithfulness of every sentence: generated wording is
 explicitly `UNVERIFIED_GENERATED_WORDING`. No automatic publication claim follows from JSON
 validation. Priority candidates are recorded with `push_sent=0`, delivery disabled.
