@@ -1,5 +1,14 @@
 # Nguyên tắc và bài học phát triển
 
+## L046 — A source actor and an affected product have distinct roles (2026-11-29)
+
+Access restrictions need a source-reported restricting participant and a literal affected resource. The company mentioned in that resource is not necessarily the actor. Bind both to one assertion and a reviewed exact exposure; an analyst name, nearby product or graph identity cannot supply missing source roles. Active and passive order need different checks. Restrictions, licensing approvals/applications and shipment changes are not interchangeable.
+
+When migrating a matcher to typed facts, remove lexical fallback for opted-in profiles and preserve exact edge, clock and membership gates. Carry a complete event envelope through optional consumers; company-only tests cannot prove narrative integration. Writer must receive uncertainty flags such as unverified legal status, not merely the event label. Exact citations do not validate legal truth or prose semantics.
+
+Evidence:34synthetic role/lifecycle/integration cases pass, but the pinned real-source set has no positive support for the new access contract and score stays29.46. Report structural completion separately from measured improvement. Held fact/profile combinations are not unique extraction errors. Collect new fuller-source evidence before broadening grammar or claiming better recall.
+
+
 ## L045 — Link source facts without upgrading their certainty (2026-11-29)
 
 Evidence: on the same51facts/24sources/120units, bounded source context raised priority TP5→8 and score24.85→29.46 while relevance remained unchanged. All three gains share one exposed source cluster. This is useful regression evidence, not generalization or causal truth.

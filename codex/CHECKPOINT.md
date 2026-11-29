@@ -1,5 +1,15 @@
 # Checkpoint tiếp tục phiên sau — cập nhật 2026-11-29
 
+## Normalized access scope — mới nhất 2026-11-29
+
+- Followed AGENTS/direction/workflow/principles/tasks. Access binding có exact relationship ID chuyển sang normalized catalog: literal restricting actor/action/company-compute object, active/passive role checks, exact sourced access/demand edge và membership/current clocks. Không fallback lexical sau typed reject; legacy binding thiếu opt-in giữ path cũ. Writer nhận legal_status_verified=false, optional narrative giữ company decisions/conditional stance. Không sửa ticker/profiles/labels/weights; source legal status/identity/financial magnitude UNKNOWN.
+- Nhánh thử giữ **29,46/100**, production **10,64**, legacy **25,18**, zero decision changes qua access/final/accepted replays. Cùng24sources/120units/51facts: relevance8TP0FP37FN24U; priority8TP0FP15FN33U.0real positive access routes;51fact/binding holds không phải51lỗi extraction.34synthetic tests là bằng chứng hành vi, chưa chứng minh tăng coverage.24packets/4nonempty/8company entries;0newmodel calls/0generated news/0push.
+- 275focused tests trước chỉnh writer/narrative cuối;123affected tests trên mã cuối đạt; Ruff/mypy197 đạt. CI [46259644716](https://github.com/linhpmvpub/Narrative/actions/runs/46259644716) đạt trên runtime `4f7671fec5f8666c36da4e0e99872e2a7df111bc`: 2340 tests SQLite + 2340 tests PostgreSQL; Ruff, mypy197, JS, migrations/seed/replay/downgrade, hai dependency audits và 8 syntax + 8 actor smoke đều đạt. Mỗi backend có một warning Starlette đã tồn tại. Gate current với accepted-company/accepted-legacy.
+- Runtime **4f7671fec5f8666c36da4e0e99872e2a7df111bc** đã push. Private root source-cache/normalized-access-2026-11-29 giữ3replays/receipts/scope-review/validation-history;75prior pins +aggregate/CI verified. Handoff **992f3ad40fbbc04c246024f0bb0c4d794b7f20bb31f1ddb9f39a86787c1c74ec**, 203pins. Dữ liệu local/ignored, SEND_NOTIFICATIONS=false,ALLOW_SYNTHETIC_LIVE=false,mainLLM_MODE=none.
+- **NEXT:** fuller-source unused access/shipment/license examples; normalized shipment/licensing contracts và source-bound references, không gộp approvals/permits vào restriction. Sau đó writer numeric/fiscal/semantic, unused100-cluster freeze trước independent labels, draft-feed/correction. Cross-sentence/buyers-told constructions vẫn held; không có user decision đang chờ, v1 chưa xong.
+- [Report](../reports/normalized-access-2026-11-29.md), [aggregate](../reports/normalized-access-2026-11-29.json), [contract](../docs/normalized-access.md), QUALITY_REVIEW và L046.
+
+
 ## Same-event source context — mới nhất 2026-11-29
 
 - Followed AGENTS/direction/workflow/principles/tasks. NORMALIZED_COMPANY_ASSESSMENT_V3 + SOURCE_EVENT_CONTEXT_V1 liên kết hai dữ kiện literal cùng passage/source revision và cùng actor position, mệnh đề nối trực tiếp, thông số dự án có nguồn. Cải thiện priority của discovery đã hợp lệ; không đổi relevance/graph/labels/weights, không vá ticker. Giữ EXPLORATORY_INTENT, vốn/công suất vận hành/tác động UNKNOWN. Link là ngữ cảnh có điều kiện, không proof project identity. Writer bắt buộc cả supporting fact citation và revalidation.

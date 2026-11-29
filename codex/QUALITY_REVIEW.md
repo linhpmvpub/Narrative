@@ -1,5 +1,13 @@
 # Quality review after each iteration
 
+## Access actor, product and exact exposure — 2026-11-29
+
+- Connected exact-edge access profiles to normalized reader roles and common engine authority. Requires actor/action/object linkage plus company/resource in the SAME literal asset. Active/passive source roles do not establish regulator/customer/supplier identity or legal truth. Graph and membership clocks, exact access/demand edge and company scope remain mandatory. No ticker, profile, label or weight edits; no lexical rescue of typed rejections.
+- Same51facts/24sources/120units:29.46 unchanged across3replays; relevance8TP0FP37FN24U, priority8TP0FP15FN33U. Production10.64/legacy25.18 unchanged, gate current.0positive real access routes,51holds on1opt-in binding; these are not51semantic failures.34synthetic tests establish bounded contracts, not market utility.0newmodel calls/generated news/push.
+- Review found need to distinguish passive affected actor, explicitly send unverified legal status to writer and supply a complete event envelope to optional narrative consumer. Fixed with negative/integration tests. Initial narrative fixture lacked structural membership after replacing its structural edge; added separate synthetic membership rather than weakening validation.275focused before last integration edits,123final affected pass; Ruff/mypy197pass. CI [46259644716](https://github.com/linhpmvpub/Narrative/actions/runs/46259644716) đạt trên runtime `4f7671fec5f8666c36da4e0e99872e2a7df111bc`: 2340 tests SQLite + 2340 tests PostgreSQL; Ruff, mypy197, JS, migrations/seed/replay/downgrade, hai dependency audits và 8 syntax + 8 actor smoke đều đạt. Mỗi backend có một warning Starlette đã tồn tại.
+- Limits: no measured real-source gain; indirect buyers-told and cross-sentence forms held; permits/approvals and shipments deliberately require separate mechanisms. Writer semantic/financial magnitude/latency unmeasured.37 relevance misses and15priority misses remain. Next: fuller-source unused evidence plus shipment/license scope, then writer/new blind freeze and local draft feed. No promotion, no cloud.
+
+
 ## Source-bound event context and conditional priority — 2026-11-29
 
 - Added a source-only link layer between reader and engine, preserving original fact IDs/roles/spans. Same actor position, same passage, adjacent coordinated project clauses and quoted physical specification required. Link changes priority only after reviewed graph discovery; phase stays exploratory, capital/capacity/financial magnitude unknown. Source coordination does not prove project identity. No ticker, profile, reference or weight changes.

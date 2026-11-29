@@ -1,5 +1,14 @@
 # TASKS — implementation execution checklist
 
+## Next after normalized access scope — 2026-11-29
+
+- [x] Access profiles with exact sourced relationship consume normalized source roles, same-object company/resource, active/passive checks and current graph; no typed-to-lexical fallback or ticker branches.
+- [x] Writer legal-status uncertainty and optional narrative event envelope;34newsynthetic cases,275focused then123final affected pass, exact CI2340/backend, both fixed benchmarks and gate current. Shadow29.46 unchanged;0positive real access support,0newmodel calls/push. Reports/checkpoint/L046 updated.
+- [ ] NEXT: collect unused fuller-source access/shipment/licensing examples; keep facts/engine/editorial error attribution separate, freeze predictions before any new blind labels.
+- [ ] Shared shipment and licensing/approval contracts with exact source actor/product/market/status and reviewed edge; source-bound references including indirect buyer constructions without ticker patches.
+- [ ] Writer numeric/fiscal/semantic fidelity; unused100cluster frozen evaluation then draft-feed/correction/user acceptance. Keep data local and live notifications off; v1 not complete.
+
+
 ## Next after source event context — 2026-11-29
 
 - [x] SOURCE_EVENT_CONTEXT_V1 source-only links and normalized assessment V3; same actor position/passage and direct coordinated project details, no new company/graph inference. Preserve intent phase and UNKNOWN financial effect.
