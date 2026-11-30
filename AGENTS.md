@@ -1,5 +1,16 @@
 # Hướng dẫn cho agent làm việc trong repository
 
+## Reader speed experiments — 2026-11-30
+
+Read [compact reader and budgets](docs/compact-event-reader.md) before changing reader
+encoding, prompts, context or output limits. Preserve exact source scope and V3 fact
+verification. Compact wire acceptance does not demonstrate semantic equivalence.
+Compare speed with missing actions, actor roles, phases, rejected proposals and
+unavailable articles on the same pinned sources. Never resolve ambiguous literals
+by silently picking the first occurrence, or promote a faster configuration after
+quality losses. Historical timing is not a controlled schema-only experiment.
+See the latest checkpoint for measured results and the selected continuation.
+
 ## Structured source events — 2026-11-29
 
 Read [structured event reader](docs/structured-event-reader.md) before reader/engine

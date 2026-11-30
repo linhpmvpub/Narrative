@@ -56,3 +56,10 @@ Replay both fixed production references plus cached normalized facts after runti
 changes. No new semantic gold means no new reader accuracy score. Keep all failed
 attempts and raw data local; notifications off and main LLM_MODE=none. No automatic
 promotion based only on speed or probe counts.
+
+An additional context-only control was declared after the first compact arm exposed
+literal/role losses, before any control outputs. It reuses all15 archived verbose
+request packets, prompts and schemas exactly, with context16K/output4096. This tests
+a narrower change against the historical32K run; it is still one ordered run per
+configuration, not a repeated hardware benchmark. Do not merge it into the original
+two-arm protocol or remove the unsuccessful compact results.

@@ -1,5 +1,29 @@
 # Nguyên tắc và bài học phát triển
 
+## L052 — Shorter output must retain source identity and event meaning (2026-11-30)
+
+- Use a compact transport only as a versioned adapter to the same verified source
+  contract. Keep original proposals, source spans, occurrence disambiguation,
+  rejection indices, shared assertion IDs and conservative effective phases.
+  Changing a wire envelope changes its provenance seal; compare semantic decisions
+  separately from envelope/decision hashes, without discarding other differences.
+- Context/output allowances need an explicit preflight and actual token/timing
+  receipts. Reject oversized inputs and length-terminated outputs; do not silently
+  truncate source or accept partial JSON as a complete reading. A smaller context
+  may allow more GPU layers, but measure actual offload and quality on this hardware.
+- A shorter prompt/schema can remove useful guidance even when the decoder accepts
+  JSON. Optional string/object occurrence encoding is not necessarily easier for a
+  small model. Repeated names still require disambiguation; never repair them with
+  a first-occurrence guess. Source roles remain separate from graph authority.
+- Predeclare coverage probes and retain every gain/loss; label these as developer
+  diagnostics, not independent semantic accuracy. Keep unknown articles unavailable.
+  No truncation and fewer tokens do not prove maintained recall or correct roles.
+  An additional context-only control must preserve the archived request and be
+  declared before its outputs. Exposed four-article evidence is not production proof.
+- Do not change profiles, labels, weights or freshness windows to hide reader losses.
+  Replay the fixed references separately; unchanged cached scores cannot measure a
+  new reader's quality. See the latest speed report and checkpoint for actual results.
+
 ## L051 — Measure decode and output burden before changing models (2026-11-29)
 
 Existing local receipts show1081.203seconds decoding out of1106.871seconds of model

@@ -1,5 +1,17 @@
 # TASKS — implementation execution checklist
 
+## Reader speed and quality — current 2026-11-30
+
+- [x] Implement compact source-event transport and explicit context/output preflight; retain V3 source verification and old reader contracts.
+- [x] Predeclare same4sources/80BODYpassages/15packets,24developer diagnostics; run compact16K/2048 and8K/2048 plus separately declared verbose16K/4096 control.45actual local calls; preserve every raw failure/gain/loss and archived32K comparison.
+- [x] Compare speed, tokens, GPU offload, truncation, actor/phase/action coverage and structural completeness; reject promotion of all faster variants because they lose baseline diagnostic coverage. No production default change.
+- [x] Run202focused tests, fixed company/legacy/shadow benchmark and quality gate; CI2506tests/backend plus all checks. Record report, L052, review and checkpoint; data local, notification/writer off.
+- [ ] NEXT: explicit occurrence selection and complete model-visible semantic guide; diagnose omissions by source passage and common actor/action contracts. Do not patch a ticker or make graph fill absent news facts.
+- [ ] Repeat latency/quality measurements for stability. Larger packets remain untested and must preserve source scope/qualification and event coverage. No automatic promotion from valid JSON or speed alone.
+- [ ] Broader unused fullbody sources and independent labels before100clusters; writer fidelity, localdraft-feed/corrections, latency and product acceptance remain open.
+
+This section supersedes the proposed latency experiment below. Earlier sections are preserved as history; see latest CHECKPOINT and [report](../reports/reader-speed-2026-11-30.md) for actual results.
+
 ## Reader latency discussion checkpoint — 2026-11-29
 
 - [x] Inspect existing raw timing and server logs:15calls/4articles,18.4model-minutes;97.681% decode,13488output tokens,12.475tokens/sec.32Kcontext with1072–1579inputtokens/call;19/37layers onGPU. No new inference/runtime changes or measured optimization gain.

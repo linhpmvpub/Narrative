@@ -1,0 +1,178 @@
+{
+  "date": "2026-11-30",
+  "runtime_commit": "1f6914969b0d5fd4439463f0549d8a6902a1e268",
+  "scope": {
+    "sources": 4,
+    "body_passages": 80,
+    "packets_per_arm": 15,
+    "new_model_calls": 45,
+    "new_writer_calls": 0,
+    "new_labels": 0,
+    "push_sent": 0,
+    "as_of": "2026-11-29T14:54:04.124151+00:00",
+    "reference": "EXPOSED_DEVELOPER_DIAGNOSTIC_NOT_INDEPENDENT_GOLD"
+  },
+  "arms": {
+    "baseline": {
+      "arm": "verbose32k_historical_v3",
+      "calls": 15,
+      "seconds": 1106.8707757001976,
+      "seconds_per_article": 276.7176939250494,
+      "output_tokens": 13488,
+      "input_tokens": 21353,
+      "decode_seconds": 1081.203253,
+      "decode_tokens_per_second": 12.474990213519087,
+      "prompt_seconds": 17.957593,
+      "load_seconds": 6.7095466,
+      "length_stops": 0,
+      "statuses": {
+        "PARTIAL": 11,
+        "COMPLETED": 3,
+        "HELD": 1
+      },
+      "complete_sources": 1,
+      "accepted_assertions": 61,
+      "rejections": {
+        "Joint actors must share a coordinated source subject": 6,
+        "Literal selection missing or ambiguous": 16,
+        "Explicit named participants required": 9,
+        "Actor and action spans must be disjoint": 6
+      },
+      "probes": 24,
+      "action_present": 20,
+      "phase_and_actor_match": 19,
+      "score": null,
+      "independent_labels": 0,
+      "speedup_vs_historical": 1.0,
+      "probe_gains": 0,
+      "probe_losses": 0
+    },
+    "compact16k": {
+      "arm": "compact16k",
+      "calls": 15,
+      "seconds": 535.4251735999715,
+      "seconds_per_article": 133.85629339999286,
+      "output_tokens": 10404,
+      "input_tokens": 9214,
+      "decode_seconds": 522.423077999,
+      "decode_tokens_per_second": 19.91489357600683,
+      "prompt_seconds": 5.314943,
+      "load_seconds": 7.0017331,
+      "length_stops": 0,
+      "statuses": {
+        "PARTIAL": 8,
+        "HELD": 4,
+        "COMPLETED": 3
+      },
+      "complete_sources": 0,
+      "accepted_assertions": 48,
+      "rejections": {
+        "Joint actors must share a coordinated source subject": 5,
+        "Literal selection missing or ambiguous": 40,
+        "Explicit named participants required": 2,
+        "Actor and action spans must be disjoint": 10
+      },
+      "probes": 24,
+      "action_present": 9,
+      "phase_and_actor_match": 9,
+      "score": null,
+      "independent_labels": 0,
+      "speedup_vs_historical": 2.0672744395973552,
+      "probe_gains": 1,
+      "probe_losses": 11
+    },
+    "compact8k": {
+      "arm": "compact8k",
+      "calls": 15,
+      "seconds": 458.4975140002789,
+      "seconds_per_article": 114.62437850006972,
+      "output_tokens": 10102,
+      "input_tokens": 9214,
+      "decode_seconds": 446.793185,
+      "decode_tokens_per_second": 22.610013624088737,
+      "prompt_seconds": 4.769956,
+      "load_seconds": 6.2528787,
+      "length_stops": 0,
+      "statuses": {
+        "PARTIAL": 9,
+        "HELD": 3,
+        "COMPLETED": 3
+      },
+      "complete_sources": 0,
+      "accepted_assertions": 52,
+      "rejections": {
+        "Joint actors must share a coordinated source subject": 2,
+        "Literal selection missing or ambiguous": 39,
+        "Actor and action spans must be disjoint": 10,
+        "Explicit named participants required": 2
+      },
+      "probes": 24,
+      "action_present": 11,
+      "phase_and_actor_match": 11,
+      "score": null,
+      "independent_labels": 0,
+      "speedup_vs_historical": 2.4141260135589837,
+      "probe_gains": 1,
+      "probe_losses": 9
+    },
+    "control16k": {
+      "arm": "control16k",
+      "calls": 15,
+      "seconds": 766.6142082998995,
+      "seconds_per_article": 191.65355207497487,
+      "output_tokens": 12502,
+      "input_tokens": 21353,
+      "decode_seconds": 743.098102999,
+      "decode_tokens_per_second": 16.8241581421677,
+      "prompt_seconds": 15.674402,
+      "load_seconds": 6.820959599999999,
+      "length_stops": 0,
+      "statuses": {
+        "COMPLETED": 4,
+        "PARTIAL": 7,
+        "HELD": 4
+      },
+      "complete_sources": 1,
+      "accepted_assertions": 45,
+      "rejections": {
+        "Explicit named participants required": 3,
+        "Actor and action spans must be disjoint": 5,
+        "Joint actors must share a coordinated source subject": 5,
+        "Literal selection missing or ambiguous": 21
+      },
+      "probes": 24,
+      "action_present": 14,
+      "phase_and_actor_match": 14,
+      "score": null,
+      "independent_labels": 0,
+      "speedup_vs_historical": 1.4438432835139807,
+      "probe_gains": 0,
+      "probe_losses": 5
+    }
+  },
+  "selected_for_next_local_experiment": null,
+  "production_promoted": false,
+  "fixed_benchmarks": {
+    "company_production": 10.64,
+    "cached_normalized_shadow": 30.99,
+    "legacy": 25.18,
+    "changed_decisions": 0,
+    "new_reader_scored_on_reference": false
+  },
+  "validation": {
+    "focused_tests": 202,
+    "sqlite_tests": 2506,
+    "postgres_tests": 2506,
+    "mypy_files": 202,
+    "ci_run": 46422532144,
+    "ci_status": "success"
+  },
+  "privacy": "Source articles, profiles, raw inference and per-probe diagnostics remain local; only aggregate/code/tests/docs published.",
+  "limitations": [
+    "Single ordered runs, four exposed primary-source articles; historical32K is not a fresh controlled run.",
+    "Selected diagnostic action/phase/actor matches are not exhaustive recall, semantic precision or independent human labels.",
+    "Structural packet completeness does not prove all source assertions were extracted.",
+    "BODY-only model input, source context/headings retained outside model; no end-to-end writer/delivery timing.",
+    "Fixed cached benchmark cannot measure new reader quality. No100cluster freeze or production acceptance."
+  ]
+}
