@@ -141,6 +141,14 @@ def compile_facts(source, extraction, as_of, *, actor_annotations=None, expected
 
 
 def verify(fact_set, current_source, as_of):
+    if fact_set.get("version") == "COMPACT_SOURCE_EVENTS_V1":
+        from engine.compact_event_reader import compile_facts as compile_compact
+
+        expected = compile_compact(current_source, fact_set["compact_extraction"], as_of,
+                                   passage_ids=fact_set["passage_ids"])
+        if expected != fact_set:
+            raise ValueError("Compact event facts changed or source revision/lifecycle mismatch")
+        return {f["id"]: f for f in expected["facts"]}
     if fact_set.get("version") in {"SOURCE_EVENT_FACTS_V1", "SOURCE_EVENT_FACTS_V2", "SOURCE_EVENT_FACTS_V3"}:
         from engine.event_reader import compile_facts as compile_events
 

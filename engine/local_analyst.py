@@ -44,6 +44,17 @@ def response_schema(companies):
         "required": ["decisions"], "additionalProperties": False}
 
 
+def request_budget(packet, prompt, *, context, output_tokens):
+    """Conservative preflight, not a tokenizer estimate; never trim source or output."""
+    if not 4096 <= context <= 32768 or not 256 <= output_tokens <= 4096:
+        raise ValueError("Bounded local inference limits required")
+    messages = [{"role": "system", "content": prompt},
+                {"role": "user", "content": json.dumps(packet, ensure_ascii=False)}]
+    size = len(json.dumps(messages, ensure_ascii=False).encode())
+    return {"input_utf8_upper_bound": size, "output_tokens": output_tokens, "template_allowance": 1024,
+            "context": context, "fits": size + output_tokens + 1024 <= context}
+
+
 class LocalAnalyst:
     def __init__(self, model, *, endpoint="http://127.0.0.1:11435", timeout=240,
                  context=32768, output_tokens=3072):
@@ -95,8 +106,8 @@ class LocalAnalyst:
                     {"role": "user", "content": json.dumps(packet, ensure_ascii=False)}]
         # The grammar is a decoder constraint, not prompt text in Ollama. Keep a template
         # overhead allowance in addition to the conservative UTF-8 byte upper bound.
-        size = len(json.dumps(messages, ensure_ascii=False).encode())
-        if size + self.output_tokens + 1024 > self.context:
+        budget = request_budget(packet, prompt, context=self.context, output_tokens=self.output_tokens)
+        if not budget["fits"]:
             raise ValueError("INPUT_BUDGET_EXCEEDED; no silent context truncation")
         request = {"model": self.model, "messages": messages, "stream": False, "think": False,
                    "format": schema, "keep_alive": "10m",
@@ -109,6 +120,7 @@ class LocalAnalyst:
         return {"request_sha256": digest(request), "response_schema_sha256": digest(schema),
                 "call_prompt_sha256": digest(prompt), "identity": self.identity,
                 "response": response, "seconds": elapsed,
+                "budget": budget,
                 "model_stable": self.inspect() == self.identity}
 
 
