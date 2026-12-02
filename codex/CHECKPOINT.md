@@ -1,4 +1,39 @@
-# Checkpoint tiếp tục phiên sau — cập nhật 2026-11-30
+# Checkpoint tiếp tục phiên sau — cập nhật 2026-12-02
+
+## Architecture value study — mới nhất 2026-12-02
+
+- Người dùng yêu cầu triển khai đánh giá giá trị database/engine so với frontier.
+  Đã đọc direction/workflow/principles/tasks, triển khai nhánh đánh giá riêng;
+  không đổi matcher, profile, trọng số, model mặc định hay quyền gửi tin.
+- [Protocol](../docs/architecture-value-study.md), [report](../reports/architecture-value-readiness-2026-12-02.md).
+  A=frontier+nguồn gốc; B=cùngmodel/nguồn+database; C=frontierreader→engine;
+  D=localreader→engine. C−B là khác biệt workflow, không thuần engine weights.
+  Matched-evidence trước, retrieval-under-budget sau; không tuyên bố graph thắng.
+- `engine.evaluation.architecture_study`: immutable freeze/import4arms/seal trước
+  review, kiểm provenance/model/config/citation, đủ mọi company pair, giữ failures,
+  2AI-context agreement/unknown, điểm company/budget ranking/cluster bootstrap.
+  Harness nhận outputs/receipts, chưa tự gọi model hoặc tự chứng minh importedrun.
+- 158focused tests đạt (46mới); Ruff/mypy203. Full CI đang chờ commit/runtime run;
+  cập nhật phần bàn giao cuối khi hoàn tất. Fixed company10,64/shadow30,99/legacy25,18,
+  0changed decisions cùngcutoff2026-11-29T14:54:04.124151+00:00. Không phải điểm frontier.
+- Private root `source-cache/architecture-value-2026-12-02`: verified399pins cũ;
+  prepared/ có5company,207records(82components/116relations/9identity),9originaldocs,
+  1.696.999characters. Export là draft, không full engine policy và chưa freeze.
+  Acquisition-v2:8/8RSS thành công,131entries,10URL-screened candidates,8HTML/text
+  captures,2HTTP403. Chưa review complete-body/economic novelty,0qualifiedfreshclusters.
+  Lưu failures v1: HttpUrl export và string timestamp trong localcollector, không lỗi model.
+- **PENDING USER DECISION:** đã hỏi dùng agent Codex hiện có và cho phép xử lý gói
+  đánh giá qua Codex, hay API riêng do người dùng cấu hình. Chưa có câu trả lời;
+  môi trường process không có APIkey được kiểm tra. Không tìm/in secrets, không gửi
+  privatepacket sangproviderchưa chọn.0modelcalls/0blindlabels/0newqualityresult.
+- **NEXT:** nhận lựa chọn route/model/config; kiểm context thực tế và giữ cùng nguồn
+  cho A/B; review nguồn mới/overlap và cân strata; chạy smallfreshpilot4arms rồi seal
+  trước2independentAIreviews. Sau pilot mới untouched100clusters và budget retrieval.
+  Không gọi8captures là8unusedclusters; không gọi nhãn AI là human gold. Current
+  freshness/reader failures phải báo riêng, không backdateprofiles hoặc nới hold.
+- Giữ SEND_NOTIFICATIONS=false,ALLOW_SYNTHETIC_LIVE=false,mainLLM_MODE=none;
+  chỉ code/tests/docs/aggregate lênGitHub; nguồn/database/labels/rawresponse cục bộ.
+
 
 ## Reader speed/quality comparison — mới nhất 2026-11-30
 

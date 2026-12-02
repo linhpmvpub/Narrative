@@ -1,5 +1,22 @@
 # Nguyên tắc và bài học phát triển
 
+## L053 — Attribution needs matched evidence and complete denominators (2026-12-02)
+
+An A/B comparison cannot attribute gains to the engine when only its arm receives
+company evidence. Supply original supporting documents to the frontier baseline;
+make structured knowledge and unverified priors explicit. C−B still includes the
+reader interface and cannot identify pure engine-weight value. Inspect extraction,
+freshness and retrieval holds separately. Source IDs prove provenance, not truth.
+
+Preserve failed/abstained units; do not convert missing outputs to correct negatives,
+or disagreements to negative gold. Lock ranking before labels and compare useful
+items at the same push budget, resampling whole economic clusters. Literal citation
+validity does not establish entailment. Synthetic tests verify these contracts but
+do not demonstrate improved market quality. Current 1,696,999-character background
+corpus needs actual context preflight; do not silently truncate one arm. See the
+[readiness report](../reports/architecture-value-readiness-2026-12-02.md).
+
+
 ## L052 — Shorter output must retain source identity and event meaning (2026-11-30)
 
 - Use a compact transport only as a versioned adapter to the same verified source

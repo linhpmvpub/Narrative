@@ -1,5 +1,17 @@
 # Mục tiêu và định hướng sản phẩm
 
+## Đánh giá giá trị database và engine — 2026-12-02
+
+Theo yêu cầu mới, ưu tiên phép so sánh có đối chứng giữa frontier model, model có
+database cấu trúc và luồng reader/database/engine. Đây là nhánh đánh giá độc lập;
+chưa đổi kiến trúc sản phẩm, model mặc định, database, trọng số hay quyền push.
+Không giả định graph luôn tốt hơn. Cùng nguồn gốc dữ kiện và toàn bộ công ty đích,
+tách đóng góp tri thức có cấu trúc khỏi bottleneck reader và truy xuất. Quyết định
+giữ/mở rộng/đơn giản hóa engine phải dựa trên lợi ích đo được so với baseline mạnh.
+Đọc [protocol](../docs/architecture-value-study.md). Thứ tự thử reader-speed cũ tạm
+nhường cho đánh giá này; company-first và các nguyên tắc nguồn/phiên bản giữ nguyên.
+
+
 ## Coverage và nguồn đầy đủ trước khi khóa đánh giá — 2026-11-29
 
 Theo yêu cầu triển khai sau đánh giá khách quan, giữ kiến trúc reader → database/engine

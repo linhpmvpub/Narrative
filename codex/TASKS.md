@@ -1,5 +1,26 @@
 # TASKS — implementation execution checklist
 
+## Architectural value study — current 2026-12-02
+
+- [x] Predeclare four arms, matched evidence versus operating-budget retrieval,
+  grouped/cluster metrics, fixed push budget and honest decision limits.
+- [x] Implement immutable freeze/import/seal/review/scoring harness; 46 new synthetic
+  tests, 158 focused tests total; Ruff/mypy203. Fixed benchmarks unchanged.
+- [x] Verify399 prior handoff pins; prepare five-company draft, 207 sourced records,
+  nine background documents; gather131feed entries/10candidates/8captures, keep failures.
+- [ ] Await pending user choice: hosted Codex processing of evaluation packets or
+  configured private API. No model execution, cost receipt or independent labels yet.
+- [ ] Review8candidate bodies/economic novelty and missing strata; context preflight
+  and equal evidence selection. Not a qualified fresh cohort or100cluster freeze yet.
+- [ ] Run actual frontier A/B, frontier-reader→engine C, local-reader→engine D;
+  seal all predictions then two independent AI labels and paired comparison.
+- [ ] Separate untouched100cluster confirmation, operating-budget retrieval and
+  human usefulness audit before any defensible product advantage claim.
+
+See [protocol](../docs/architecture-value-study.md) and latest checkpoint. Reader
+speed/defaults remain unchanged; notifications off; local detail only.
+
+
 ## Reader speed and quality — current 2026-11-30
 
 - [x] Implement compact source-event transport and explicit context/output preflight; retain V3 source verification and old reader contracts.

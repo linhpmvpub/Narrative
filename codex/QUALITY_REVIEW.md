@@ -1,5 +1,29 @@
 # Quality review after each iteration
 
+## Architectural value measurement readiness — 2026-12-02
+
+Implemented an isolated four-arm comparison contract, not a new production model.
+Common raw evidence prevents an information-starved frontier baseline; explicit
+workflow attribution avoids calling reader differences engine-weight gains. Frozen
+rankings, complete failed/unknown accounting, distinct blind contexts and paired
+cluster bootstrap prevent several false improvement claims.46new synthetic tests,
+158focused passing; Ruff/mypy203. Regression10.64/30.99/25.18 unchanged. Full CI pending
+runtime push at this checkpoint; final handoff will record the observed result.
+
+Reviewed399prior pins, prepared207sourced records/9rawdocs for5companies. Eight RSS
+feeds yielded131entries;10candidates/8captures/2HTTP403. Preparation bugs preserved
+and corrected in separate directories. No qualified fresh cohort yet; original
+background is1.70millioncharacters, so runner/context preflight is material.
+
+Limitations: no actual frontier calls, new labels or superiority result; execution
+route/data-processing choice pending. Import receipts do not prove runner isolation;
+source audits, native engine runs, full context, blind semantic/claim evaluation and
+freshness comparability remain required. Labels would be AI, not human gold; no
+retrieval-under-budget, maintenance cost, financial magnitude/horizon or writer
+usefulness claim. Next: resolve route, qualify small fresh cohort and execute the
+four arms without changing matcher/database. L053; [report](../reports/architecture-value-readiness-2026-12-02.md).
+
+
 ## Reader budgets and compact encoding — 2026-11-30
 
 - Đã triển khai COMPACT_SOURCE_EVENTS_V1 chuyển về compilerV3 và preflight context/output có receipt; giữ nguyên nguồn/fact IDs/occurrence/phase/citation checks, database, nhãn, trọng số, mặc định inference và mainLLM_MODE=none. Không vá ticker. [Contract](../docs/compact-event-reader.md), [báo cáo](../reports/reader-speed-2026-11-30.md), [aggregate](../reports/reader-speed-2026-11-30.json), L052.

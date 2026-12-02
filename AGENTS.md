@@ -1,5 +1,17 @@
 # Hướng dẫn cho agent làm việc trong repository
 
+## Architectural value comparison — 2026-12-02
+
+The user authorized an isolated frontier/database/engine evaluation. Read
+[the protocol](docs/architecture-value-study.md) and latest checkpoint before work.
+This changes the immediate experiment priority, not the production reader → engine
+→ writer design. A/B must share original evidence and company universe; C−B is a
+workflow comparison with a reader bottleneck, not pure weight attribution. Keep
+fresh-pilot, exposed regression and confirmatory100-cluster results separate.
+The hosted Codex/API execution choice is pending; do not infer permission for an
+unselected provider from this harness. No model calls or new blind labels yet.
+
+
 ## Reader speed experiments — 2026-11-30
 
 Read [compact reader and budgets](docs/compact-event-reader.md) before changing reader

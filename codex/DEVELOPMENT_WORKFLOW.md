@@ -1,5 +1,18 @@
 # Quy trình phát triển, tự đánh giá và cải thiện
 
+## So sánh kiến trúc trước khi kết luận lợi thế — 2026-12-02
+
+Áp dụng [architecture-value study](../docs/architecture-value-study.md): khóa nguồn,
+database/model/config và tiêu chí; cùng tài liệu gốc cho A/B, không shortlist theo
+graph. Chỉ mở gói review sau khi khóa đủ bốn nhánh, gồm ca lỗi/abstain. Hai reviewer
+ở context riêng, không thấy dự đoán/graph/nhãn nhau; nhãn AI không phải human gold.
+Giữ unknown/bất đồng, báo độ phủ dự đoán và bootstrap theo cụm kinh tế. Benchmark
+cũ chỉ hồi quy; không coi tests synthetic hay điểm cũ là kết quả frontier mới.
+Matched evidence và retrieval trong cùng ngân sách là hai track khác nhau. Lưu
+receipt thật, phí/latency thiếu là null, không bịa zero. Thực hiện lựa chọn model/
+ranh giới xử lý dữ liệu trước khi gửi gói riêng tư; không mở cloud/feed/notification.
+
+
 ## Diagnose → complete sources → semantic contracts — 2026-11-29
 
 Apply [coverage/source protocol](../docs/coverage-diagnosis-and-source-pilot.md).
