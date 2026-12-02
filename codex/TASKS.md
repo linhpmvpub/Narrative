@@ -2,23 +2,30 @@
 
 ## Architectural value study — current 2026-12-02
 
-- [x] Predeclare four arms, matched evidence versus operating-budget retrieval,
-  grouped/cluster metrics, fixed push budget and honest decision limits.
-- [x] Implement immutable freeze/import/seal/review/scoring harness; 46 new synthetic
-  tests, 158 focused tests total; Ruff/mypy203. Fixed benchmarks unchanged.
-- [x] Verify399 prior handoff pins; prepare five-company draft, 207 sourced records,
-  nine background documents; gather131feed entries/10candidates/8captures, keep failures.
-- [ ] Await pending user choice: hosted Codex processing of evaluation packets or
-  configured private API. No model execution, cost receipt or independent labels yet.
-- [ ] Review8candidate bodies/economic novelty and missing strata; context preflight
-  and equal evidence selection. Not a qualified fresh cohort or100cluster freeze yet.
-- [ ] Run actual frontier A/B, frontier-reader→engine C, local-reader→engine D;
-  seal all predictions then two independent AI labels and paired comparison.
-- [ ] Separate untouched100cluster confirmation, operating-budget retrieval and
-  human usefulness audit before any defensible product advantage claim.
+- [x] Implement four-arm immutable freeze/import/seal/review/scoring harness;
+  46 new synthetic tests,158 focused, full CI2552tests/backend and all checks.
+- [x] Prepare equal original evidence and compact structured view; retain failed
+  captures and economic-overlap limitations. User authorized Codex packet processing.
+- [x] Execute DEVELOPMENT pilot4articles/20companypairs: A/B direct analysis,
+  C source-only Codex reader→engine, D localreader→sameengine. Preserve failures.
+- [x] Seal all predictions before two new isolated AI reviews, build agreement
+  reference and score. A/B100, C/D operational0; no measured B−A benefit here.
+  This is not100cluster acceptance or evidence of perfect frontier accuracy.
+- [x] Diagnose articlehold, product/context attribution and broad exposure failure;
+  accepted-only posthoc18.46 is separate, never replaces primary C. Keep settings
+  and weights unchanged; verify fixed regression, final gate and ownedserver stop.
+- [ ] NEXT: predeclare shared source/product/company-context and partial-evidence
+  intervention matrix. Measure reader/interface/profile contributions separately;
+  preserve direct baseline and false positives; no ticker/headline patches.
+- [ ] Collect missing source strata, resolve economic novelty/usage lineage and
+  freeze unused100clusters before predictions/independent reviews. Current4exposed.
+- [ ] Operating-budget retrieval/cost and human usefulness audit before claiming
+  proprietary advantage; writer fidelity and complete-source latency still open.
 
-See [protocol](../docs/architecture-value-study.md) and latest checkpoint. Reader
-speed/defaults remain unchanged; notifications off; local detail only.
+See [executed pilot](../reports/architecture-pilot-2026-12-02.md),
+[protocol](../docs/architecture-value-study.md) and latest checkpoint. No current
+user decision is pending; API/model identity and costs remain unknown, not zero.
+Notifications off; detailed sources, packets and labels stay local.
 
 
 ## Reader speed and quality — current 2026-11-30

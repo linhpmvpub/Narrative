@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-02",
+  "status": "HARNESS_AND_SOURCE_PREPARATION_COMPLETE_ACTUAL_MODEL_STUDY_PENDING",
+  "fresh_model_comparison_result": null,
+  "model_calls": 0,
+  "independent_reviews": 0,
+  "fresh_qualified_clusters": 0,
+  "data_preparation": {
+    "companies": 5,
+    "structured_records": 207,
+    "background_documents": 9,
+    "background_characters": 1696999,
+    "rss_feeds": 8,
+    "rss_entries": 131,
+    "candidate_urls": 10,
+    "captured_articles": 8,
+    "http403": 2,
+    "reviewed_text_boundaries": 8,
+    "conservative_cluster_families": 6,
+    "candidates_with_prior_raw_anchor_matches": 3,
+    "raw_anchor_files": 10
+  },
+  "validation": {
+    "focused_tests": 158,
+    "new_synthetic_tests": 46,
+    "ci": {
+      "id": 46891823649,
+      "url": "https://github.com/linhpmvpub/Narrative/actions/runs/46891823649",
+      "runtime_commit": "703e105c29e887b656ab0d518f31c9bd086505e7",
+      "conclusion": "success",
+      "sqlite_tests": 2552,
+      "postgresql_tests": 2552,
+      "ruff": "PASS",
+      "mypy_source_files": 203,
+      "javascript_syntax_files": 8,
+      "migrations_seed_replay_downgrade": "PASS",
+      "dependency_audits": 2,
+      "synthetic_extraction_smoke": 8,
+      "actor_resolution_smoke": 8,
+      "existing_starlette_warning_per_backend": 1
+    }
+  },
+  "fixed_exposed_regression": {
+    "company": 10.64,
+    "cached_shadow": 30.99,
+    "legacy": 25.18,
+    "changed_decisions": 0,
+    "as_of": "2026-11-29T14:54:04.124151+00:00",
+    "not_new_four_arm_result": true
+  },
+  "awaiting_user": "Hosted Codex evaluation processing versus separately configured API/model.",
+  "remaining": [
+    "Actual model/context configuration and equal-evidence preflight",
+    "Consumption-lineage/economic-overlap review and broader pilot strata",
+    "Actual four-arm reader/engine/model execution, seal, independent AI reviews",
+    "Untouched100cluster confirmation, operating-budget retrieval and human usefulness audit"
+  ],
+  "safety": {
+    "SEND_NOTIFICATIONS": false,
+    "ALLOW_SYNTHETIC_LIVE": false,
+    "LLM_MODE": "none",
+    "private_artifacts": "local_ignored"
+  },
+  "claim_limit": "No conclusion that the database or engine outperforms frontier models."
+}

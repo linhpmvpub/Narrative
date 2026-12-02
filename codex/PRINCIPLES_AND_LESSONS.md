@@ -1,5 +1,28 @@
 # Nguyên tắc và bài học phát triển
 
+## L054 — Measure interface loss before expanding knowledge (2026-12-02)
+
+A strong analyst can match a small AI reference without structured graph help;
+that is not proof the graph is useless or the analyst is market-perfect. Report
+reference correlation, source-selection dependencies and effective cluster count.
+Evidence selected from database quotes already gives its curation benefit to the
+baseline; a separate retrieval/cost experiment is needed to measure that benefit.
+
+One rejected assertion can hide an otherwise useful article. Keep claim validity,
+article completeness, company relevance and push eligibility distinct. Diagnose
+accepted evidence separately without rewriting sealed operational predictions.
+Product/background facts may have no organization actor: use reviewed product
+ownership for company association, never invent a source event subject. A broad
+sector phrase cannot establish a scoped exposure. Trace frequencies are not causal
+miss counts. Verify hypotheses through controlled interventions, not ticker fixes.
+
+If an already-failed article is short-circuited, preserve every skipped/interrupted
+request and the posthoc decision. Operational availability may be determined, but
+full-source extraction/latency no longer is. Same-family isolated AI judges can
+share systematic errors; agreement is not human validation. See the
+[actual pilot](../reports/architecture-pilot-2026-12-02.md).
+
+
 ## L053 — Attribution needs matched evidence and complete denominators (2026-12-02)
 
 An A/B comparison cannot attribute gains to the engine when only its arm receives

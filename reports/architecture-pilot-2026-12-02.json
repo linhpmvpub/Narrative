@@ -1,0 +1,1984 @@
+{
+  "version": "ARCHITECTURE_VALUE_STUDY_V1",
+  "mode": "DEVELOPMENT",
+  "policy": {
+    "score": "COMPANY_EFFECTIVENESS_V1",
+    "weights": {
+      "relevance": 0.6,
+      "priority": 0.4
+    },
+    "bootstrap_seed": 20261202,
+    "bootstrap_samples": 1000,
+    "practical_delta": 0.05,
+    "delivery": "disabled",
+    "track": "MATCHED_EVIDENCE_NOT_RETRIEVAL"
+  },
+  "clusters": 4,
+  "units": 20,
+  "reference_kind": "TWO_AI_AGREEMENT_NOT_HUMAN_GOLD",
+  "disagreements": 0,
+  "arms": {
+    "A": {
+      "score": 100.0,
+      "dimensions": {
+        "relevance": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "unresolved": 0,
+          "unavailable": 0,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": 1.0,
+          "operational_recall": 1.0,
+          "f1": 1.0,
+          "prediction_coverage": 1.0,
+          "conditional_accuracy": 1.0
+        },
+        "priority": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0,
+          "unresolved": 0,
+          "unavailable": 0,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": 1.0,
+          "operational_recall": 1.0,
+          "f1": 1.0,
+          "prediction_coverage": 1.0,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "push_budget": {
+        "useful": 5,
+        "false": 0,
+        "unresolved": 0,
+        "selected": 5,
+        "slots": 10,
+        "empty_slots": 5,
+        "useful_per_slot": 0.5
+      },
+      "execution_status": "COMPLETE",
+      "citation_integrity_failures": 0,
+      "by_stratum": {
+        "input_market_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "product_marketing": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 4,
+              "fp": 0,
+              "tn": 1,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "software_services_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 4,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "supply_capacity_shipment": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 5,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 5,
+            "slots": 10,
+            "empty_slots": 5,
+            "useful_per_slot": 0.5
+          }
+        }
+      },
+      "by_company": {
+        "amd": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "dell": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 3,
+              "fp": 0,
+              "tn": 1,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "mu": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "nvda": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "sndk": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        }
+      },
+      "accounting": {
+        "cost_usd": null,
+        "inference_seconds": null,
+        "wall_seconds": 302.93444061279297,
+        "accounting_scope": "Controller common dispatch timestamp to response file mtime; includes queue/tool IO, not inference-only. No API cost or maintenance accounting.",
+        "cost_per_useful_budget_item": null
+      }
+    },
+    "B": {
+      "score": 100.0,
+      "dimensions": {
+        "relevance": {
+          "tp": 10,
+          "fp": 0,
+          "tn": 10,
+          "fn": 0,
+          "unresolved": 0,
+          "unavailable": 0,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": 1.0,
+          "operational_recall": 1.0,
+          "f1": 1.0,
+          "prediction_coverage": 1.0,
+          "conditional_accuracy": 1.0
+        },
+        "priority": {
+          "tp": 5,
+          "fp": 0,
+          "tn": 15,
+          "fn": 0,
+          "unresolved": 0,
+          "unavailable": 0,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": 1.0,
+          "operational_recall": 1.0,
+          "f1": 1.0,
+          "prediction_coverage": 1.0,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "push_budget": {
+        "useful": 5,
+        "false": 0,
+        "unresolved": 0,
+        "selected": 5,
+        "slots": 10,
+        "empty_slots": 5,
+        "useful_per_slot": 0.5
+      },
+      "execution_status": "COMPLETE",
+      "citation_integrity_failures": 0,
+      "by_stratum": {
+        "input_market_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "product_marketing": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 4,
+              "fp": 0,
+              "tn": 1,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "software_services_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 4,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "supply_capacity_shipment": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 5,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 5,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 5,
+            "slots": 10,
+            "empty_slots": 5,
+            "useful_per_slot": 0.5
+          }
+        }
+      },
+      "by_company": {
+        "amd": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "dell": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 3,
+              "fp": 0,
+              "tn": 1,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "mu": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "nvda": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 2,
+              "fp": 0,
+              "tn": 2,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        },
+        "sndk": {
+          "score": 100.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 1,
+              "fp": 0,
+              "tn": 3,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 1.0,
+              "operational_recall": 1.0,
+              "f1": 1.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 1,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 1,
+            "slots": 2,
+            "empty_slots": 1,
+            "useful_per_slot": 0.5
+          }
+        }
+      },
+      "accounting": {
+        "cost_usd": null,
+        "inference_seconds": null,
+        "wall_seconds": 420.27081203460693,
+        "accounting_scope": "Controller common dispatch timestamp to response file mtime; includes queue/tool IO, not inference-only. No API cost or maintenance accounting.",
+        "cost_per_useful_budget_item": null
+      }
+    },
+    "C": {
+      "score": 0.0,
+      "dimensions": {
+        "relevance": {
+          "tp": 0,
+          "fp": 1,
+          "tn": 9,
+          "fn": 10,
+          "unresolved": 0,
+          "unavailable": 5,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": 0.0,
+          "operational_recall": 0.0,
+          "f1": 0.0,
+          "prediction_coverage": 0.75,
+          "conditional_accuracy": 0.6
+        },
+        "priority": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 5,
+          "unresolved": 0,
+          "unavailable": 5,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": null,
+          "operational_recall": 0.0,
+          "f1": 0.0,
+          "prediction_coverage": 0.75,
+          "conditional_accuracy": 1.0
+        }
+      },
+      "push_budget": {
+        "useful": 0,
+        "false": 0,
+        "unresolved": 0,
+        "selected": 0,
+        "slots": 10,
+        "empty_slots": 10,
+        "useful_per_slot": 0.0
+      },
+      "execution_status": "INCOMPLETE_OPERATIONAL_SCORE_NOT_COMPLETE_MODEL_QUALITY",
+      "citation_integrity_failures": 0,
+      "by_stratum": {
+        "input_market_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "product_marketing": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 1,
+              "fn": 4,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 0.2
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "software_services_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 1,
+              "tn": 3,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": 0.0,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 0.6
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 5,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 0,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 1.0,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "supply_capacity_shipment": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 5,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 5,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        }
+      },
+      "by_company": {
+        "amd": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 2,
+              "fn": 2,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 0.6666666666666666
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 3,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "dell": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 1,
+              "fn": 3,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 0.3333333333333333
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 3,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "mu": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 2,
+              "fn": 2,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 0.6666666666666666
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 3,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "nvda": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 1,
+              "tn": 1,
+              "fn": 2,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": 0.0,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 0.3333333333333333
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 3,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "sndk": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 3,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 1.0
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 3,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 1,
+              "unavailable_negative": 0,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.75,
+              "conditional_accuracy": 1.0
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        }
+      },
+      "accounting": {
+        "cost_usd": null,
+        "inference_seconds": null,
+        "wall_seconds": 390.06300377845764,
+        "accounting_scope": "Hosted source-reader job wall time; engine wrapper separately measured. No provider token billing or inference-only timing.",
+        "cost_per_useful_budget_item": null
+      }
+    },
+    "D": {
+      "score": 0.0,
+      "dimensions": {
+        "relevance": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 10,
+          "unresolved": 0,
+          "unavailable": 20,
+          "unavailable_negative": 10,
+          "pairs": 20,
+          "precision": null,
+          "operational_recall": 0.0,
+          "f1": 0.0,
+          "prediction_coverage": 0.0,
+          "conditional_accuracy": null
+        },
+        "priority": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 0,
+          "fn": 5,
+          "unresolved": 0,
+          "unavailable": 20,
+          "unavailable_negative": 15,
+          "pairs": 20,
+          "precision": null,
+          "operational_recall": 0.0,
+          "f1": 0.0,
+          "prediction_coverage": 0.0,
+          "conditional_accuracy": null
+        }
+      },
+      "push_budget": {
+        "useful": 0,
+        "false": 0,
+        "unresolved": 0,
+        "selected": 0,
+        "slots": 10,
+        "empty_slots": 10,
+        "useful_per_slot": 0.0
+      },
+      "execution_status": "INCOMPLETE_OPERATIONAL_SCORE_NOT_COMPLETE_MODEL_QUALITY",
+      "citation_integrity_failures": 0,
+      "by_stratum": {
+        "input_market_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 5,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 5,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "product_marketing": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 4,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 1,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 5,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "software_services_context": {
+          "score": null,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 4,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 0,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 5,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": null,
+              "f1": null,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        },
+        "supply_capacity_shipment": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 5,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 5,
+              "unresolved": 0,
+              "unavailable": 5,
+              "unavailable_negative": 0,
+              "pairs": 5,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 10,
+            "empty_slots": 10,
+            "useful_per_slot": 0.0
+          }
+        }
+      },
+      "by_company": {
+        "amd": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 2,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 2,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 3,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "dell": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 3,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 1,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 3,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "mu": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 2,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 2,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 3,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "nvda": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 2,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 2,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 3,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        },
+        "sndk": {
+          "score": 0.0,
+          "dimensions": {
+            "relevance": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 3,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            },
+            "priority": {
+              "tp": 0,
+              "fp": 0,
+              "tn": 0,
+              "fn": 1,
+              "unresolved": 0,
+              "unavailable": 4,
+              "unavailable_negative": 3,
+              "pairs": 4,
+              "precision": null,
+              "operational_recall": 0.0,
+              "f1": 0.0,
+              "prediction_coverage": 0.0,
+              "conditional_accuracy": null
+            }
+          },
+          "push_budget": {
+            "useful": 0,
+            "false": 0,
+            "unresolved": 0,
+            "selected": 0,
+            "slots": 2,
+            "empty_slots": 2,
+            "useful_per_slot": 0.0
+          }
+        }
+      },
+      "accounting": {
+        "cost_usd": null,
+        "inference_seconds": null,
+        "wall_seconds": 1295.6505835056305,
+        "accounting_scope": "Controller first original request to final completion incl pauses and one interrupted already-held-source request. Posthoc per-article short-circuit after guaranteed failure; NOT full-source latency. Completed call receipts retained; hardware/energy costs unknown.",
+        "cost_per_useful_budget_item": null
+      }
+    }
+  },
+  "comparisons": {
+    "B-A": {
+      "useful_per_slot_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "false_budget_items_delta": 0,
+      "operational_recall_delta": 0.0,
+      "predeclared_practical_signal": false,
+      "decision": "PILOT_OR_DIAGNOSTIC_ONLY"
+    },
+    "C-B": {
+      "useful_per_slot_delta": -0.5,
+      "paired_cluster_bootstrap_95": [
+        -1.0,
+        0.0
+      ],
+      "false_budget_items_delta": 0,
+      "operational_recall_delta": -1.0,
+      "predeclared_practical_signal": false,
+      "decision": "PILOT_OR_DIAGNOSTIC_ONLY"
+    },
+    "C-D": {
+      "useful_per_slot_delta": 0.0,
+      "paired_cluster_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "false_budget_items_delta": 0,
+      "operational_recall_delta": 0.0,
+      "predeclared_practical_signal": false,
+      "decision": "PILOT_OR_DIAGNOSTIC_ONLY"
+    }
+  },
+  "delivery": "disabled",
+  "unmeasured": [
+    "human_usefulness",
+    "semantic_claim_entailment",
+    "database_maintenance_cost",
+    "retrieval_under_budget",
+    "financial_magnitude",
+    "horizon",
+    "writer_fidelity"
+  ],
+  "date": "2026-12-02",
+  "status": "DEVELOPMENT_PILOT_EXECUTED_NOT_CONFIRMATORY",
+  "runtime_commit": "703e105c29e887b656ab0d518f31c9bd086505e7",
+  "hosted_model_revision": null,
+  "reference_independence": "Two isolated AI contexts, same available model family/interface; not human gold.",
+  "provenance_sha256": [
+    "84770f55d739480f25c87e8056f5785fefce2ca1bd2651b3dd386facfe9d66d3",
+    "43221e94e8509651228013437348170beb2c8ae1bd9ff68619aa319c32f7ea1e",
+    "b99fb2aa05d7982536a7deb5d01311ccd1c1bca906bca408dcbb3b5f5ddeb395"
+  ],
+  "ab_binary_decision_differences": 0,
+  "ab_rank_differences": 15,
+  "priority_positive_clusters": 1,
+  "background_excerpts": 64,
+  "background_characters": 121716,
+  "evidence_scope": "Common excerpts selected from existing reviewed company evidence; not full filings or generic retrieval.",
+  "reader_C": {
+    "logical_requests": 40,
+    "completed_packets": 39,
+    "partial_packets": 1,
+    "accepted_assertions": 146,
+    "rejected_assertions": 1,
+    "eligible_articles": 3
+  },
+  "reader_D": {
+    "logical_requests": 40,
+    "completed_call_receipts": 9,
+    "completed_packets": 2,
+    "partial_packets": 7,
+    "skipped_packets": 31,
+    "interrupted_calls": 1,
+    "eligible_articles": 0,
+    "full_source_latency_measured": false
+  },
+  "hosted_jobs": {
+    "analysts": 2,
+    "readers": 4,
+    "blind_reviewers": 2,
+    "provider_api_call_count": null
+  },
+  "posthoc_diagnostic": {
+    "kind": "POSTHOC_ACCEPTED_FACTS_ONLY_NOT_OPERATIONAL_ARM",
+    "warning": "Ignores whole-article hold solely to locate additional losses. No new model/rule/profile calls or repairs. Does not establish completeness or safe delivery. Trace reason occurrences are not causal missed-company counts.",
+    "metrics": {
+      "score": 18.46,
+      "dimensions": {
+        "relevance": {
+          "tp": 2,
+          "fp": 1,
+          "tn": 9,
+          "fn": 8,
+          "unresolved": 0,
+          "unavailable": 0,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": 0.6666666666666666,
+          "operational_recall": 0.2,
+          "f1": 0.3076923076923077,
+          "prediction_coverage": 1.0,
+          "conditional_accuracy": 0.55
+        },
+        "priority": {
+          "tp": 0,
+          "fp": 0,
+          "tn": 15,
+          "fn": 5,
+          "unresolved": 0,
+          "unavailable": 0,
+          "unavailable_negative": 0,
+          "pairs": 20,
+          "precision": null,
+          "operational_recall": 0.0,
+          "f1": 0.0,
+          "prediction_coverage": 1.0,
+          "conditional_accuracy": 0.75
+        }
+      },
+      "push_budget": {
+        "useful": 0,
+        "false": 0,
+        "unresolved": 0,
+        "selected": 0,
+        "slots": 10,
+        "empty_slots": 10,
+        "useful_per_slot": 0.0
+      }
+    }
+  },
+  "fixed_exposed_regression": {
+    "production_company": 10.64,
+    "cached_shadow": 30.99,
+    "legacy": 25.18,
+    "changed_decisions": 0
+  },
+  "validation": {
+    "new_synthetic_tests": 46,
+    "focused_tests": 158,
+    "sqlite_tests": 2552,
+    "postgresql_tests": 2552,
+    "ci_run": 46891823649,
+    "quality_gate_current": true
+  },
+  "writer_calls": 0,
+  "production_changes": false,
+  "send_notifications": false
+}

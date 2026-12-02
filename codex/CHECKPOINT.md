@@ -1,5 +1,62 @@
 # Checkpoint tiếp tục phiên sau — cập nhật 2026-12-02
 
+Final local handoff: **28a87d0409d8b24d67f88cab51a06774231e7c214ba5750ea62958d2eedac2a7**, **332 private files + 2 aggregate reports** verified; previous 173 file pins and readiness aggregate verified.
+
+## Kết quả pilot Codex đã hoàn thành — 2026-12-02
+
+Phần này thay trạng thái đang chạy/chờ quyết định bên dưới; các phần cũ là lịch sử.
+Người dùng đã cho phép xử lý gói đánh giá qua Codex; không hỏi lại. Xem
+[báo cáo đầy đủ](../reports/architecture-pilot-2026-12-02.md) và JSON tổng hợp cùng tên.
+
+- Đã chạy A/B/C/D trên 4 bài × 5 công ty = 20 đơn vị/nhánh, mode DEVELOPMENT.
+  Khóa dự đoán trước hai reviewer AI context riêng; cả hai đồng ý 20/20 nhãn.
+  Đây không phải human gold hoặc 100 cụm độc lập; cùng model/interface có thể tạo
+  sai lệch tương quan. Hosted model revision/chi phí token/inference-only time unknown.
+- A (Codex + bằng chứng gốc) và B (thêm database) cùng 100/100 trên pilot,
+  TP/FP/FN relevance 10/0/0, priority 5/0/0; 5 tin hữu ích/10 slots. Quyết định nhị
+  phân giống nhau, 15 rank khác nhau. Chưa chứng minh database tăng giá trị; không
+  coi 100 điểm ở 4 bài là độ chính xác thực tế 100%. A vẫn hưởng bằng chứng do DB
+  đã tuyển chọn, nên không đo giá trị tuyển chọn/truy xuất của DB.
+- C operational 0/100, 15/20 đơn vị khả dụng, relevance 0TP/1FP/10FN, priority
+  0TP/0FP/5FN. 39/40 packets complete, 146 assertions, 1 assertion rejected; lỗi
+  joint-actor giữ cả bài có toàn bộ 5 positive priority. D operational 0/100,
+  0/20 khả dụng: 9 receipts (7partial/2complete), 31skipped sau khi bài đã fail,
+  1 request interrupted. Short-circuit posthoc không đổi availability nhưng không
+  đo được latency/recall toàn bài. Không sửa raw outputs, nhãn hay production.
+- Chẩn đoán posthoc dùng accepted facts, bỏ qua article hold riêng biệt: 18,46,
+  relevance 2TP/1FP/8FN, vẫn 0 priority. Đây không phải nhánh mới/promoted score.
+  Bỏ hold không giải quyết phần lớn thiếu sót; product/background actor null,
+  event-role/profile contracts và broad sector exposure là điểm cần phân tích.
+  Không binding/discovery hết hạn hay disabled giải thích các miss này.
+- Local root source-cache/architecture-pilot-2026-12-02: protocol/authorization,
+  nguồn/maps, raw calls, sealed predictions, labels, posthoc-C-diagnostic,
+  final-checks, server-shutdown và handoff. Freeze84770f55d739480f25c87e8056f5785fefce2ca1bd2651b3dd386facfe9d66d3;
+  prediction seal43221e94e8509651228013437348170beb2c8ae1bd9ff68619aa319c32f7ea1e.
+- Runtime703e105 CI46891823649: 2552SQLite +2552PostgreSQL, Ruff/mypy203,
+  JS/migrations/audits/smoke đạt; 158focused/46new tests. Fixed exposed regression
+  10,64/30,99/25,18 và 0 changed decisions; quality_gate--all current. Runtime và
+  profiles unchanged. Server riêng PID22020/child26080 đã dừng, port11435 không
+  listener. Notifications false, synthetic live false, main LLM_MODE none.
+- NEXT: shared organization/product/context contract, evidence-level failure
+  isolation có completeness rõ, scope/priority gates; intervention matrix tách
+  reader/interface/profile. Giữ baseline A/B và mọi regression, không vá ticker.
+  Sau đó unused stratified100clusters + blind review, separate retrieval-under-
+  budget và human audit. Không mở rộng database/weights mặc định từ pilot này.
+  V1 và đánh giá toàn diện chưa xong; không có quyết định người dùng đang chờ.
+  Chỉ code/docs/aggregate lên GitHub; kiểm remote/clean khi resume.
+
+
+## Pilot đã được cho phép và đang chạy — 2026-12-02
+
+- Người dùng đã chọn: “Dùng agent Codex hiện có; cho phép xử lý các gói đánh giá qua Codex”. Không hỏi lại route này. API riêng vẫn không cấu hình; model revision/token billing/inference-only timing của Codex là unknown. Chỉ bài/hồ sơ được chọn qua Codex; private artifacts vẫn local, notification off.
+- Root mới `source-cache/architecture-pilot-2026-12-02`; root architecture-value cũ/handoff173pins là snapshot trước approval, giữ nguyên lịch sử. Runtime703e105/CI46891823649 đã đạt2552tests mỗi backend; cập nhật docs cuối của phase chuẩn bị đang unstaged, chưa push.
+- Frozen diagnostic4articles/20companyunits, source-related families already known so conservatively modeDEVELOPMENT, not100independentclusters. Freeze84770f55d739480f25c87e8056f5785fefce2ca1bd2651b3dd386facfe9d66d3. Original full news text reconstructed via existing Blocks with offset maps; A/B share64raw background excerpts from every existing evidence quote +/-400chars, no article-dependent retrieval. Not full filings/generic retrieval benchmark.
+- A/B Codex fork-none contexts /root/architecture_analyst_a and _b completed20decisions each,0citation-integrity failures on import. Do not change outputs. C source-only article contexts /root/architecture_reader_s006,s008,s009,s010 completed40logicalrequests; raw files pinned; native engine compiler running through run_engine_arm.py C. These are agent jobs, not a measured count of provider model API calls.
+- D current Qwen3:4b old32768/4096 defaults on owned loopback11435,PID22020, modeldigest359d7dd4...; run_engine_arm.py D executing40requests. MainLLM_MODE=none,SEND_NOTIFICATIONS=false,ALLOW_SYNTHETIC_LIVE=false. Do not stop unrelated processes; after completed, stop this owned server/verified runtime child only. Full outputs/failures preserved, no repair/retry.
+- Parent command sessions when recorded: D28606, importA/B→C92522. Check logs/receipt files rather than assuming sessions are still running. C/D any partial BODY packet makes article unavailable; retain partial discoveries diagnostically. Cost/provider revision unknown, timings are controller/job wall scope, not pure inference.
+- NEXT: wait for C/D; pin raw imports for all four, seal through architecture_study.seal BEFORE labels. Then spawn TWO new fork-none AIreviewers reading only study/review-packet.json; no engine/structured graph/predictions/peerlabels. Build agreement reference with unknown disagreements, paired cluster score. No new labels exist yet. Review per-stage errors, preserve protocol limitations; no ticker patches or weights changes. Finish report/checkpoint/quality review/GitHub. Do not call this100cluster confirmation or human gold.
+
+
 ## Architecture value study — mới nhất 2026-12-02
 
 - Người dùng yêu cầu triển khai đánh giá giá trị database/engine so với frontier.
@@ -13,19 +70,26 @@
   review, kiểm provenance/model/config/citation, đủ mọi company pair, giữ failures,
   2AI-context agreement/unknown, điểm company/budget ranking/cluster bootstrap.
   Harness nhận outputs/receipts, chưa tự gọi model hoặc tự chứng minh importedrun.
-- 158focused tests đạt (46mới); Ruff/mypy203. Full CI đang chờ commit/runtime run;
-  cập nhật phần bàn giao cuối khi hoàn tất. Fixed company10,64/shadow30,99/legacy25,18,
+- 158focused tests đạt (46mới); Ruff/mypy203. CI[46891823649](https://github.com/linhpmvpub/Narrative/actions/runs/46891823649)
+  đạt2552SQLite+2552PostgreSQL,8JS,migrations/seed/replay/downgrade,2audits,8+8smoke
+  đúngruntime703e105c29e887b656ab0d518f31c9bd086505e7;1Starlettewarning cũ/backend. Fixed company10,64/shadow30,99/legacy25,18,
   0changed decisions cùngcutoff2026-11-29T14:54:04.124151+00:00. Không phải điểm frontier.
 - Private root `source-cache/architecture-value-2026-12-02`: verified399pins cũ;
   prepared/ có5company,207records(82components/116relations/9identity),9originaldocs,
   1.696.999characters. Export là draft, không full engine policy và chưa freeze.
   Acquisition-v2:8/8RSS thành công,131entries,10URL-screened candidates,8HTML/text
-  captures,2HTTP403. Chưa review complete-body/economic novelty,0qualifiedfreshclusters.
+  captures,2HTTP403. Đã lưu8textbodyboundaries/originaloffsets;chưađọcimages/linkedPDFs.
+  6conservativefamilies;3candidatescó10rawRSSanchormatches,usage/economicoverlapchưa
+  kếtluận.0qualifiedfreshclusters;khôngcoi rawcapture đồng nghĩa từng dùng phát triển.
   Lưu failures v1: HttpUrl export và string timestamp trong localcollector, không lỗi model.
 - **PENDING USER DECISION:** đã hỏi dùng agent Codex hiện có và cho phép xử lý gói
   đánh giá qua Codex, hay API riêng do người dùng cấu hình. Chưa có câu trả lời;
   môi trường process không có APIkey được kiểm tra. Không tìm/in secrets, không gửi
   privatepacket sangproviderchưa chọn.0modelcalls/0blindlabels/0newqualityresult.
+- Handoff **7d7f9674aea378b4ed9b9a86cdb68f4d1cb99a7f6dee21f13d13b9a819788899**, **173pins** và399pinscũ verified; runtime/CI/aggregate
+  lưu local. Current benchmark pointer architecture-value/company+legacy,profiles giữ
+  fullbody-reader-2026-11-29/profiles,quality_gate--all current. GitHub runtime đã push;
+  kiểmremote/clean khi resume. Dữ liệu chi tiết không commit.
 - **NEXT:** nhận lựa chọn route/model/config; kiểm context thực tế và giữ cùng nguồn
   cho A/B; review nguồn mới/overlap và cân strata; chạy smallfreshpilot4arms rồi seal
   trước2independentAIreviews. Sau pilot mới untouched100clusters và budget retrieval.

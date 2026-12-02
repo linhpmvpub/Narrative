@@ -8,8 +8,11 @@ This changes the immediate experiment priority, not the production reader → en
 → writer design. A/B must share original evidence and company universe; C−B is a
 workflow comparison with a reader bottleneck, not pure weight attribution. Keep
 fresh-pilot, exposed regression and confirmatory100-cluster results separate.
-The hosted Codex/API execution choice is pending; do not infer permission for an
-unselected provider from this harness. No model calls or new blind labels yet.
+The user authorized selected packets through existing Codex agents. The actual
+pilot is complete: read reports/architecture-pilot-2026-12-02.md. Do not ask again
+about that route or authorize another provider by inference. Four DEVELOPMENT
+clusters and two same-interface AI reviewers do not establish product superiority;
+next work targets shared evidence/product/context contracts before graph expansion.
 
 
 ## Reader speed experiments — 2026-11-30

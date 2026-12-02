@@ -1,5 +1,30 @@
 # Quality review after each iteration
 
+## Executed architectural pilot — 2026-12-02
+
+See [full results and limitations](../reports/architecture-pilot-2026-12-02.md).
+Four DEVELOPMENT clusters/20pairs: A/B100, C/D operational0; availability20/20,
+20/20,15/20,0/20. Two isolated AI reviewers agree, not human gold; one cluster
+contains all priority positives. B adds no measured binary/budget gain over A.
+C accepted-only posthoc diagnostic18.46 still misses8/10relevant and allpriority.
+No runtime/profile/weight/default changed. Claims of moat, model equivalence,
+perfect frontier accuracy or pure engine-weight causality are unsupported.
+
+Observed weaknesses: one rejected joint-actor assertion holds wholearticle;
+product/background evidence loses company mapping; a broad infrastructure rule
+matches generic context; localreader fails article completeness. Feasible next
+work is shared evidence/product attribution and explicit partial handling, then
+scoped priority and fresh stratified confirmation. Do not add ticker grammar.
+Source semantic recall, writer fidelity, human usefulness and retrieval/maintenance
+cost remain unmeasured. D short-circuit was posthoc and rules out fullbody latency
+claims. Structured acceptance and quote validity do not prove economic correctness.
+
+CI on703e105:2552tests/backend, lint/type/JS/migration/audits/smoke pass. Fixed
+10.64/30.99/25.18 unchanged and gate current. Runtime/profile freeze checked;
+owned model server stopped; selected Codex processing authorized, local detailed
+data remains ignored, delivery off. Prior pending-route review is historical.
+
+
 ## Architectural value measurement readiness — 2026-12-02
 
 Implemented an isolated four-arm comparison contract, not a new production model.
@@ -7,12 +32,15 @@ Common raw evidence prevents an information-starved frontier baseline; explicit
 workflow attribution avoids calling reader differences engine-weight gains. Frozen
 rankings, complete failed/unknown accounting, distinct blind contexts and paired
 cluster bootstrap prevent several false improvement claims.46new synthetic tests,
-158focused passing; Ruff/mypy203. Regression10.64/30.99/25.18 unchanged. Full CI pending
-runtime push at this checkpoint; final handoff will record the observed result.
+158focused passing; Ruff/mypy203. Regression10.64/30.99/25.18 unchanged. CI46891823649
+passed2552SQLite+2552PostgreSQL plus all syntax/migrations/audits/smoke checks on
+runtime703e105; existingStarlettewarning only. No model-quality conclusion follows.
 
 Reviewed399prior pins, prepared207sourced records/9rawdocs for5companies. Eight RSS
 feeds yielded131entries;10candidates/8captures/2HTTP403. Preparation bugs preserved
-and corrected in separate directories. No qualified fresh cohort yet; original
+and corrected in separate directories. Recorded8textboundaries/6conservativefamilies;
+three candidates match10rawRSS files. Consumption lineage/economic novelty remains
+unresolved; raw capture alone is not training exposure. No qualified fresh cohort; original
 background is1.70millioncharacters, so runner/context preflight is material.
 
 Limitations: no actual frontier calls, new labels or superiority result; execution

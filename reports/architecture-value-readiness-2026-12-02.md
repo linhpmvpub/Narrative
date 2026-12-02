@@ -1,5 +1,11 @@
 # Architecture value study: implementation and readiness
 
+Historical preparation snapshot. The pending execution choice and zero-call state
+below have been superseded by the user's authorization and the
+[executed Codex pilot](architecture-pilot-2026-12-02.md). The accompanying readiness
+JSON remains the immutable pre-execution snapshot, not the current result.
+
+
 **No new frontier-versus-engine quality result is available yet.** The measurement
 harness and predeclared protocol are implemented; model execution is awaiting the
 user's choice between hosted Codex agents and a separately configured API. No model
@@ -34,8 +40,12 @@ fresh quality result in this task.
 - Recollected eight configured public RSS feeds: all eight succeeded, 131 entries.
   URL screening selected ten candidates; eight HTML/text captures succeeded and two
   received HTTP403. These are **candidates, not eight qualified unseen clusters**.
-  Complete-body boundaries and economic overlap with older SEC/profile/evaluation
-  sources remain to be reviewed. No 100-cluster freeze or blind labels exist yet.
+  Textual body boundaries for all eight are now recorded, retaining original offsets.
+  Images and linked appendices remain unread. Conservative grouping yields six
+  families. Three candidates have ten raw RSS anchor matches elsewhere locally;
+  consumption lineage/economic overlap remains unresolved. Raw capture presence
+  alone does not prove development exposure, and literal absence does not prove
+  novelty. No qualified fresh cohort, 100-cluster freeze or blind labels exist yet.
 - Previous four full-body articles are exposed development sources and cannot be
   rebranded as a new holdout. Newly captured sources are not sent to a model yet.
 - Retained two local preparation failures: HttpUrl serialization in the first
@@ -46,8 +56,11 @@ fresh quality result in this task.
 ## Verification
 
 158 focused tests pass, including 46 new synthetic measurement tests. Ruff passes;
-mypy checks 203 source files. Full CI result will be appended after the pushed
-runtime is verified. Synthetic scores are not published as market/model quality.
+mypy checks 203 source files. [CI46891823649](https://github.com/linhpmvpub/Narrative/actions/runs/46891823649)
+passed on runtime703e105c29e887b656ab0d518f31c9bd086505e7: **2552 SQLite +2552 PostgreSQL**
+tests, eight JS syntax checks, migrations/seed/replay/downgrade, two dependency audits,
+eight extraction and eight actor smoke cases. One existing Starlette warning per
+backend. Synthetic scores are not published as market/model quality.
 
 Fixed-reference replay at the unchanged 2026-11-29 cutoff:
 
